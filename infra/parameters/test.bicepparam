@@ -3,7 +3,7 @@ using '../main.bicep'
 param environment = 'test'
 param location = 'uksouth'
 
-param containerRegistrySku = 'Basic'
+param containerRegistrySku = 'Standard'
 param sqlDatabaseSku = 'S0'
 param storageSku = 'LRS'
 param aiSearchSku = 'free'

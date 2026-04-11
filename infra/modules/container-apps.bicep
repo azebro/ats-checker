@@ -12,6 +12,8 @@ param tags object = {}
 param containerAppsSubnetId string
 param logAnalyticsWorkspaceId string
 param logAnalyticsCustomerId string
+@secure()
+param logAnalyticsSharedKey string
 param appInsightsConnectionString string
 param acrName string
 param acrLoginServer string
@@ -91,6 +93,7 @@ resource managedEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
       destination: 'log-analytics'
       logAnalyticsConfiguration: {
         customerId: logAnalyticsCustomerId
+        sharedKey: logAnalyticsSharedKey
       }
     }
     vnetConfiguration: {

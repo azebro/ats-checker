@@ -30,7 +30,7 @@ var dataNsgName = '${namePrefix}-data-nsg-${environment}'
 var privateDnsZones = [
   {
     key: 'sql'
-    name: 'privatelink.database.windows.net'
+    name: 'privatelink${az.environment().suffixes.sqlServerHostname}'
   }
   {
     key: 'acr'
@@ -54,7 +54,7 @@ var privateDnsZones = [
   }
   {
     key: 'blob'
-    name: 'privatelink.blob.core.windows.net'
+    name: 'privatelink.blob.${az.environment().suffixes.storage}'
   }
 ]
 

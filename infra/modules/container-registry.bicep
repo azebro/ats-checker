@@ -28,6 +28,7 @@ var uniqueSuffix = substring(uniqueString(resourceGroup().id, environment, 'acr'
 var registryName = toLower('${namePrefix}acr${environment}${uniqueSuffix}')
 var supportsPrivateEndpoint = sku == 'Premium'
 var privateEndpointEnabled = enablePrivateEndpoint && supportsPrivateEndpoint
+var supportsPremiumPolicies = sku == 'Premium'
 
 resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: registryName
@@ -40,12 +41,12 @@ resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
     adminUserEnabled: false
     publicNetworkAccess: privateEndpointEnabled ? 'Disabled' : 'Enabled'
     networkRuleBypassOptions: 'AzureServices'
-    policies: {
+    policies: supportsPremiumPolicies ? {
       retentionPolicy: {
         status: 'enabled'
         days: 7
       }
-    }
+    } : {}
   }
 }
 

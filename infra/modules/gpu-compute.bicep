@@ -68,6 +68,12 @@ resource gpuContainerGroup 'Microsoft.ContainerInstance/containerGroups@2023-05-
               memoryInGB: 2
             }
           }
+          ports: [
+            {
+              port: 8080
+              protocol: 'TCP'
+            }
+          ]
           environmentVariables: [
             {
               name: 'GPU_MODE'

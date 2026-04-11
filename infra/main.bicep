@@ -17,7 +17,7 @@ param namePrefix string = 'ats'
 @description('Optional extra tags merged with the default project/environment tags.')
 param tags object = {}
 
-@description('Container registry SKU. Premium is required for Azure Private Link.')
+@description('Container registry SKU. Premium is required for private endpoints and retention policies.')
 @allowed([
   'Basic'
   'Standard'
@@ -117,6 +117,12 @@ param imageTag string = 'latest'
 param apiImageRepository string = 'ats-api'
 param workerImageRepository string = 'ats-worker'
 
+@description('Source code archive URL for ACR build (e.g. GitHub tarball). Leave empty to skip image builds — images must already exist in ACR.')
+param sourceUrl string = ''
+
+@description('Force image rebuild even if the tag already exists. Pass utcNow() to always rebuild.')
+param forceRebuildToken string = ''
+
 var commonTags = union(tags, {
   project: 'ats-checker'
   environment: environment
@@ -153,17 +159,11 @@ module managedIdentity './modules/managed-identity.bicep' = {
 
 module keyVault './modules/key-vault.bicep' = {
   name: 'key-vault-${environment}'
-  dependsOn: [
-    managedIdentity
-  ]
   params: {
     environment: environment
     location: location
     namePrefix: namePrefix
     tags: commonTags
-    managedIdentityPrincipalIds: [
-      managedIdentity.outputs.principalId
-    ]
     privateEndpointSubnetId: networking.outputs.privateEndpointSubnetId
     privateDnsZoneId: networking.outputs.privateDnsZoneIds.keyVault
     enablePrivateEndpoint: enablePrivateEndpoints
@@ -172,9 +172,6 @@ module keyVault './modules/key-vault.bicep' = {
 
 module logAnalytics './modules/log-analytics.bicep' = {
   name: 'log-analytics-${environment}'
-  dependsOn: [
-    keyVault
-  ]
   params: {
     environment: environment
     location: location
@@ -185,9 +182,6 @@ module logAnalytics './modules/log-analytics.bicep' = {
 
 module appInsights './modules/app-insights.bicep' = {
   name: 'app-insights-${environment}'
-  dependsOn: [
-    logAnalytics
-  ]
   params: {
     environment: environment
     location: location
@@ -225,7 +219,7 @@ module sqlDatabase './modules/sql-database.bicep' = {
     namePrefix: namePrefix
     tags: commonTags
     sqlEntraAdminObjectId: managedIdentity.outputs.principalId
-    sqlEntraAdminName: managedIdentity.outputs.identityName
+    sqlEntraAdminName: managedIdentity.outputs.name
     databaseSku: sqlDatabaseSku
     privateEndpointSubnetId: networking.outputs.privateEndpointSubnetId
     privateDnsZoneId: networking.outputs.privateDnsZoneIds.sql
@@ -317,10 +311,45 @@ module gpuCompute './modules/gpu-compute.bicep' = {
   }
 }
 
+module acrBuildApi './modules/acr-build.bicep' = {
+  name: 'acr-build-api-${environment}'
+  params: {
+    environment: environment
+    location: location
+    tags: commonTags
+    acrName: containerRegistry.outputs.name
+    imageRepository: apiImageRepository
+    imageTag: imageTag
+    sourceUrl: sourceUrl
+    identityResourceId: managedIdentity.outputs.resourceId
+    forceRebuildToken: forceRebuildToken
+  }
+}
+
+module acrBuildWorker './modules/acr-build.bicep' = {
+  name: 'acr-build-worker-${environment}'
+  dependsOn: [
+    acrBuildApi
+  ]
+  params: {
+    environment: environment
+    location: location
+    tags: commonTags
+    acrName: containerRegistry.outputs.name
+    imageRepository: workerImageRepository
+    imageTag: imageTag
+    sourceUrl: sourceUrl
+    identityResourceId: managedIdentity.outputs.resourceId
+    forceRebuildToken: forceRebuildToken
+  }
+}
+
 module containerApps './modules/container-apps.bicep' = {
   name: 'container-apps-${environment}'
   dependsOn: [
     gpuCompute
+    acrBuildApi
+    acrBuildWorker
   ]
   params: {
     environment: environment
@@ -330,6 +359,7 @@ module containerApps './modules/container-apps.bicep' = {
     containerAppsSubnetId: networking.outputs.containerAppsSubnetId
     logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
     logAnalyticsCustomerId: logAnalytics.outputs.customerId
+    logAnalyticsSharedKey: logAnalytics.outputs.sharedKey
     appInsightsConnectionString: appInsights.outputs.connectionString
     acrName: containerRegistry.outputs.name
     acrLoginServer: containerRegistry.outputs.loginServer

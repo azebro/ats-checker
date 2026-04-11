@@ -8,7 +8,6 @@ param environment string
 param location string
 param namePrefix string = 'ats'
 param tags object = {}
-param managedIdentityPrincipalIds array = []
 param privateEndpointSubnetId string
 param privateDnsZoneId string
 param enablePrivateEndpoint bool = true

@@ -148,16 +148,20 @@ services:
 
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    env_file:
+      - .env
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "LocalDev_P@ssw0rd!"
     ports:
       - "1433:1433"
     healthcheck:
-      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "LocalDev_P@ssw0rd!" -Q "SELECT 1" -C -b
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "${MSSQL_SA_PASSWORD}" -Q "SELECT 1" -C -b
       interval: 10s
       timeout: 5s
       retries: 5
+
+# Create a .env file from the template before first run:
+#   cp .env.example .env
 
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite
@@ -195,7 +199,9 @@ az storage container create \
 
 ```bash
 # Using sqlcmd (install: brew install sqlcmd or apt-get install mssql-tools)
-sqlcmd -S localhost,1433 -U sa -P "LocalDev_P@ssw0rd!" -d master \
+# Password is from your .env file (see .env.example)
+source .env
+sqlcmd -S localhost,1433 -U sa -P "$MSSQL_SA_PASSWORD" -d master \
   -Q "CREATE DATABASE ats_checker"
 ```
 
@@ -233,7 +239,7 @@ Open `infra/parameters/dev.bicepparam` and review the defaults:
 param environment = 'dev'
 param location = 'uksouth'
 
-param containerRegistrySku = 'Basic'       # Cheapest ACR tier
+param containerRegistrySku = 'Basic'       # Basic tier for dev
 param sqlDatabaseSku = 'S0'               # 10 DTU — sufficient for dev
 param storageSku = 'LRS'                  # Locally redundant — cheapest
 param aiSearchSku = 'free'                # Free tier — 1 index limit
@@ -254,7 +260,7 @@ param workerMaxReplicas = 3
 
 | Parameter | What it controls | Guidance |
 |-----------|-----------------|----------|
-| `containerRegistrySku` | ACR tier — Basic/Standard/Premium | Basic is fine for dev. Premium needed for private endpoints |
+| `containerRegistrySku` | ACR tier — Basic/Standard/Premium | Basic for dev. Premium needed for private endpoints and retention policies |
 | `sqlDatabaseSku` | SQL DB performance — S0/S1/S2 | S0 (10 DTU) for dev/test. S1+ for prod |
 | `storageSku` | Blob redundancy — LRS/GRS | LRS for dev. GRS for prod (geo-redundant) |
 | `aiSearchSku` | Search tier — free/basic/standard | Free for dev (limited). Basic for prod |
@@ -265,7 +271,11 @@ param workerMaxReplicas = 3
 | `apiMinReplicas` | Min API instances | 1 for dev. 2+ for prod (availability) |
 | `workerMinReplicas` | Min worker instances | 0 for dev (scale-to-zero). 1+ for prod |
 
-### Step 4: Deploy Infrastructure
+### Step 4: Deploy Infrastructure and Build Images
+
+The deployment has two modes for container images:
+
+**Option A — Automated ACR build (recommended):** Pass `sourceUrl` to build images as part of the deployment. ACR builds the Docker images remotely — no local Docker required.
 
 ```bash
 # Validate first (dry run)
@@ -274,12 +284,38 @@ az deployment group validate \
   --template-file infra/main.bicep \
   --parameters infra/parameters/dev.bicepparam
 
-# Deploy (takes ~10-15 minutes)
+# Deploy with automated image build from GitHub source (takes ~15-20 minutes)
+az deployment group create \
+  --resource-group rg-ats-checker-dev \
+  --template-file infra/main.bicep \
+  --parameters infra/parameters/dev.bicepparam \
+  --parameters sourceUrl='https://github.com/azebro/ats-checker/archive/refs/heads/main.tar.gz' \
+  --name ats-deploy-dev-$(date +%Y%m%d%H%M)
+```
+
+To force a rebuild on subsequent deployments (even if the image tag already exists):
+
+```bash
+az deployment group create \
+  --resource-group rg-ats-checker-dev \
+  --template-file infra/main.bicep \
+  --parameters infra/parameters/dev.bicepparam \
+  --parameters sourceUrl='https://github.com/azebro/ats-checker/archive/refs/heads/main.tar.gz' \
+               forceRebuildToken=$(date +%s) \
+  --name ats-deploy-dev-$(date +%Y%m%d%H%M)
+```
+
+**Option B — Manual image push:** Deploy infrastructure first (omit `sourceUrl`), then build and push images locally.
+
+```bash
+# Deploy infrastructure only (Container Apps will fail to start — this is expected)
 az deployment group create \
   --resource-group rg-ats-checker-dev \
   --template-file infra/main.bicep \
   --parameters infra/parameters/dev.bicepparam \
   --name ats-deploy-dev-$(date +%Y%m%d%H%M)
+
+# Then build and push images manually — see Step 7 (Alternative)
 ```
 
 ### Step 5: Capture Outputs
@@ -333,22 +369,51 @@ az cognitiveservices account deployment create \
   --sku-capacity 10
 ```
 
-### Step 7: Build and Push Container Image
+### Step 7: Build and Push Container Images (Alternative)
+
+> Skip this step if you used Option A in Step 4 — images were built automatically via ACR.
+
+If you deployed without `sourceUrl`, build and push images manually. Both the API and worker apps pull from ACR.
 
 ```bash
-# Get ACR name
+# Get ACR name and login server
 ACR_NAME=$(az acr list --resource-group rg-ats-checker-dev --query "[0].name" -o tsv)
+ACR_LOGIN_SERVER=$(az acr show --name $ACR_NAME --query loginServer -o tsv)
 
 # Log in to ACR (uses Azure AD token — no password)
 az acr login --name $ACR_NAME
 
-# Build and push
+# Build the image
 cd backend
-docker build -t ${ACR_NAME}.azurecr.io/ats-checker:latest .
-docker push ${ACR_NAME}.azurecr.io/ats-checker:latest
+docker build -t ${ACR_LOGIN_SERVER}/ats-api:latest .
+
+# Tag for worker (same image, different repository name)
+docker tag ${ACR_LOGIN_SERVER}/ats-api:latest ${ACR_LOGIN_SERVER}/ats-worker:latest
+
+# Push both images
+docker push ${ACR_LOGIN_SERVER}/ats-api:latest
+docker push ${ACR_LOGIN_SERVER}/ats-worker:latest
 ```
 
-### Step 8: Verify Deployment
+> **Note:** The API and worker currently share the same Docker image. The worker will use a different entrypoint once the async Service Bus consumer is implemented.
+
+### Step 8: Re-deploy to Start Container Apps (Alternative)
+
+> Skip this step if you used Option A in Step 4.
+
+The initial infrastructure-only deployment creates the Container Apps environment but the apps fail to start because no images exist yet. After pushing images manually, re-run the deployment:
+
+```bash
+az deployment group create \
+  --resource-group rg-ats-checker-dev \
+  --template-file infra/main.bicep \
+  --parameters infra/parameters/dev.bicepparam \
+  --name ats-deploy-dev-$(date +%Y%m%d%H%M)
+```
+
+This is idempotent — it updates the Container Apps to pull the newly pushed images while leaving all other resources unchanged.
+
+### Step 9: Verify Deployment
 
 ```bash
 # Get the API URL
@@ -548,7 +613,7 @@ All configuration is via environment variables. No `.env` file needed in Azure (
 | `environment` | string | — | `dev` / `test` / `prod` (required) |
 | `location` | string | `uksouth` | Azure region |
 | `namePrefix` | string | `ats` | Resource naming prefix |
-| `containerRegistrySku` | string | `Basic` | ACR tier |
+| `containerRegistrySku` | string | `Basic` | ACR tier (Premium required for private endpoints and retention policies) |
 | `sqlDatabaseSku` | string | `S0` | SQL performance tier |
 | `storageSku` | string | `LRS` | Blob replication |
 | `aiSearchSku` | string | `free` | Search tier |
@@ -564,6 +629,8 @@ All configuration is via environment variables. No `.env` file needed in Azure (
 | `workerMaxReplicas` | int | `3` | Maximum worker instances |
 | `enablePrivateEndpoints` | bool | `true` | Enable VNet private endpoints |
 | `vnetAddressSpace` | string | `10.42.0.0/16` | VNet CIDR |
+| `sourceUrl` | string | `''` | Source archive URL for ACR build. Empty skips automated builds |
+| `forceRebuildToken` | string | `''` | Pass `utcNow()` or timestamp to force image rebuild |
 
 ---
 
@@ -621,7 +688,7 @@ Expected response:
 | `415 Unsupported Media Type` | Wrong file type uploaded | Only PDF (.pdf) and DOCX (.docx) are accepted |
 | `413 Request Entity Too Large` | File exceeds 5MB limit | Reduce file size |
 | LLM extraction skipped | OpenAI endpoint not configured | Scoring still works using regex-based extractors as fallback |
-| Container Apps not starting | Image not in ACR | Check `az acr repository list --name <acr>` |
+| Container Apps not starting | Image not in ACR | Build and push images first (Step 7), then re-deploy (Step 8). Check with `az acr repository list --name <acr>` |
 | SQL connection fails | Managed identity not configured as Entra admin | Verify `sqlEntraAdminObjectId` in Bicep deployment |
 
 ### Viewing Logs
