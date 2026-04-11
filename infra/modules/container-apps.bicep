@@ -152,15 +152,15 @@ resource apiApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
           }
           env: [
             {
-              name: 'APP_ENV'
+              name: 'ENVIRONMENT'
               value: environment
             }
             {
-              name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
+              name: 'APP_INSIGHTS_CONNECTION_STRING'
               value: appInsightsConnectionString
             }
             {
-              name: 'KEY_VAULT_URI'
+              name: 'KEY_VAULT_URL'
               value: keyVaultUri
             }
             {
@@ -192,7 +192,7 @@ resource apiApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
               value: serviceBusQueueName
             }
             {
-              name: 'AI_FOUNDRY_ENDPOINT'
+              name: 'AZURE_OPENAI_ENDPOINT'
               value: aiFoundryEndpoint
             }
             {
@@ -246,15 +246,15 @@ resource workerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
           }
           env: [
             {
-              name: 'APP_ENV'
+              name: 'ENVIRONMENT'
               value: environment
             }
             {
-              name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
+              name: 'APP_INSIGHTS_CONNECTION_STRING'
               value: appInsightsConnectionString
             }
             {
-              name: 'KEY_VAULT_URI'
+              name: 'KEY_VAULT_URL'
               value: keyVaultUri
             }
             {
@@ -286,7 +286,7 @@ resource workerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
               value: serviceBusQueueName
             }
             {
-              name: 'AI_FOUNDRY_ENDPOINT'
+              name: 'AZURE_OPENAI_ENDPOINT'
               value: aiFoundryEndpoint
             }
             {

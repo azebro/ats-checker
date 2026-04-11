@@ -30,19 +30,9 @@ resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
       family: 'A'
       name: 'standard'
     }
-    accessPolicies: [for principalId in managedIdentityPrincipalIds: {
-      tenantId: subscription().tenantId
-      objectId: principalId
-      permissions: {
-        secrets: [
-          'get'
-          'list'
-          'set'
-        ]
-      }
-    }]
+    accessPolicies: []
     enabledForTemplateDeployment: true
-    enableRbacAuthorization: false
+    enableRbacAuthorization: true
     publicNetworkAccess: enablePrivateEndpoint ? 'Disabled' : 'Enabled'
     networkAcls: {
       bypass: 'AzureServices'

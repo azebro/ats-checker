@@ -13,7 +13,7 @@ _PATTERN_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (
         re.compile(
-            r"(?im)^.*\b(?:nationality|citizenship|national status)\s*[:\-]?\s*[A-Za-z ,/&-]+.*$"
+            r"(?im)^.*\b(?:nationality|citizenship|national status)\s*[:\-]?\s*[A-Za-z ,/&-]{1,40}(?=\s*$)"
         ),
         "[REDACTED_NATIONALITY]",
     ),

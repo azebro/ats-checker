@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from datetime import date
+from datetime import UTC, date, datetime
 
 from ats_checker.core.models import DateRange, ExperienceSummary
 
@@ -142,7 +142,7 @@ class DateExtractor:
     def _parse_date_token(self, token: str, *, is_end: bool) -> date | None:
         cleaned = token.strip()
         if self._is_present(cleaned):
-            return date.today()
+            return datetime.now(UTC).date()
 
         if iso_match := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", cleaned):
             return date(

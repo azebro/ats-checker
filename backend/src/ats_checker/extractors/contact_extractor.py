@@ -121,7 +121,7 @@ class ContactExtractor:
     @staticmethod
     def _is_title_word(word: str) -> bool:
         parts = [part for part in re.split(r"[-']", word) if part]
-        return bool(parts) and all(part[0].isupper() and part[1:].islower() for part in parts)
+        return bool(parts) and all(part[0].isupper() for part in parts)
 
     @staticmethod
     def _email_overlap_score(candidate: str, email_tokens: Iterable[str]) -> int:

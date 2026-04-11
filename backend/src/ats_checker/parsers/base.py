@@ -80,6 +80,54 @@ def _looks_like_docx(file: bytes) -> bool:
     return "[Content_Types].xml" in names and any(name.startswith("word/") for name in names)
 
 
+# Maximum allowed decompression ratio to prevent zip bombs
+_MAX_DECOMPRESSION_RATIO = 100
+_MAX_DECOMPRESSED_SIZE = 50 * 1024 * 1024  # 50 MB
+_MACRO_EXTENSIONS = {".bin", ".xlsm", ".docm", ".pptm"}
+_MACRO_CONTENT_TYPES = {"application/vnd.ms-office.vbaproject"}
+
+
+def check_docx_safety(file: bytes) -> list[str]:
+    """Inspect a DOCX zip archive for macros and decompression bombs.
+
+    Returns a list of rejection reasons (empty means safe).
+    """
+    reasons: list[str] = []
+    try:
+        with zipfile.ZipFile(BytesIO(file)) as archive:
+            total_compressed = max(sum(info.compress_size for info in archive.infolist()), 1)
+            total_uncompressed = sum(info.file_size for info in archive.infolist())
+
+            if total_uncompressed > _MAX_DECOMPRESSED_SIZE:
+                reasons.append(
+                    f"Uncompressed size ({total_uncompressed} bytes) exceeds "
+                    f"safety limit ({_MAX_DECOMPRESSED_SIZE} bytes)."
+                )
+            if total_uncompressed / total_compressed > _MAX_DECOMPRESSION_RATIO:
+                reasons.append(
+                    f"Decompression ratio ({total_uncompressed / total_compressed:.0f}:1) "
+                    f"exceeds safety limit ({_MAX_DECOMPRESSION_RATIO}:1)."
+                )
+
+            for info in archive.infolist():
+                name_lower = info.filename.lower()
+                suffix = Path(name_lower).suffix
+                if suffix in _MACRO_EXTENSIONS or "vbaproject" in name_lower:
+                    reasons.append(f"Macro or VBA content detected: {info.filename}")
+                    break
+
+            content_types_xml = archive.read("[Content_Types].xml").decode(
+                "utf-8", errors="replace"
+            )
+            for macro_ct in _MACRO_CONTENT_TYPES:
+                if macro_ct in content_types_xml.lower():
+                    reasons.append(f"Macro content type detected in [Content_Types].xml: {macro_ct}")
+                    break
+    except (OSError, zipfile.BadZipFile):
+        pass
+    return reasons
+
+
 def _format_from_mime(mime_type: str) -> FileFormat:
     lowered = mime_type.lower()
     if lowered in PDF_MIME_TYPES:

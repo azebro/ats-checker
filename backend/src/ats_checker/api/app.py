@@ -36,7 +36,7 @@ from ats_checker.core.models import (
     MarketProfile,
     ValidationJob,
 )
-from ats_checker.parsers.base import detect_file_format
+from ats_checker.parsers.base import check_docx_safety, detect_file_format
 from ats_checker.pipeline.jobs import JobManager
 from ats_checker.pipeline.orchestrator import PipelineOrchestrator
 from ats_checker.pipeline.stage1_triage import MAX_FILE_SIZE_BYTES, FileTriageStage
@@ -57,7 +57,7 @@ app = FastAPI(title=settings.app_name, version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"] if settings.is_development else settings.allowed_origins,
-    allow_credentials=True,
+    allow_credentials=not settings.is_development,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -153,6 +153,18 @@ def _validate_upload(file: UploadFile, content: bytes) -> None:
                 },
             },
         )
+
+    if detected.format is FileFormat.DOCX:
+        safety_issues = check_docx_safety(content)
+        if safety_issues:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail={
+                    "code": "unsafe_document",
+                    "message": "The uploaded document failed safety checks.",
+                    "details": {"issues": safety_issues},
+                },
+            )
 
 
 @app.middleware("http")
@@ -274,8 +286,33 @@ async def validate_cv(
     jd_text: str | None = Form(default=None),
     market_profile: str = Form(default="uk"),
 ) -> dict[str, object]:
-    content = await file.read()
+    # Stream-read with early termination to prevent OOM from huge uploads
+    chunks: list[bytes] = []
+    total = 0
+    while chunk := await file.read(64 * 1024):
+        total += len(chunk)
+        if total > MAX_FILE_SIZE_BYTES:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail={
+                    "code": "file_too_large",
+                    "message": "Uploaded file exceeds the 5MB limit.",
+                    "details": {"max_size_bytes": MAX_FILE_SIZE_BYTES},
+                },
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
     _validate_upload(file, content)
+
+    if jd_text is not None and len(jd_text) > 50_000:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "code": "jd_text_too_large",
+                "message": "Job description text exceeds the 50,000 character limit.",
+                "details": {"length": len(jd_text), "max_length": 50_000},
+            },
+        )
 
     filename = file.filename or "upload.pdf"
     file_input = FileInput(
