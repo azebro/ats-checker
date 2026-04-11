@@ -1,0 +1,90 @@
+name: Deploy Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: ACR image tag to deploy
+        required: false
+        default: latest
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-${{ github.event.inputs.environment || 'test' }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.13"
+  IMAGE_NAME: ats-checker
+
+jobs:
+  deploy:
+    name: Deploy to test
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Log in to ACR
+        run: az acr login --name ${{ vars.ACR_NAME }}
+      - name: Deploy to Container Apps
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.event.inputs.image_tag || 'latest' }}
+          containerAppName: ${{ vars.CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
+          resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+          disableTelemetry: true
+
+  integration-tests:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    needs: deploy
+    environment: test
+    env:
+      TEST_BASE_URL: ${{ vars.CONTAINER_APP_URL }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          working-directory: backend
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Run integration tests
+        run: uv run pytest tests -m "integration"
+
+  bakeoff-tests:
+    name: Bake-off tests
+    runs-on: ubuntu-latest
+    needs: deploy
+    environment: test
+    env:
+      TEST_BASE_URL: ${{ vars.CONTAINER_APP_URL }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          working-directory: backend
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Run bake-off tests
+        run: uv run pytest tests -m "bakeoff"

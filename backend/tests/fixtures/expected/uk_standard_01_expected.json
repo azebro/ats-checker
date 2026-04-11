@@ -1,0 +1,99 @@
+{
+  "contact": {
+    "name": "Amelia Thompson",
+    "email": "amelia.thompson@example.co.uk",
+    "phone": "+44 7700 900123",
+    "location": "Leeds, West Yorkshire",
+    "linkedin": "https://linkedin.com/in/amelia-thompson-pm",
+    "github": null
+  },
+  "summary": "Organised project coordinator with six years of experience supporting digital change programmes, process improvements, and client delivery for UK businesses.",
+  "experience": [
+    {
+      "title": "Project Coordinator",
+      "company": "Northbridge Solutions Ltd",
+      "location": "Leeds",
+      "start": "2022-01-01",
+      "end": "2024-03-31",
+      "duration_months": 27,
+      "description": "Coordinated a cloud migration workstream for three regional clients.",
+      "skills": []
+    },
+    {
+      "title": "Operations Assistant",
+      "company": "Calder Masonry Group",
+      "location": "Bradford",
+      "start": "2018-07-01",
+      "end": "2021-12-31",
+      "duration_months": 42,
+      "description": "Managed diaries, purchase orders, and internal project documentation.",
+      "skills": []
+    }
+  ],
+  "education": [
+    {
+      "degree_type": "BSc (Hons)",
+      "field": "Business Management",
+      "institution": "University of Leeds",
+      "graduation_date": "2018",
+      "gpa": null
+    },
+    {
+      "degree_type": "A-Levels",
+      "field": "Business (A), English Literature (B), History (B)",
+      "institution": null,
+      "graduation_date": null,
+      "gpa": null
+    },
+    {
+      "degree_type": "GCSEs",
+      "field": "including Mathematics and English, grades A*-C",
+      "institution": null,
+      "graduation_date": null,
+      "gpa": null
+    }
+  ],
+  "skills": [
+    {
+      "name": "Project coordination",
+      "canonical_name": "project coordination",
+      "esco_uri": null,
+      "category": null,
+      "proficiency": null
+    },
+    {
+      "name": "Stakeholder management",
+      "canonical_name": "stakeholder management",
+      "esco_uri": null,
+      "category": null,
+      "proficiency": null
+    }
+  ],
+  "certifications": [
+    {
+      "name": "PRINCE2 Foundation, AXELOS, 2022",
+      "issuer": "AXELOS",
+      "date": "2022"
+    }
+  ],
+  "languages": [],
+  "total_experience": {
+    "years": 5,
+    "months": 9
+  },
+  "uk_fields": {
+    "right_to_work": null,
+    "notice_period": "one week's notice.",
+    "driving_licence": null,
+    "security_clearance": null
+  },
+  "extraction_meta": {
+    "provider_id": "handcrafted",
+    "model_id": "golden-fixture",
+    "prompt_hash": "uk-standard-01",
+    "confidence": 1.0,
+    "fallback_used": false,
+    "token_usage": 0,
+    "cost_usd": 0.0
+  }
+}

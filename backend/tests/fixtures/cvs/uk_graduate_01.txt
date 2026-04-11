@@ -1,0 +1,51 @@
+Sophie Patel
+Nottingham
++44 7700 900789
+sophie.patel@example.co.uk
+linkedin.com/in/sophie-patel-data
+
+Personal Statement
+Recent data science graduate with strong analytical skills, practical project
+experience, and part-time customer-facing work. Looking to begin a graduate
+career where I can apply Python, SQL, and clear communication.
+
+Education
+BSc (Hons) Data Science, Nottingham Trent University, 2024
+Relevant modules: Data Visualisation, Machine Learning, Statistics, Databases
+Dissertation: Predicting student engagement using classification models
+A-Levels: Mathematics (A), Computer Science (A), Economics (B)
+GCSEs including English Language, Mathematics, and Science, grades 8-6
+
+Work Experience
+Student Ambassador | Nottingham Trent University
+Sep 2022 - Jun 2024
+- Gave campus tours and answered questions for prospective students and parents.
+- Recorded event feedback and supported open day logistics.
+- Represented the university professionally to large audiences.
+
+Barista | Green Lane Coffee House | Nottingham
+Jul 2021 - Aug 2022
+- Served customers, balanced tills, and supported weekend stock counts.
+- Trained new starters on service standards and opening routines.
+- Resolved customer queries with a friendly and practical approach.
+
+Key Skills
+Python
+SQL
+Excel
+Power BI
+Presentation skills
+Teamwork
+Time management
+
+Projects
+Built a dashboard showing student society engagement trends in Power BI.
+Analysed survey data in Python using pandas and seaborn.
+Presented findings to tutors and peers in a final-year showcase.
+
+Additional Information
+Right to Work: British Citizen
+Volunteer mentor for first-year students.
+
+Interests
+Parkrun, photography, and women in technology meetups.

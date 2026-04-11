@@ -1,0 +1,93 @@
+{
+  "contact": {
+    "name": "Sophie Patel",
+    "email": "sophie.patel@example.co.uk",
+    "phone": "+44 7700 900789",
+    "location": "Nottingham",
+    "linkedin": "https://linkedin.com/in/sophie-patel-data",
+    "github": null
+  },
+  "summary": "Recent data science graduate with strong analytical skills, practical project experience, and part-time customer-facing work.",
+  "experience": [
+    {
+      "title": "Student Ambassador",
+      "company": "Nottingham Trent University",
+      "location": "Nottingham",
+      "start": "2022-09-01",
+      "end": "2024-06-30",
+      "duration_months": 22,
+      "description": "Gave campus tours and answered questions for prospective students and parents.",
+      "skills": []
+    },
+    {
+      "title": "Barista",
+      "company": "Green Lane Coffee House",
+      "location": "Nottingham",
+      "start": "2021-07-01",
+      "end": "2022-08-31",
+      "duration_months": 14,
+      "description": "Served customers, balanced tills, and supported weekend stock counts.",
+      "skills": []
+    }
+  ],
+  "education": [
+    {
+      "degree_type": "BSc (Hons)",
+      "field": "Data Science",
+      "institution": "Nottingham Trent University",
+      "graduation_date": "2024",
+      "gpa": null
+    },
+    {
+      "degree_type": "A-Levels",
+      "field": "Mathematics (A), Computer Science (A), Economics (B)",
+      "institution": null,
+      "graduation_date": null,
+      "gpa": null
+    },
+    {
+      "degree_type": "GCSEs",
+      "field": "including English Language, Mathematics, and Science, grades 8-6",
+      "institution": null,
+      "graduation_date": null,
+      "gpa": null
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "canonical_name": "python",
+      "esco_uri": null,
+      "category": null,
+      "proficiency": null
+    },
+    {
+      "name": "SQL",
+      "canonical_name": "sql",
+      "esco_uri": null,
+      "category": null,
+      "proficiency": null
+    }
+  ],
+  "certifications": [],
+  "languages": [],
+  "total_experience": {
+    "years": 3,
+    "months": 0
+  },
+  "uk_fields": {
+    "right_to_work": "British Citizen",
+    "notice_period": null,
+    "driving_licence": null,
+    "security_clearance": null
+  },
+  "extraction_meta": {
+    "provider_id": "handcrafted",
+    "model_id": "golden-fixture",
+    "prompt_hash": "uk-graduate-01",
+    "confidence": 1.0,
+    "fallback_used": false,
+    "token_usage": 0,
+    "cost_usd": 0.0
+  }
+}

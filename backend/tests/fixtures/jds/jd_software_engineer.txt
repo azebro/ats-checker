@@ -1,0 +1,23 @@
+Software Engineer
+Location: Manchester or Leeds (hybrid)
+
+We are looking for an experienced Software Engineer to join our platform team.
+You will design, build, and support backend services used across multiple
+customer products.
+
+Required
+- 5+ years of professional software engineering experience
+- Strong Python development skills
+- Hands-on experience with AWS
+- Experience building APIs and working with SQL databases
+- Bachelor's degree in Computer Science or a related subject
+
+Preferred
+- React experience
+- TypeScript experience
+- Familiarity with CI/CD and infrastructure automation
+
+Responsibilities
+- Deliver reliable services in a collaborative agile environment
+- Contribute to code reviews, design discussions, and technical documentation
+- Support continuous improvement of deployment and monitoring practices

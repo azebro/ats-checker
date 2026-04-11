@@ -1,0 +1,21 @@
+Data Analyst
+Location: Nottingham (hybrid)
+
+We are hiring a Data Analyst to support reporting, insight generation, and
+business decision-making across commercial teams.
+
+Required
+- Strong SQL skills
+- Python for data analysis
+- Advanced Microsoft Excel
+- Bachelor's degree or equivalent qualification
+- Ability to communicate findings clearly to non-technical stakeholders
+
+Preferred
+- Experience with Power BI
+- Exposure to statistics or forecasting techniques
+
+Responsibilities
+- Clean, analyse, and visualise operational datasets
+- Produce weekly and monthly management reports
+- Work with stakeholders to define reporting requirements

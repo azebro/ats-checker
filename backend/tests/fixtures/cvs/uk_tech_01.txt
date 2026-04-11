@@ -1,0 +1,47 @@
+Daniel Price
+Manchester
+07700 900321
+daniel.price@example.co.uk
+linkedin.com/in/daniel-price-eng
+github.com/dprice-dev
+
+Professional Summary
+Cloud-focused software engineer with experience building Python services,
+automating deployments, and improving platform observability for growing UK
+technology teams.
+
+Technical Skills
+Languages: Python, TypeScript, SQL, Bash
+Frameworks: FastAPI, Django, React
+Cloud: AWS, Azure
+Tools: Docker, Terraform, GitHub Actions, PostgreSQL, Linux
+
+Work Experience
+Senior Software Engineer | Lantern Data Systems | Manchester
+Feb 2022 - Mar 2024
+- Built FastAPI services and event-driven workers for customer reporting.
+- Introduced infrastructure-as-code templates in Terraform.
+- Reduced deployment issues by improving CI/CD checks and observability.
+
+Software Engineer | Peakware Digital | Manchester
+Jan 2020 - Jan 2022
+- Delivered API integrations and internal dashboards using Python and React.
+- Worked closely with product managers to shape sprint priorities.
+- Improved automated test coverage and logging standards.
+
+Junior Developer | Northern Apps Studio | Salford
+Jul 2018 - Dec 2019
+- Supported feature delivery across Django applications and admin portals.
+- Fixed defects, wrote documentation, and participated in code reviews.
+- Learned agile delivery practices and stakeholder communication.
+
+Education
+BSc (Hons) Computer Science, University of Sheffield, 2018
+
+Certifications
+AWS Certified Developer - Associate, Amazon Web Services, 2023
+Microsoft Certified: Azure Fundamentals, Microsoft, 2022
+
+Additional Information
+GitHub portfolio available at github.com/dprice-dev
+Open to hybrid roles in Manchester, Leeds, or Sheffield.
