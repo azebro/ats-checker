@@ -9,6 +9,7 @@ from ats_checker.core.models import (
     EducationEntry,
     ExperienceSummary,
     FileFormat,
+    GapItem,
     LayoutReport,
     LayoutRisk,
     MatchResult,
@@ -528,3 +529,184 @@ def test_report_generator_returns_structured_json_and_cv_recommendations() -> No
     assert "dimensions" in payload
     assert "binary_checks" in payload
     assert "recommendations" in payload
+
+
+def test_keyword_alignment_contextual_placement_weighting() -> None:
+    """Skills in experience sections score higher than skills-only or summary-only."""
+    experience_match = build_keyword_alignment_dimension(
+        MatchResult(
+            skill_matches=[
+                SkillMatch(
+                    skill="Python", match_type="exact", cv_location="experience"
+                ),
+            ],
+            missing_required=["SQL"],
+            overall_match_pct=50.0,
+        )
+    )
+    skills_match = build_keyword_alignment_dimension(
+        MatchResult(
+            skill_matches=[
+                SkillMatch(
+                    skill="Python", match_type="exact", cv_location="skills"
+                ),
+            ],
+            missing_required=["SQL"],
+            overall_match_pct=50.0,
+        )
+    )
+    summary_match = build_keyword_alignment_dimension(
+        MatchResult(
+            skill_matches=[
+                SkillMatch(
+                    skill="Python", match_type="exact", cv_location="summary"
+                ),
+            ],
+            missing_required=["SQL"],
+            overall_match_pct=50.0,
+        )
+    )
+
+    assert experience_match.score > skills_match.score
+    assert skills_match.score > summary_match.score
+
+
+def test_keyword_alignment_match_type_weighting() -> None:
+    """Exact matches score highest, then synonym, fuzzy, semantic."""
+
+    def score_with_type(match_type: str) -> int:
+        return build_keyword_alignment_dimension(
+            MatchResult(
+                skill_matches=[
+                    SkillMatch(
+                        skill="Python",
+                        match_type=match_type,
+                        cv_location="skills",
+                    ),
+                ],
+                missing_required=[],
+                overall_match_pct=100.0,
+            )
+        ).score
+
+    exact = score_with_type("exact")
+    synonym = score_with_type("synonym")
+    fuzzy = score_with_type("fuzzy")
+    semantic = score_with_type("semantic")
+
+    assert exact > synonym > fuzzy > semantic
+
+
+def test_gap_analysis_identifies_all_gap_types() -> None:
+    match_result = MatchResult(
+        skill_matches=[
+            SkillMatch(
+                skill="Python", match_type="exact", cv_location="skills"
+            ),
+            SkillMatch(
+                skill="FastAPI",
+                match_type="fuzzy",
+                confidence=0.85,
+                cv_location="experience",
+            ),
+            SkillMatch(
+                skill="Cloud Computing",
+                match_type="semantic",
+                confidence=0.72,
+                cv_location="skills",
+            ),
+        ],
+        missing_required=["Docker"],
+        missing_preferred=["Kubernetes"],
+        overall_match_pct=60.0,
+    )
+    candidate = make_candidate()
+
+    generator = ReportGenerator()
+    gaps = generator.build_gap_analysis(match_result, candidate)
+
+    gap_types = {g.gap_type for g in gaps}
+    assert "missing_required" in gap_types
+    assert "missing_preferred" in gap_types
+    assert "partial_match" in gap_types
+    assert "semantic_only" in gap_types
+
+    missing_req = [g for g in gaps if g.gap_type == "missing_required"]
+    assert len(missing_req) == 1
+    assert missing_req[0].skill == "Docker"
+
+    missing_pref = [g for g in gaps if g.gap_type == "missing_preferred"]
+    assert len(missing_pref) == 1
+    assert missing_pref[0].skill == "Kubernetes"
+
+    fuzzy_gaps = [g for g in gaps if g.gap_type == "partial_match"]
+    assert len(fuzzy_gaps) == 1
+    assert fuzzy_gaps[0].skill == "FastAPI"
+
+    semantic_gaps = [g for g in gaps if g.gap_type == "semantic_only"]
+    assert len(semantic_gaps) == 1
+    assert semantic_gaps[0].skill == "Cloud Computing"
+
+
+def test_score_comparison_between_standalone_and_full_modes() -> None:
+    engine = ScoringEngine()
+    match_result = MatchResult(
+        skill_matches=[
+            SkillMatch(
+                skill="Python",
+                match_type="exact",
+                cv_location="skills,experience",
+            ),
+        ],
+        missing_required=["Docker", "Kubernetes"],
+        overall_match_pct=33.33,
+    )
+
+    score_report = engine.score(
+        ScoringInput(
+            layout_report=make_layout_report(),
+            candidate=make_candidate(),
+            match_result=match_result,
+        )
+    )
+
+    assert score_report.mode is ScoringMode.FULL_SCORE
+    assert score_report.score_comparison
+    assert "standalone_total" in score_report.score_comparison
+    assert "full_total" in score_report.score_comparison
+    assert "score_delta" in score_report.score_comparison
+    assert "dimensions" in score_report.score_comparison
+    assert (
+        score_report.score_comparison["standalone_total"]
+        != score_report.score_comparison["full_total"]
+    )
+    assert score_report.score_comparison["standalone_total"] == 100
+
+
+def test_gap_suggestions_are_actionable_and_uk_appropriate() -> None:
+    match_result = MatchResult(
+        skill_matches=[
+            SkillMatch(
+                skill="Azure DevOps",
+                match_type="semantic",
+                confidence=0.71,
+                cv_location="skills",
+            ),
+        ],
+        missing_required=["Terraform"],
+        missing_preferred=[],
+        overall_match_pct=50.0,
+    )
+
+    generator = ReportGenerator()
+    gaps = generator.build_gap_analysis(match_result, make_candidate())
+
+    for gap in gaps:
+        assert gap.suggestion
+        assert "resume" not in gap.suggestion.lower()
+
+    missing = next(g for g in gaps if g.gap_type == "missing_required")
+    assert "skills section" in missing.suggestion.lower()
+
+    semantic = next(g for g in gaps if g.gap_type == "semantic_only")
+    assert "exact keyword" in semantic.suggestion.lower()

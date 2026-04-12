@@ -123,7 +123,9 @@ def check_docx_safety(file: bytes) -> list[str]:
                 if macro_ct in content_types_xml.lower():
                     reasons.append(f"Macro content type detected in [Content_Types].xml: {macro_ct}")
                     break
-    except (OSError, zipfile.BadZipFile):
+    except zipfile.BadZipFile:
+        reasons.append("File is not a valid ZIP/DOCX archive.")
+    except OSError:
         pass
     return reasons
 

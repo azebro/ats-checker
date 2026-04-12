@@ -25,7 +25,7 @@ class KeywordMatcher(BaseMatcher):
                         match_type="exact",
                         confidence=1.0,
                         cv_location=",".join(locations),
-                        jd_requirement=requirement,
+                        jd_requirement="required",
                     )
                 )
             else:
@@ -40,7 +40,7 @@ class KeywordMatcher(BaseMatcher):
                         match_type="exact",
                         confidence=1.0,
                         cv_location=",".join(locations),
-                        jd_requirement=preference,
+                        jd_requirement="preferred",
                     )
                 )
             else:

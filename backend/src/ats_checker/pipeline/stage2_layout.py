@@ -24,7 +24,12 @@ class LayoutAnalyzer:
 
     def analyze(self, parse_result: ParseResult) -> LayoutReport:
         text = parse_result.reading_order_text or parse_result.raw_text
-        sections = self.section_detector.detect_sections(text)
+        heading_map = parse_result.metadata.get("heading_synonyms")
+        section_detector = self.section_detector
+        if isinstance(heading_map, dict):
+            section_detector = SectionDetector(heading_map=heading_map)
+
+        sections = section_detector.detect_sections(text)
 
         multi_column = self._detect_multi_column(text, parse_result)
         has_tables = self._detect_tables(text)
@@ -93,7 +98,7 @@ class LayoutAnalyzer:
                 )
             )
 
-        risks.extend(self.section_detector.last_risks)
+        risks.extend(section_detector.last_risks)
         risks.extend(hidden_text_risks)
 
         return LayoutReport(

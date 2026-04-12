@@ -6,7 +6,7 @@ from pathlib import Path
 from time import perf_counter
 from collections.abc import Awaitable, Callable
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import uvicorn
 from fastapi import (
@@ -23,6 +23,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from ats_checker.api.middleware import RateLimitMiddleware, RequestTimingMiddleware
+from ats_checker.api.versioning import API_VERSION, get_api_info
+from ats_checker.core.cache import default_llm_response_cache
 from ats_checker.core.config import get_settings
 from ats_checker.core.errors import (
     ATSCheckerError,
@@ -30,11 +33,13 @@ from ats_checker.core.errors import (
     JobNotFoundError,
     ParsingError,
 )
+from ats_checker.core.audit import AuditLogger
+from ats_checker.core.data_manager import DataManager
+from ats_checker.core.market_profiles import MarketProfileRegistry
 from ats_checker.core.models import (
     FileFormat,
     FileInput,
     MarketContext,
-    MarketProfile,
     ValidationJob,
 )
 from ats_checker.parsers.base import check_docx_safety, detect_file_format
@@ -54,7 +59,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("ats_checker.api")
 
-app = FastAPI(title=settings.app_name, version="0.1.0")
+app = FastAPI(title=settings.app_name, version=API_VERSION)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"] if settings.is_development else settings.allowed_origins,
@@ -62,22 +67,32 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(RequestTimingMiddleware)
+app.add_middleware(RateLimitMiddleware, requests_per_minute=600, burst_limit=50)
 
 job_manager = JobManager()
-orchestrator = PipelineOrchestrator(job_manager)
+audit_logger = AuditLogger()
+data_manager = DataManager(job_manager, audit_logger)
+orchestrator = PipelineOrchestrator(job_manager, audit_logger=audit_logger)
+llm_response_cache = default_llm_response_cache
 
 _ALLOWED_EXTENSIONS = {".pdf", ".docx"}
 _SUPPORTED_FORMATS = {FileFormat.PDF, FileFormat.DOCX}
-_VERSION = "0.1.0"
 
 
 def _build_market_context(market_profile: str) -> MarketContext:
     profile_id = market_profile.strip().lower() or "uk"
-    if profile_id == "uk":
-        return MarketContext(profile=MarketProfile.uk_default())
-    return MarketContext(
-        profile=MarketProfile(profile_id=profile_id, name=profile_id.upper())
-    )
+    try:
+        return MarketContext(profile=MarketProfileRegistry.get(profile_id))
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "code": "invalid_market_profile",
+                "message": str(exc),
+                "details": {"market_profile": profile_id},
+            },
+        ) from exc
 
 
 def _error_response(
@@ -261,7 +276,19 @@ async def handle_unexpected_error(request: Request, exc: Exception) -> JSONRespo
 
 @app.get("/api/v1/health")
 async def health() -> dict[str, str]:
-    return {"status": "healthy", "version": _VERSION}
+    return {"status": "healthy", "version": API_VERSION}
+
+
+@app.get("/api/v1/version")
+async def api_version() -> dict[str, object]:
+    """Return API version information."""
+    return get_api_info()
+
+
+@app.get("/api/v1/cache/stats")
+async def cache_stats() -> dict[str, object]:
+    """Return LLM cache statistics."""
+    return llm_response_cache.stats()
 
 
 @app.get("/api/v1/health/ready")
@@ -283,12 +310,193 @@ async def ready() -> dict[str, object]:
     return {"status": "ready"}
 
 
+@app.get("/api/v1/profiles")
+async def list_market_profiles() -> dict[str, object]:
+    profiles = [profile.model_dump(mode="json") for profile in MarketProfileRegistry.list_profiles()]
+    return {"profiles": profiles}
+
+
+@app.get("/api/v1/ats-profiles")
+async def list_ats_profiles() -> dict[str, object]:
+    """List available ATS vendor profiles."""
+    from ats_checker.scoring.ats_profiles import ATSProfileRegistry
+    registry = ATSProfileRegistry()
+    return {"profiles": [
+        {
+            "vendor_id": p.vendor_id,
+            "vendor_name": p.vendor_name,
+            "description": p.description,
+            "regions": p.regions,
+        } for p in registry.list_profiles()
+    ]}
+
+
+@app.post("/api/v1/cv/simulate-ats", status_code=status.HTTP_200_OK)
+async def simulate_ats(
+    request: Request,
+    file: UploadFile = File(...),
+    jd_text: str | None = Form(default=None),
+    market_profile: str = Form(default="uk"),
+    vendors: str | None = Form(default=None),
+) -> dict[str, object]:
+    form = await request.form()
+    market_profile_explicit = "market_profile" in form
+
+    chunks: list[bytes] = []
+    total = 0
+    while chunk := await file.read(64 * 1024):
+        total += len(chunk)
+        if total > MAX_FILE_SIZE_BYTES:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail={
+                    "code": "file_too_large",
+                    "message": "Uploaded file exceeds the 5MB limit.",
+                    "details": {"max_size_bytes": MAX_FILE_SIZE_BYTES},
+                },
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
+    _validate_upload(file, content)
+
+    if jd_text is not None and len(jd_text) > 50_000:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "code": "jd_text_too_large",
+                "message": "Job description text exceeds the 50,000 character limit.",
+                "details": {"length": len(jd_text), "max_length": 50_000},
+            },
+        )
+
+    filename = file.filename or "upload.pdf"
+    file_input = FileInput(
+        content=content,
+        filename=filename,
+        content_type=file.content_type or "application/octet-stream",
+        market_context=_build_market_context(market_profile),
+    )
+    job = job_manager.create_job(file_input)
+    
+    vendor_ids = [v.strip() for v in vendors.split(",")] if vendors else None
+    
+    result = await asyncio.to_thread(
+        orchestrator.simulate,
+        job.job_id,
+        content,
+        filename,
+        jd_text,
+        market_profile,
+        vendor_ids,
+        market_profile_explicit=market_profile_explicit,
+        content_type=file.content_type or "application/octet-stream",
+    )
+    completed_job = _require_job(str(job.job_id))
+    return {
+        "job_id": str(completed_job.job_id),
+        "status": completed_job.status.value,
+        "result": {
+            "vendor_results": [
+                {
+                    "vendor_id": r.vendor_id,
+                    "vendor_name": r.vendor_name,
+                    "adjusted_score": r.adjusted_score,
+                    "interpretation": r.interpretation,
+                    "key_issues": r.key_issues,
+                    "recommendations": r.recommendations,
+                }
+                for r in result.vendor_results
+            ],
+            "best_score": {
+                "vendor_id": result.best_score.vendor_id,
+                "adjusted_score": result.best_score.adjusted_score,
+            } if result.best_score else None,
+            "worst_score": {
+                "vendor_id": result.worst_score.vendor_id,
+                "adjusted_score": result.worst_score.adjusted_score,
+            } if result.worst_score else None,
+            "average_score": result.average_score,
+            "universal_issues": result.universal_issues,
+            "summary": result.summary,
+        }
+    }
+
+
+@app.post("/api/v1/cover-letter/validate", status_code=status.HTTP_200_OK)
+async def validate_cover_letter(
+    file: UploadFile = File(...),
+    jd_text: str = Form(default=""),
+    job_id: str = Form(default=""),
+) -> dict[str, object]:
+    """Validate a cover letter for ATS compatibility."""
+    chunks: list[bytes] = []
+    total = 0
+    while chunk := await file.read(64 * 1024):
+        total += len(chunk)
+        if total > MAX_FILE_SIZE_BYTES:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail={
+                    "code": "file_too_large",
+                    "message": "Uploaded file exceeds the 5MB limit.",
+                    "details": {"max_size_bytes": MAX_FILE_SIZE_BYTES},
+                },
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
+
+    if len(content) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={"code": "empty_file", "message": "Uploaded file is empty."},
+        )
+
+    cl_text = content.decode("utf-8", errors="replace")
+
+    from ats_checker.scoring.cover_letter import CoverLetterValidator
+
+    validator = CoverLetterValidator()
+
+    parsed_jd = None
+    if jd_text.strip():
+        from ats_checker.matchers.jd_parser import BasicJDParser
+
+        parsed_jd = BasicJDParser().parse(jd_text)
+
+    candidate = None
+    if job_id.strip():
+        job = job_manager.get_job(job_id)
+        if job is not None and job.result is not None:
+            # Candidate is not persisted on ScoreReport; skip consistency for API
+            pass
+
+    from dataclasses import asdict
+
+    result = validator.validate(cl_text, candidate=candidate, parsed_jd=parsed_jd)
+    return {
+        "parseability": result.parseability,
+        "content_relevance": result.content_relevance,
+        "structure": result.structure,
+        "consistency": result.consistency,
+        "total": result.total,
+        "binary_checks": [
+            {"name": c.name, "passed": c.passed, "message": c.message}
+            for c in result.binary_checks
+        ],
+        "recommendations": result.recommendations,
+    }
+
+
 @app.post("/api/v1/cv/validate", status_code=status.HTTP_200_OK)
 async def validate_cv(
+    request: Request,
     file: UploadFile = File(...),
     jd_text: str | None = Form(default=None),
     market_profile: str = Form(default="uk"),
 ) -> dict[str, object]:
+    form = await request.form()
+    market_profile_explicit = "market_profile" in form
+
     # Stream-read with early termination to prevent OOM from huge uploads
     chunks: list[bytes] = []
     total = 0
@@ -332,6 +540,7 @@ async def validate_cv(
         filename,
         jd_text,
         market_profile,
+        market_profile_explicit=market_profile_explicit,
         content_type=file.content_type or "application/octet-stream",
     )
     completed_job = _require_job(str(job.job_id))
@@ -353,6 +562,66 @@ async def delete_job(job_id: str) -> Response:
     if not deleted:
         raise JobNotFoundError(f"Job {job_id} was not found")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+# --- GDPR Data Subject Endpoints ---
+
+
+@app.get("/api/v1/user/data/{job_id}")
+async def export_user_data(job_id: UUID) -> dict:
+    """GDPR data portability — export all data for a validation job."""
+    return data_manager.export_user_data(job_id)
+
+
+@app.delete("/api/v1/user/data/{job_id}")
+async def delete_user_data(job_id: UUID) -> dict:
+    """GDPR right to erasure — delete all data for a validation job."""
+    return data_manager.delete_user_data(job_id)
+
+
+@app.get("/api/v1/user/data/{job_id}/retention")
+async def get_retention_info(job_id: UUID) -> dict:
+    """Get retention schedule for a validation job."""
+    return data_manager.get_retention_info(job_id)
+
+
+@app.get("/api/v1/privacy/policy")
+async def get_privacy_policy() -> dict:
+    """Return data processing summary for transparency."""
+    return {
+        "data_collected": [
+            "uploaded CV file (PDF/DOCX)",
+            "optional job description text",
+            "selected market profile",
+        ],
+        "processing_purposes": [
+            "ATS compatibility validation",
+            "keyword alignment scoring",
+            "formatting and structure analysis",
+        ],
+        "retention_period": "24 hours from upload",
+        "third_party_processors": [
+            {
+                "name": "Cloud LLM provider",
+                "purpose": "entity extraction and structured analysis",
+                "data_sent": "redacted CV text (PII removed before transmission)",
+            }
+        ],
+        "data_subject_rights": [
+            "Right to access (GET /api/v1/user/data/{job_id})",
+            "Right to erasure (DELETE /api/v1/user/data/{job_id})",
+            "Right to data portability (GET /api/v1/user/data/{job_id})",
+            "Right to information (GET /api/v1/privacy/policy)",
+        ],
+        "automated_decision_making": (
+            "Scoring is fully automated but advisory only. "
+            "No employment decisions are made by this system."
+        ),
+        "pii_handling": (
+            "Personal data (DOB, nationality, NI number, etc.) is redacted "
+            "before any third-party LLM processing."
+        ),
+    }
 
 
 def main() -> None:

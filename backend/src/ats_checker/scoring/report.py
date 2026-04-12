@@ -6,6 +6,7 @@ from typing import Any
 from ats_checker.core.models import (
     BinaryCheck,
     CandidateRecord,
+    GapItem,
     LayoutReport,
     MatchResult,
     Recommendation,
@@ -419,3 +420,101 @@ class ReportGenerator:
                     ),
                 ),
             )
+
+    def build_gap_analysis(
+        self,
+        match_result: MatchResult,
+        candidate: CandidateRecord,
+    ) -> list[GapItem]:
+        gaps: list[GapItem] = []
+        for skill in match_result.missing_required:
+            gaps.append(
+                GapItem(
+                    category="required",
+                    skill=skill,
+                    gap_type="missing_required",
+                    suggestion=(
+                        f"Add '{skill}' to your skills section "
+                        f"if you have this experience."
+                    ),
+                    match_confidence=0.0,
+                )
+            )
+        for skill in match_result.missing_preferred:
+            gaps.append(
+                GapItem(
+                    category="preferred",
+                    skill=skill,
+                    gap_type="missing_preferred",
+                    suggestion=(
+                        f"Consider adding '{skill}' if you have relevant "
+                        f"experience \u2014 it is listed as desirable."
+                    ),
+                    match_confidence=0.0,
+                )
+            )
+        for sm in match_result.skill_matches:
+            category = (
+                "preferred" if sm.jd_requirement == "preferred" else "required"
+            )
+            if sm.match_type == "fuzzy":
+                gaps.append(
+                    GapItem(
+                        category=category,
+                        skill=sm.skill,
+                        gap_type="partial_match",
+                        suggestion=(
+                            f"Your CV shows a close match for '{sm.skill}' "
+                            f"\u2014 consider also explicitly listing this "
+                            f"exact term for ATS clarity."
+                        ),
+                        match_confidence=sm.confidence,
+                    )
+                )
+            elif sm.match_type == "semantic":
+                gaps.append(
+                    GapItem(
+                        category=category,
+                        skill=sm.skill,
+                        gap_type="semantic_only",
+                        suggestion=(
+                            f"Your CV mentions content semantically related "
+                            f"to '{sm.skill}' \u2014 consider adding the exact "
+                            f"keyword."
+                        ),
+                        match_confidence=sm.confidence,
+                    )
+                )
+        return gaps
+
+    def build_score_comparison(
+        self,
+        standalone: ScoreReport,
+        full: ScoreReport,
+    ) -> dict[str, Any]:
+        return {
+            "standalone_total": standalone.total_score,
+            "full_total": full.total_score,
+            "standalone_band": standalone.interpretation_band,
+            "full_band": full.interpretation_band,
+            "keyword_alignment_impact": full.dimensions.keyword_alignment.score,
+            "score_delta": full.total_score - standalone.total_score,
+            "dimensions": {
+                "parseability": {
+                    "standalone": standalone.dimensions.parseability.score,
+                    "full": full.dimensions.parseability.score,
+                },
+                "section_completeness": {
+                    "standalone": standalone.dimensions.section_completeness.score,
+                    "full": full.dimensions.section_completeness.score,
+                },
+                "keyword_alignment": {
+                    "standalone": standalone.dimensions.keyword_alignment.score,
+                    "full": full.dimensions.keyword_alignment.score,
+                },
+                "consistency": {
+                    "standalone": standalone.dimensions.consistency.score,
+                    "full": full.dimensions.consistency.score,
+                },
+            },
+        }

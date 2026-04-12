@@ -117,6 +117,8 @@ class MarketProfile(ModelBase):
     max_pages: int = 2
     photo_policy: PhotoPolicy = PhotoPolicy.DISCOURAGED
     date_format: str = "Month YYYY"
+    languages: list[str] = Field(default_factory=lambda: ["en"])
+    validation_rules: dict[str, Any] = Field(default_factory=dict)
     heading_synonyms: dict[str, list[str]] = Field(
         default_factory=lambda: DEFAULT_UK_HEADING_SYNONYMS.copy()
     )
@@ -395,6 +397,14 @@ class Recommendation(ModelBase):
     fix_suggestion: str
 
 
+class GapItem(ModelBase):
+    category: str
+    skill: str
+    gap_type: str
+    suggestion: str
+    match_confidence: float = 0.0
+
+
 class ScoreReport(ModelBase):
     total_score: int = Field(default=0, ge=0, le=100)
     mode: ScoringMode = ScoringMode.STANDALONE
@@ -403,6 +413,8 @@ class ScoreReport(ModelBase):
     binary_checks: list[BinaryCheck] = Field(default_factory=list)
     recommendations: list[Recommendation] = Field(default_factory=list)
     interpretation_band: str = "Likely Issues"
+    gap_analysis: list[GapItem] = Field(default_factory=list)
+    score_comparison: dict[str, Any] = Field(default_factory=dict)
 
 
 class JobError(ModelBase):

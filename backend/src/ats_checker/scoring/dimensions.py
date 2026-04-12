@@ -9,6 +9,7 @@ from ats_checker.core.models import (
     FileFormat,
     LayoutReport,
     MatchResult,
+    SkillMatch,
     SubScore,
 )
 
@@ -20,6 +21,19 @@ _MONTH_YEAR_RE = re.compile(
 _NUMERIC_DATE_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{1,2}/\d{4}\b")
 _ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 _YEAR_ONLY_RE = re.compile(r"\b(?:19|20)\d{2}\b")
+
+_MATCH_TYPE_WEIGHTS: dict[str, float] = {
+    "exact": 1.0,
+    "synonym": 0.95,
+    "fuzzy": 0.85,
+    "semantic": 0.70,
+}
+
+_PLACEMENT_WEIGHTS: dict[str, float] = {
+    "experience": 1.2,
+    "skills": 1.0,
+    "summary": 0.8,
+}
 
 
 def build_parseability_dimension(layout_report: LayoutReport) -> DimensionScore:
@@ -134,22 +148,53 @@ def build_section_completeness_dimension(
 def build_keyword_alignment_dimension(match_result: MatchResult | None) -> DimensionScore:
     if match_result is None:
         return DimensionScore.empty("keyword_alignment", 25)
+
+    required_matches: list[SkillMatch] = []
+    preferred_matches: list[SkillMatch] = []
+    for sm in match_result.skill_matches:
+        if sm.jd_requirement == "preferred":
+            preferred_matches.append(sm)
+        else:
+            required_matches.append(sm)
+
+    total_required = len(required_matches) + len(match_result.missing_required)
+    total_preferred = len(preferred_matches) + len(match_result.missing_preferred)
+    has_preferred = total_preferred > 0
+
+    required_max = 15 if has_preferred else 20
+    preferred_max = 5 if has_preferred else 0
+
+    required_score = _score_weighted_matches(
+        required_matches, total_required, required_max
+    )
+    preferred_score = _score_weighted_matches(
+        preferred_matches, total_preferred, preferred_max
+    )
+
     required_ratio = max(0.0, min(match_result.overall_match_pct / 100, 1.0))
-    exact_score = round(required_ratio * 15)
-    synonym_score = round(required_ratio * 5)
     coverage_score = _score_section_coverage(match_result, required_ratio)
+
+    skill_sub_scores = _build_skill_sub_scores(match_result.skill_matches)
+
     sub_scores = [
         SubScore(
-            name="required_exact_match",
-            score=exact_score,
-            max_score=15,
-            details="Scores the proportion of required JD skills found in the CV.",
+            name="required_skills",
+            score=required_score,
+            max_score=required_max,
+            details=(
+                f"Matched {len(required_matches)}/{total_required} required skills, "
+                f"weighted by match type and CV placement."
+            ),
         ),
         SubScore(
-            name="synonym_and_fuzzy",
-            score=synonym_score,
-            max_score=5,
-            details="Phase 1 placeholder scaled from required-skill coverage.",
+            name="preferred_skills",
+            score=preferred_score,
+            max_score=preferred_max,
+            details=(
+                f"Matched {len(preferred_matches)}/{total_preferred} preferred skills."
+                if has_preferred
+                else "No preferred skills specified in job description."
+            ),
         ),
         SubScore(
             name="coverage_across_sections",
@@ -157,10 +202,11 @@ def build_keyword_alignment_dimension(match_result: MatchResult | None) -> Dimen
             max_score=5,
             details="Rewards matched skills appearing across multiple CV sections.",
         ),
+        *skill_sub_scores,
     ]
     return DimensionScore(
         name="keyword_alignment",
-        score=min(sum(item.score for item in sub_scores), 25),
+        score=min(required_score + preferred_score + coverage_score, 25),
         max_score=25,
         sub_scores=sub_scores,
     )
@@ -235,6 +281,49 @@ def _score_text_extraction(text: str) -> int:
     if length > 50:
         return 4
     return 0
+
+
+def _best_placement_weight(cv_location: str | None) -> float:
+    if not cv_location:
+        return 1.0
+    locations = [part.strip() for part in cv_location.split(",")]
+    weights = [_PLACEMENT_WEIGHTS.get(loc, 1.0) for loc in locations]
+    return max(weights) if weights else 1.0
+
+
+def _score_weighted_matches(
+    matches: list[SkillMatch], total: int, max_points: int
+) -> int:
+    if total == 0 or max_points == 0:
+        return 0
+    weighted_sum = 0.0
+    for sm in matches:
+        match_weight = _MATCH_TYPE_WEIGHTS.get(sm.match_type, 0.7)
+        placement_weight = _best_placement_weight(sm.cv_location)
+        weighted_sum += match_weight * placement_weight
+    ratio = weighted_sum / total
+    return round(ratio * max_points)
+
+
+def _build_skill_sub_scores(skill_matches: list[SkillMatch]) -> list[SubScore]:
+    sub_scores: list[SubScore] = []
+    for sm in skill_matches:
+        match_weight = _MATCH_TYPE_WEIGHTS.get(sm.match_type, 0.7)
+        placement_weight = _best_placement_weight(sm.cv_location)
+        effective = match_weight * placement_weight
+        sub_scores.append(
+            SubScore(
+                name=f"skill_{sm.skill}",
+                score=round(effective * 100),
+                max_score=100,
+                details=(
+                    f"{sm.match_type} match ({sm.confidence:.0%}), "
+                    f"placement: {sm.cv_location or 'unknown'}, "
+                    f"effective weight: {effective:.2f}"
+                ),
+            )
+        )
+    return sub_scores
 
 
 def _score_section_coverage(match_result: MatchResult, required_ratio: float) -> int:

@@ -2,7 +2,28 @@
 
 ## Project State
 
-This project is in **pre-code / planning phase**. The `docs/` directory contains the complete design — no source code, build system, or tests exist yet. When implementation begins, update this file with build/test/lint commands.
+This project has completed **Phase 0–4 implementation**. The backend (Python/FastAPI), frontend (React/Next.js), infrastructure (Bicep), and CI/CD (GitHub Actions) are all in place with 293+ unit tests.
+
+### Build & Test Commands
+
+```bash
+# Backend
+cd backend
+uv sync                                    # Install dependencies
+uv run pytest tests/unit/ -q               # Run unit tests
+uv run ruff check src/                     # Lint
+uv run mypy src/                           # Type check
+
+# Frontend
+cd frontend
+npm install                                # Install dependencies
+npm run build                              # Build
+npm run dev                                # Dev server
+
+# Infrastructure
+cd infra
+az deployment group create --resource-group <rg> --template-file main.bicep --parameters parameters/dev.bicepparam
+```
 
 ## What This Project Is
 

@@ -120,7 +120,28 @@ def _upload_resume(
 def test_health_endpoint() -> None:
     response = client.get("/api/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "healthy", "version": "0.1.0"}
+    assert response.json() == {"status": "healthy", "version": "1.0.0"}
+
+
+def test_api_version_endpoint() -> None:
+    response = client.get("/api/v1/version")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "version": "1.0.0",
+        "supported_versions": ["1.0.0"],
+        "deprecation_notices": [],
+    }
+
+
+def test_cache_stats_endpoint() -> None:
+    response = client.get("/api/v1/cache/stats")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["size"] >= 0
+    assert payload["max_size"] == 1000
+    assert payload["ttl_seconds"] == 3600
 
 
 def test_ready_endpoint() -> None:

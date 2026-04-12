@@ -9,6 +9,7 @@ from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import APIError, APITimeoutError, AzureOpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
+from ats_checker.core.cache import LLMResponseCache, default_llm_response_cache
 from ats_checker.core.errors import ProviderError
 from ats_checker.core.models import ParsedJD
 from ats_checker.llm.explanation_generator import ExplanationGenerator
@@ -35,11 +36,15 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
         *,
         api_version: str = "2024-08-01-preview",
         timeout: float = 30.0,
+        cache: LLMResponseCache | None = None,
     ) -> None:
         self.endpoint: str | None = endpoint or os.getenv("AZURE_OPENAI_ENDPOINT")
-        self.deployment: str = deployment or os.getenv("AZURE_OPENAI_DEPLOYMENT", "default") or "default"
+        self.deployment: str = (
+            deployment or os.getenv("AZURE_OPENAI_DEPLOYMENT", "default") or "default"
+        )
         self.api_version = os.getenv("AZURE_OPENAI_API_VERSION", api_version)
         self.timeout = timeout
+        self.cache = cache or default_llm_response_cache
         self._client: AzureOpenAI | None = None
 
     def extract(self, text: str, schema: type[T]) -> ExtractionResult[T]:
@@ -51,6 +56,13 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
 
         prompt = self._build_prompt(text, schema)
         prompt_hash = sha256(prompt.encode("utf-8")).hexdigest()[:16]
+        cache_key = self.cache.make_key(self.deployment, prompt_hash, text)
+        cached_result = self.cache.get(cache_key)
+        if isinstance(cached_result, ExtractionResult):
+            result = cached_result.model_copy(deep=True)
+            result.token_usage = 0
+            result.cost_usd = 0.0
+            return result
 
         try:
             response = self._get_client().chat.completions.create(
@@ -92,7 +104,7 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
         try:
             payload = json.loads(raw_response)
             validated_output = schema.model_validate(payload)
-            return ExtractionResult[T](
+            result = ExtractionResult[T](
                 validated_output=validated_output,
                 raw_response=raw_response,
                 model_id=self.deployment,
@@ -104,7 +116,7 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
                 fallback_used=False,
             )
         except json.JSONDecodeError as exc:
-            return ExtractionResult[T](
+            result = ExtractionResult[T](
                 raw_response=raw_response,
                 validation_errors=[f"Invalid JSON response: {exc}"],
                 model_id=self.deployment,
@@ -115,7 +127,7 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
                 confidence=0.0,
             )
         except ValidationError as exc:
-            return ExtractionResult[T](
+            result = ExtractionResult[T](
                 raw_response=raw_response,
                 validation_errors=[error["msg"] for error in exc.errors()],
                 model_id=self.deployment,
@@ -125,6 +137,9 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
                 cost_usd=cost_usd,
                 confidence=0.2,
             )
+
+        self.cache.set(cache_key, result.model_copy(deep=True))
+        return result
 
     def parse(self, text: str) -> ExtractionResult[ParsedJD]:
         return self.extract(text, ParsedJD)

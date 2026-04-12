@@ -45,9 +45,9 @@ jobs:
         run: >
           curl --fail --show-error --silent
           --retry 5 --retry-delay 10 --retry-connrefused
-          "${{ vars.CONTAINER_APP_URL }}/health"
+          "${{ vars.CONTAINER_APP_URL }}/api/v1/health"
       - name: Health check
         run: |
-          response="$(curl --fail --show-error --silent "${{ vars.CONTAINER_APP_URL }}/health")"
+          response="$(curl --fail --show-error --silent "${{ vars.CONTAINER_APP_URL }}/api/v1/health")"
           echo "$response"
           echo "$response" | grep -Eiq "ok|healthy|status"

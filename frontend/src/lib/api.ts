@@ -1,0 +1,96 @@
+import {
+  type ApiErrorPayload,
+  type JobResponse,
+  type MarketProfile,
+  type PrivacyPolicy,
+  type ProfilesResponse,
+  type ValidateResponse
+} from "@/lib/types";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+class ApiError extends Error {
+  readonly status: number;
+  readonly requestId?: string;
+
+  constructor(message: string, status: number, requestId?: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.requestId = requestId;
+  }
+}
+
+async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...init,
+    headers: {
+      Accept: "application/json",
+      ...(init?.headers ?? {})
+    },
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    let payload: ApiErrorPayload | null = null;
+
+    try {
+      payload = (await response.json()) as ApiErrorPayload;
+    } catch {
+      payload = null;
+    }
+
+    const message = payload?.error?.message ?? `Request failed with status ${response.status}`;
+    throw new ApiError(message, response.status, payload?.request_id);
+  }
+
+  return (await response.json()) as T;
+}
+
+export async function validateCV(
+  file: File,
+  jd?: string,
+  profile?: string
+): Promise<ValidateResponse> {
+  const formData = new FormData();
+
+  formData.append("file", file);
+
+  if (jd && jd.trim().length > 0) {
+    formData.append("jd_text", jd);
+  }
+
+  if (profile && profile.trim().length > 0) {
+    formData.append("market_profile", profile);
+  }
+
+  return requestJson<ValidateResponse>("/api/v1/cv/validate", {
+    method: "POST",
+    body: formData
+  });
+}
+
+export async function getJobStatus(jobId: string): Promise<JobResponse> {
+  return requestJson<JobResponse>(`/api/v1/jobs/${jobId}`);
+}
+
+export async function getProfiles(): Promise<MarketProfile[]> {
+  const response = await requestJson<ProfilesResponse>("/api/v1/profiles");
+  return response.profiles;
+}
+
+export async function exportUserData(jobId: string): Promise<Record<string, unknown>> {
+  return requestJson<Record<string, unknown>>(`/api/v1/user/data/${jobId}`);
+}
+
+export async function deleteUserData(jobId: string): Promise<Record<string, unknown>> {
+  return requestJson<Record<string, unknown>>(`/api/v1/user/data/${jobId}`, {
+    method: "DELETE"
+  });
+}
+
+export async function getPrivacyPolicy(): Promise<PrivacyPolicy> {
+  return requestJson<PrivacyPolicy>("/api/v1/privacy/policy");
+}
+
+export { API_BASE, ApiError };

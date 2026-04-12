@@ -60,7 +60,6 @@ SECTION_HEADERS: dict[str, list[str]] = {
 class SectionDetector:
     """Rule-based UK/EU section detector for common ATS-friendly CV headings."""
 
-    section_pattern = re.compile(r"^\s*(?P<header>[A-Za-z][A-Za-z\s/&]+):?\s*$", re.IGNORECASE)
     separator_pattern = re.compile(r"^\s*[=\-_]{3,}\s*$")
 
     def __init__(self, heading_map: dict[str, list[str]] | None = None) -> None:
@@ -189,7 +188,7 @@ class SectionDetector:
         *,
         known_header: bool = False,
     ) -> bool:
-        if not header or cls.section_pattern.fullmatch(header) is None:
+        if not cls._matches_heading_pattern(header):
             return False
         words = header.split()
         if len(words) > 5 or len(header) > 40:
@@ -214,3 +213,13 @@ class SectionDetector:
     def _normalize_heading(value: str) -> str:
         normalized = re.sub(r"[^a-z/&\s]", "", value.lower())
         return re.sub(r"\s+", " ", normalized).strip()
+
+    @staticmethod
+    def _matches_heading_pattern(header: str) -> bool:
+        stripped = header.strip()
+        if not stripped or not stripped[0].isalpha():
+            return False
+        return all(
+            char.isalpha() or char.isspace() or char in {"/", "&", "-", "'"}
+            for char in stripped
+        )

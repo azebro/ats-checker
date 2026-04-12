@@ -112,6 +112,7 @@ class JobManager:
         status: JobStatus | None = None,
         current_stage: JobStage | str | None = None,
         stage: JobStage | str | None = None,
+        market_profile: MarketProfile | None = None,
         error: JobError | str | None = None,
         result: ScoreReport | None = None,
         stage_timings: dict[str, int] | None = None,
@@ -136,6 +137,9 @@ class JobManager:
                 job.current_stage = normalized_stage
             elif status in _TERMINAL_STATUSES:
                 job.current_stage = None
+
+            if market_profile is not None:
+                job.market_profile = market_profile
 
             normalized_error = self._normalise_error(error)
             if normalized_error is not None:
