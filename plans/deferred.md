@@ -5,9 +5,9 @@
 
 ## Status Summary
 
-- **38 total findings** across CRITICAL / HIGH / MEDIUM / LOW
+- **39 total findings** across CRITICAL / HIGH / MEDIUM / LOW
 - **14 fixed** in code during the review session (293 tests passing)
-- **24 deferred** — documented below for future sprints
+- **25 deferred** — documented below for future sprints
 
 ---
 
@@ -41,30 +41,31 @@
 
 | # | Source | Finding | Status |
 |---|--------|---------|--------|
-| 17 | Opus | Cover letter endpoint treats binary PDF upload as UTF-8 text | ⬜ **Deferred** — run through parser pipeline or restrict to `.txt` |
-| 18 | Opus | `CacheEntry` defined after `LLMResponseCache` in `cache.py` (readability) | ⬜ **Deferred** — reorder classes |
-| 19 | Opus | `.txt` not in `_ALLOWED_EXTENSIONS` despite pipeline support | ⬜ **Deferred** — intentional API restriction, add comment |
-| 20 | Opus | Stale TODO comments in `orchestrator.py` | ✅ Fixed — removed unused `uid` variable |
-| 21 | Opus | `BadZipFile` silently passes DOCX safety check | ✅ Fixed — returns safety failure |
-| 22 | GPT | Frontend has no tests, no CI job | ⬜ **Deferred** — add typecheck + build + component tests to CI |
-| 23 | GPT | Storage lifecycle policy doesn't guarantee 24h deletion | ⬜ **Deferred** — clarify language or add scheduled cleanup |
-| 24 | GPT | Frontend results page renders loading + error simultaneously | ⬜ **Deferred** — make loading depend on active fetch state only |
-| 25 | GPT | Frontend API calls have no timeout or abort path | ⬜ **Deferred** — wrap in `AbortController` with deadline |
-| 26 | GPT | Zip-bomb safety test asserts both 200 and 400 as passing | ⬜ **Deferred** — lock assertion to expected status code |
+| 17 | Manual | Frontend not deployed — `deploy.sh` and `main.bicep` have no frontend Container App, ACR build step, or static hosting module despite Phase 3.3 requiring "Docker build + deployment to Azure Container Apps" and exit criteria stating "Frontend deployed and functional" | ⬜ **Deferred** — add frontend Container App module to Bicep, ACR build step to `deploy.sh`, and wire environment variables for API URL |
+| 18 | Opus | Cover letter endpoint treats binary PDF upload as UTF-8 text | ⬜ **Deferred** — run through parser pipeline or restrict to `.txt` |
+| 19 | Opus | `CacheEntry` defined after `LLMResponseCache` in `cache.py` (readability) | ⬜ **Deferred** — reorder classes |
+| 20 | Opus | `.txt` not in `_ALLOWED_EXTENSIONS` despite pipeline support | ⬜ **Deferred** — intentional API restriction, add comment |
+| 21 | Opus | Stale TODO comments in `orchestrator.py` | ✅ Fixed — removed unused `uid` variable |
+| 22 | Opus | `BadZipFile` silently passes DOCX safety check | ✅ Fixed — returns safety failure |
+| 23 | GPT | Frontend has no tests, no CI job | ⬜ **Deferred** — add typecheck + build + component tests to CI |
+| 24 | GPT | Storage lifecycle policy doesn't guarantee 24h deletion | ⬜ **Deferred** — clarify language or add scheduled cleanup |
+| 25 | GPT | Frontend results page renders loading + error simultaneously | ⬜ **Deferred** — make loading depend on active fetch state only |
+| 26 | GPT | Frontend API calls have no timeout or abort path | ⬜ **Deferred** — wrap in `AbortController` with deadline |
+| 27 | GPT | Zip-bomb safety test asserts both 200 and 400 as passing | ⬜ **Deferred** — lock assertion to expected status code |
 
 ## LOW (from review, not individually tracked)
 
 | # | Source | Finding | Status |
 |---|--------|---------|--------|
-| 27 | Opus | `default_llm_response_cache` module singleton leaks across tests | ⬜ Deferred |
-| 28 | Opus | `config.py` binds to `0.0.0.0` by default | ⬜ Deferred — intentional for containers |
-| 29 | Opus | `lru_cache` on `get_settings` blocks test isolation | ⬜ Deferred |
-| 30 | Opus | Dead import `from dataclasses import asdict` in `app.py` | ⬜ Deferred |
-| 31 | GPT | GDPR tests catch base `Exception` instead of specific types | ⬜ Deferred |
-| 32 | GPT | Frontend Dockerfile non-reproducible (no lockfile, uses `npm install`) | ⬜ Deferred |
-| 33 | GPT | `architecture.md` doc/code drift on deployment guide claims | ⬜ Deferred |
-| 34 | Gemini | Test mocks mask integration drift (LLM always returns perfect schema) | ⬜ Deferred |
-| 35 | Gemini | Plans docs don't reflect as-built deviations | ⬜ Deferred |
+| 28 | Opus | `default_llm_response_cache` module singleton leaks across tests | ⬜ Deferred |
+| 29 | Opus | `config.py` binds to `0.0.0.0` by default | ⬜ Deferred — intentional for containers |
+| 30 | Opus | `lru_cache` on `get_settings` blocks test isolation | ⬜ Deferred |
+| 31 | Opus | Dead import `from dataclasses import asdict` in `app.py` | ⬜ Deferred |
+| 32 | GPT | GDPR tests catch base `Exception` instead of specific types | ⬜ Deferred |
+| 33 | GPT | Frontend Dockerfile non-reproducible (no lockfile, uses `npm install`) | ⬜ Deferred |
+| 34 | GPT | `architecture.md` doc/code drift on deployment guide claims | ⬜ Deferred |
+| 35 | Gemini | Test mocks mask integration drift (LLM always returns perfect schema) | ⬜ Deferred |
+| 36 | Gemini | Plans docs don't reflect as-built deviations | ⬜ Deferred |
 
 ---
 
@@ -73,6 +74,7 @@
 1. **Auth layer for GDPR endpoints** (#4) — security prerequisite for any external exposure
 2. **Wire SkillNormalizer into pipeline** (#5) — semantic matching quality depends on this
 3. **Reconcile CD/IaC topology** (#11) — deployment will fail without this
-4. **Frontend CI + tests** (#22) — no regression safety net
-5. **IaC hardening** (#14, #15, #16) — prod security posture
-6. Everything else
+4. **Frontend deployment infrastructure** (#17) — frontend built but not deployable
+5. **Frontend CI + tests** (#23) — no regression safety net
+6. **IaC hardening** (#14, #15, #16) — prod security posture
+7. Everything else

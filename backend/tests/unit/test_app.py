@@ -207,6 +207,9 @@ def test_missing_file_returns_422() -> None:
     response = client.post("/api/v1/cv/validate", data={"market_profile": "uk"})
     assert response.status_code == 422
     assert response.headers["content-type"].startswith("application/json")
+    body = response.json()
+    assert body["error"]["code"] == "request_validation_error"
+    assert "errors" in body["error"]["details"]
 
 
 def test_get_job_for_completed_result_returns_200() -> None:

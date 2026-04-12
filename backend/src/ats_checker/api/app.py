@@ -252,12 +252,21 @@ async def handle_http_exception(request: Request, exc: HTTPException) -> JSONRes
 async def handle_validation_error(
     request: Request, exc: RequestValidationError
 ) -> JSONResponse:
+    safe_errors = []
+    for err in exc.errors():
+        clean = {k: v for k, v in err.items() if k != "ctx"}
+        if "ctx" in err:
+            clean["ctx"] = {
+                k: str(v) if not isinstance(v, (str, int, float, bool, type(None))) else v
+                for k, v in err["ctx"].items()
+            }
+        safe_errors.append(clean)
     return _error_response(
         request,
         status.HTTP_422_UNPROCESSABLE_CONTENT,
         code="request_validation_error",
         message="Request validation failed.",
-        details={"errors": exc.errors()},
+        details={"errors": safe_errors},
     )
 
 
