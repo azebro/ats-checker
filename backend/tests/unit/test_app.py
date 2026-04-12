@@ -449,3 +449,70 @@ def test_privacy_redaction_limits_nationality_match() -> None:
     redacted = redact_for_llm(text)
     assert "[REDACTED_NATIONALITY]" in redacted
     assert "Right to Work" in redacted
+
+
+# --- Deployment regression tests ---
+
+
+def test_validation_error_ctx_with_non_serializable_objects() -> None:
+    """Regression: Pydantic v2 ValidationError.errors() can include raw
+    ValueError objects in ctx dicts. These must be stringified before
+    JSON serialization to avoid TypeError in JSONResponse."""
+    response = client.post("/api/v1/cv/validate", data={"market_profile": "uk"})
+    assert response.status_code == 422
+    body = response.json()
+    assert body["error"]["code"] == "request_validation_error"
+    errors = body["error"]["details"]["errors"]
+    assert isinstance(errors, list)
+    assert len(errors) > 0
+    for err in errors:
+        if "ctx" in err:
+            for value in err["ctx"].values():
+                assert isinstance(value, (str, int, float, bool, type(None))), (
+                    f"ctx value {value!r} is not JSON-safe primitive"
+                )
+
+
+def test_profiles_endpoint_returns_list() -> None:
+    """Regression: /api/v1/profiles was missing from the deployed backend
+    because the image was stale. Ensure the endpoint is registered."""
+    response = client.get("/api/v1/profiles")
+    assert response.status_code == 200
+    body = response.json()
+    assert "profiles" in body
+    assert isinstance(body["profiles"], list)
+    assert len(body["profiles"]) > 0
+    profile = body["profiles"][0]
+    assert "profile_id" in profile
+    assert "name" in profile
+
+
+def test_ats_profiles_endpoint_returns_list() -> None:
+    """Ensure /api/v1/ats-profiles is registered and returns vendor profiles."""
+    response = client.get("/api/v1/ats-profiles")
+    assert response.status_code == 200
+    body = response.json()
+    assert "profiles" in body
+    assert isinstance(body["profiles"], list)
+
+
+def test_privacy_policy_endpoint() -> None:
+    """Ensure /api/v1/privacy/policy is registered."""
+    response = client.get("/api/v1/privacy/policy")
+    assert response.status_code == 200
+    body = response.json()
+    assert "data_collected" in body
+
+
+def test_validation_error_response_is_valid_json() -> None:
+    """Regression: handle_validation_error previously crashed with
+    'Object of type ValueError is not JSON serializable' when
+    Pydantic v2 errors contained exception objects in ctx."""
+    response = client.post(
+        "/api/v1/cv/validate",
+        content=b"not-multipart",
+        headers={"content-type": "application/json"},
+    )
+    assert response.headers["content-type"].startswith("application/json")
+    body = response.json()
+    assert "error" in body

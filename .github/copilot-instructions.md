@@ -2,7 +2,7 @@
 
 ## Project State
 
-This project has completed **Phase 0–4 implementation**. The backend (Python/FastAPI), frontend (React/Next.js), infrastructure (Bicep), and CI/CD (GitHub Actions) are all in place with 293+ unit tests.
+This project has completed **Phase 0–4 implementation**. The backend (Python/FastAPI), frontend (React/Next.js), infrastructure (Bicep), and CI/CD (GitHub Actions) are all in place with 293+ unit tests. Both backend and frontend are deployed to Azure Container Apps.
 
 ### Build & Test Commands
 
@@ -20,9 +20,12 @@ npm install                                # Install dependencies
 npm run build                              # Build
 npm run dev                                # Dev server
 
-# Infrastructure
+# Deploy (from infra/)
 cd infra
-az deployment group create --resource-group <rg> --template-file main.bicep --parameters parameters/dev.bicepparam
+./deploy.sh dev                            # Backend: infra + build + deploy
+./deploy.sh dev --skip-build               # Backend: deploy only (images exist)
+./deploy-frontend.sh dev                   # Frontend: build + deploy to ACA
+./deploy-frontend.sh dev --skip-build      # Frontend: deploy only (image exists)
 ```
 
 ## What This Project Is

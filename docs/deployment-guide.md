@@ -209,6 +209,30 @@ sqlcmd -S localhost,1433 -U sa -P "$MSSQL_SA_PASSWORD" -d master \
 
 ## 4. Azure Deployment — Dev Environment
 
+### Deploy Script (Recommended)
+
+The deploy scripts automate the full deployment workflow including validation, infrastructure, image builds, and health checks.
+
+```bash
+# Backend: infrastructure + API + worker
+cd infra
+./deploy.sh dev                    # Full deploy (build images)
+./deploy.sh dev --skip-build       # Deploy infra only (images must exist)
+./deploy.sh dev --force-build      # Force rebuild even if images exist
+
+# Frontend: build + deploy to Container Apps
+./deploy-frontend.sh dev           # Build + deploy frontend
+./deploy-frontend.sh dev --skip-build   # Deploy only (image must exist)
+./deploy-frontend.sh dev --force-build  # Force rebuild
+```
+
+> **Windows note:** Use Git Bash, not WSL. The scripts use `az` CLI which is a Windows binary:
+> ```powershell
+> & "C:\Program Files\Git\bin\bash.exe" -c "cd 'd:/Github/ats-checker/infra' && ./deploy.sh dev"
+> ```
+
+### Manual Deployment (Step by Step)
+
 ### Step 1: Authenticate
 
 ```bash
@@ -413,7 +437,40 @@ az deployment group create \
 
 This is idempotent — it updates the Container Apps to pull the newly pushed images while leaving all other resources unchanged.
 
-### Step 9: Verify Deployment
+### Step 9: Deploy the Frontend
+
+The frontend (React/Next.js) runs as a separate Container App. It proxies API requests to the backend via a server-side API route handler to avoid CORS issues and build-time environment variable limitations.
+
+```bash
+# Using the deploy script:
+cd infra
+./deploy-frontend.sh dev
+
+# Or manually:
+# 1. Build the frontend image
+az acr build --registry $ACR_NAME \
+  --image ats-frontend:latest \
+  --file frontend/Dockerfile \
+  frontend/ --no-logs
+
+# 2. Create the Container App
+az containerapp create \
+  --name ats-frontend-dev \
+  --resource-group rg-ats-checker-dev \
+  --environment ats-cae-dev \
+  --image ${ACR_LOGIN_SERVER}/ats-frontend:latest \
+  --target-port 3000 \
+  --ingress external \
+  --min-replicas 1 --max-replicas 3 \
+  --cpu 0.25 --memory 0.5Gi \
+  --env-vars "API_URL=${API_URL}" "NODE_ENV=production" "HOSTNAME=0.0.0.0" \
+  --registry-server $ACR_LOGIN_SERVER \
+  --registry-identity $MANAGED_IDENTITY_RESOURCE_ID
+```
+
+> **Architecture note:** The frontend uses a Next.js API route handler (`/api/[...path]`) that reads `API_URL` at runtime and proxies all `/api/*` requests to the backend. This avoids `NEXT_PUBLIC_` build-time env var issues and eliminates CORS.
+
+### Step 10: Verify Deployment
 
 ```bash
 # Get the API URL
@@ -690,6 +747,14 @@ Expected response:
 | LLM extraction skipped | OpenAI endpoint not configured | Scoring still works using regex-based extractors as fallback |
 | Container Apps not starting | Image not in ACR | Build and push images first (Step 7), then re-deploy (Step 8). Check with `az acr repository list --name <acr>` |
 | SQL connection fails | Managed identity not configured as Entra admin | Verify `sqlEntraAdminObjectId` in Bicep deployment |
+| `TypeError: Object of type ValueError is not JSON serializable` | Pydantic v2 validation errors contain raw exception objects in `ctx` | Fixed in `handle_validation_error` — ctx values are now stringified |
+| Backend returns 404 after rebuild | ACA reuses cached image digest when `latest` tag is unchanged | Force a new revision: `az containerapp update --revision-suffix "v$(date +%s)"` |
+| Frontend stuck on "uploading" | `NEXT_PUBLIC_API_URL` is build-time only; runtime env var has no effect | Use the API route proxy pattern (`src/app/api/[...path]/route.ts`) with runtime `API_URL` |
+| `ECONNREFUSED ::1:8000` in frontend logs | Frontend proxy hitting localhost instead of backend URL | Set `API_URL` env var on the frontend container to the backend FQDN |
+| `--registry-identity must be an identity resource ID` | Git Bash POSIX path conversion mangles Azure resource IDs starting with `/` | Prefix the `az` command with `MSYS_NO_PATHCONV=1` |
+| `deploy.sh: $'\r': command not found` | Script has Windows CRLF line endings | Convert to LF: `sed -i 's/\r$//' deploy.sh` |
+| `next.config.ts` build error | Next.js 14.2 does not support TypeScript config files | Rename to `next.config.mjs` with plain JS syntax |
+| Old frontend revision serving traffic | Multiple active revisions with round-robin routing | Deactivate old revisions: `az containerapp revision deactivate --revision <name>` |
 
 ### Viewing Logs
 

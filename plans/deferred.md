@@ -6,8 +6,8 @@
 ## Status Summary
 
 - **39 total findings** across CRITICAL / HIGH / MEDIUM / LOW
-- **14 fixed** in code during the review session (293 tests passing)
-- **25 deferred** — documented below for future sprints
+- **15 fixed** in code during the review session (293 tests passing)
+- **24 deferred** — documented below for future sprints
 
 ---
 
@@ -41,7 +41,7 @@
 
 | # | Source | Finding | Status |
 |---|--------|---------|--------|
-| 17 | Manual | Frontend not deployed — `deploy.sh` and `main.bicep` have no frontend Container App, ACR build step, or static hosting module despite Phase 3.3 requiring "Docker build + deployment to Azure Container Apps" and exit criteria stating "Frontend deployed and functional" | ⬜ **Deferred** — add frontend Container App module to Bicep, ACR build step to `deploy.sh`, and wire environment variables for API URL |
+| 17 | Manual | Frontend not deployed — `deploy.sh` and `main.bicep` have no frontend Container App, ACR build step, or static hosting module despite Phase 3.3 requiring "Docker build + deployment to Azure Container Apps" and exit criteria stating "Frontend deployed and functional" | ✅ Fixed — created `deploy-frontend.sh`, deployed frontend as ACA with API route proxy (`src/app/api/[...path]/route.ts`) for runtime API_URL resolution |
 | 18 | Opus | Cover letter endpoint treats binary PDF upload as UTF-8 text | ⬜ **Deferred** — run through parser pipeline or restrict to `.txt` |
 | 19 | Opus | `CacheEntry` defined after `LLMResponseCache` in `cache.py` (readability) | ⬜ **Deferred** — reorder classes |
 | 20 | Opus | `.txt` not in `_ALLOWED_EXTENSIONS` despite pipeline support | ⬜ **Deferred** — intentional API restriction, add comment |
@@ -74,7 +74,6 @@
 1. **Auth layer for GDPR endpoints** (#4) — security prerequisite for any external exposure
 2. **Wire SkillNormalizer into pipeline** (#5) — semantic matching quality depends on this
 3. **Reconcile CD/IaC topology** (#11) — deployment will fail without this
-4. **Frontend deployment infrastructure** (#17) — frontend built but not deployable
-5. **Frontend CI + tests** (#23) — no regression safety net
-6. **IaC hardening** (#14, #15, #16) — prod security posture
-7. Everything else
+4. **Frontend CI + tests** (#23) — no regression safety net
+5. **IaC hardening** (#14, #15, #16) — prod security posture
+6. Everything else
