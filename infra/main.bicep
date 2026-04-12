@@ -314,14 +314,11 @@ module gpuCompute './modules/gpu-compute.bicep' = {
 module acrBuildApi './modules/acr-build.bicep' = {
   name: 'acr-build-api-${environment}'
   params: {
-    environment: environment
     location: location
-    tags: commonTags
     acrName: containerRegistry.outputs.name
     imageRepository: apiImageRepository
     imageTag: imageTag
     sourceUrl: sourceUrl
-    identityResourceId: managedIdentity.outputs.resourceId
     forceRebuildToken: forceRebuildToken
   }
 }
@@ -332,14 +329,11 @@ module acrBuildWorker './modules/acr-build.bicep' = {
     acrBuildApi
   ]
   params: {
-    environment: environment
     location: location
-    tags: commonTags
     acrName: containerRegistry.outputs.name
     imageRepository: workerImageRepository
     imageTag: imageTag
     sourceUrl: sourceUrl
-    identityResourceId: managedIdentity.outputs.resourceId
     forceRebuildToken: forceRebuildToken
   }
 }

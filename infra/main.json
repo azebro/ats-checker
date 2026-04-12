@@ -1,0 +1,3468 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.42.1.51946",
+      "templateHash": "8450597681398031647"
+    }
+  },
+  "parameters": {
+    "environment": {
+      "type": "string",
+      "allowedValues": [
+        "dev",
+        "test",
+        "prod"
+      ],
+      "metadata": {
+        "description": "Deployment environment."
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": {
+        "description": "Azure region for all resources."
+      }
+    },
+    "namePrefix": {
+      "type": "string",
+      "defaultValue": "ats",
+      "metadata": {
+        "description": "Resource name prefix."
+      }
+    },
+    "tags": {
+      "type": "object",
+      "defaultValue": {},
+      "metadata": {
+        "description": "Optional extra tags merged with the default project/environment tags."
+      }
+    },
+    "containerRegistrySku": {
+      "type": "string",
+      "defaultValue": "Basic",
+      "allowedValues": [
+        "Basic",
+        "Standard",
+        "Premium"
+      ],
+      "metadata": {
+        "description": "Container registry SKU. Premium is required for private endpoints and retention policies."
+      }
+    },
+    "sqlDatabaseSku": {
+      "type": "string",
+      "defaultValue": "S0",
+      "allowedValues": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "metadata": {
+        "description": "Azure SQL database performance tier."
+      }
+    },
+    "storageSku": {
+      "type": "string",
+      "defaultValue": "LRS",
+      "allowedValues": [
+        "LRS",
+        "GRS"
+      ],
+      "metadata": {
+        "description": "Storage account replication mode."
+      }
+    },
+    "aiSearchSku": {
+      "type": "string",
+      "defaultValue": "free",
+      "allowedValues": [
+        "free",
+        "basic",
+        "standard"
+      ],
+      "metadata": {
+        "description": "Azure AI Search SKU. Private endpoints are only available on Basic or higher."
+      }
+    },
+    "serviceBusSku": {
+      "type": "string",
+      "defaultValue": "Basic",
+      "allowedValues": [
+        "Basic",
+        "Standard",
+        "Premium"
+      ],
+      "metadata": {
+        "description": "Azure Service Bus SKU. Private endpoints require Premium, so Basic/Standard remain public with RBAC and queue controls."
+      }
+    },
+    "gpuMode": {
+      "type": "string",
+      "defaultValue": "aci-shared",
+      "allowedValues": [
+        "aci-shared",
+        "vm-dedicated"
+      ],
+      "metadata": {
+        "description": "GPU compute mode: shared ACI for lower environments, VM placeholder for prod."
+      }
+    },
+    "apiCpu": {
+      "type": "string",
+      "defaultValue": "0.25",
+      "metadata": {
+        "description": "API container CPU allocation expressed as a decimal string."
+      }
+    },
+    "apiMemory": {
+      "type": "string",
+      "defaultValue": "0.5Gi",
+      "metadata": {
+        "description": "API container memory allocation."
+      }
+    },
+    "workerCpu": {
+      "type": "string",
+      "defaultValue": "0.5",
+      "metadata": {
+        "description": "Worker container CPU allocation expressed as a decimal string."
+      }
+    },
+    "workerMemory": {
+      "type": "string",
+      "defaultValue": "1Gi",
+      "metadata": {
+        "description": "Worker container memory allocation."
+      }
+    },
+    "apiMinReplicas": {
+      "type": "int",
+      "defaultValue": 1,
+      "metadata": {
+        "description": "Minimum API replica count."
+      }
+    },
+    "apiMaxReplicas": {
+      "type": "int",
+      "defaultValue": 2,
+      "metadata": {
+        "description": "Maximum API replica count."
+      }
+    },
+    "workerMinReplicas": {
+      "type": "int",
+      "defaultValue": 0,
+      "metadata": {
+        "description": "Minimum worker replica count."
+      }
+    },
+    "workerMaxReplicas": {
+      "type": "int",
+      "defaultValue": 3,
+      "metadata": {
+        "description": "Maximum worker replica count."
+      }
+    },
+    "blobContainerName": {
+      "type": "string",
+      "defaultValue": "uploads",
+      "metadata": {
+        "description": "Blob container used for uploaded CVs and JDs."
+      }
+    },
+    "serviceBusQueueName": {
+      "type": "string",
+      "defaultValue": "cv-validation-jobs",
+      "metadata": {
+        "description": "Primary Service Bus queue used for async validation jobs."
+      }
+    },
+    "enablePrivateEndpoints": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Deploy private endpoints where the chosen SKU supports them."
+      }
+    },
+    "vnetAddressSpace": {
+      "type": "string",
+      "defaultValue": "10.42.0.0/16",
+      "metadata": {
+        "description": "Private RFC1918 address space for the project VNet."
+      }
+    },
+    "containerAppsSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.42.0.0/23",
+      "metadata": {
+        "description": "Container Apps infrastructure subnet prefix (/23 or larger recommended)."
+      }
+    },
+    "gpuSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.42.2.0/24",
+      "metadata": {
+        "description": "GPU subnet prefix."
+      }
+    },
+    "dataSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.42.3.0/24",
+      "metadata": {
+        "description": "Data subnet prefix for SQL, Search and Storage integrations."
+      }
+    },
+    "privateEndpointSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.42.4.0/24",
+      "metadata": {
+        "description": "Dedicated subnet for Azure Private Endpoints."
+      }
+    },
+    "imageTag": {
+      "type": "string",
+      "defaultValue": "latest",
+      "metadata": {
+        "description": "Default image tag for both the API and worker containers."
+      }
+    },
+    "apiImageRepository": {
+      "type": "string",
+      "defaultValue": "ats-api"
+    },
+    "workerImageRepository": {
+      "type": "string",
+      "defaultValue": "ats-worker"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Source code archive URL for ACR build (e.g. GitHub tarball). Leave empty to skip image builds — images must already exist in ACR."
+      }
+    },
+    "forceRebuildToken": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Force image rebuild even if the tag already exists. Pass utcNow() to always rebuild."
+      }
+    }
+  },
+  "variables": {
+    "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('networking-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "vnetAddressSpace": {
+            "value": "[parameters('vnetAddressSpace')]"
+          },
+          "containerAppsSubnetPrefix": {
+            "value": "[parameters('containerAppsSubnetPrefix')]"
+          },
+          "gpuSubnetPrefix": {
+            "value": "[parameters('gpuSubnetPrefix')]"
+          },
+          "dataSubnetPrefix": {
+            "value": "[parameters('dataSubnetPrefix')]"
+          },
+          "privateEndpointSubnetPrefix": {
+            "value": "[parameters('privateEndpointSubnetPrefix')]"
+          },
+          "gpuMode": {
+            "value": "[parameters('gpuMode')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "3970404474860570405"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "vnetAddressSpace": {
+              "type": "string",
+              "defaultValue": "10.42.0.0/16"
+            },
+            "containerAppsSubnetPrefix": {
+              "type": "string",
+              "defaultValue": "10.42.0.0/23"
+            },
+            "gpuSubnetPrefix": {
+              "type": "string",
+              "defaultValue": "10.42.2.0/24"
+            },
+            "dataSubnetPrefix": {
+              "type": "string",
+              "defaultValue": "10.42.3.0/24"
+            },
+            "privateEndpointSubnetPrefix": {
+              "type": "string",
+              "defaultValue": "10.42.4.0/24"
+            },
+            "gpuMode": {
+              "type": "string",
+              "defaultValue": "aci-shared",
+              "allowedValues": [
+                "aci-shared",
+                "vm-dedicated"
+              ]
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "vnetName": "[format('{0}-vnet-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "gpuNsgName": "[format('{0}-gpu-nsg-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "dataNsgName": "[format('{0}-data-nsg-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "privateDnsZones": [
+              {
+                "key": "sql",
+                "name": "[format('privatelink{0}', environment().suffixes.sqlServerHostname)]"
+              },
+              {
+                "key": "acr",
+                "name": "privatelink.azurecr.io"
+              },
+              {
+                "key": "aiFoundry",
+                "name": "privatelink.cognitiveservices.azure.com"
+              },
+              {
+                "key": "search",
+                "name": "privatelink.search.windows.net"
+              },
+              {
+                "key": "serviceBus",
+                "name": "privatelink.servicebus.windows.net"
+              },
+              {
+                "key": "keyVault",
+                "name": "privatelink.vaultcore.azure.net"
+              },
+              {
+                "key": "blob",
+                "name": "[format('privatelink.blob.{0}', environment().suffixes.storage)]"
+              }
+            ]
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Network/networkSecurityGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[variables('gpuNsgName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "securityRules": [
+                  {
+                    "name": "AllowVnetInbound",
+                    "properties": {
+                      "priority": 100,
+                      "access": "Allow",
+                      "direction": "Inbound",
+                      "protocol": "*",
+                      "sourcePortRange": "*",
+                      "destinationPortRange": "*",
+                      "sourceAddressPrefix": "VirtualNetwork",
+                      "destinationAddressPrefix": "VirtualNetwork"
+                    }
+                  },
+                  {
+                    "name": "DenyInternetInbound",
+                    "properties": {
+                      "priority": 4000,
+                      "access": "Deny",
+                      "direction": "Inbound",
+                      "protocol": "*",
+                      "sourcePortRange": "*",
+                      "destinationPortRange": "*",
+                      "sourceAddressPrefix": "Internet",
+                      "destinationAddressPrefix": "*"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "Microsoft.Network/networkSecurityGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[variables('dataNsgName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "securityRules": [
+                  {
+                    "name": "AllowVnetInbound",
+                    "properties": {
+                      "priority": 100,
+                      "access": "Allow",
+                      "direction": "Inbound",
+                      "protocol": "*",
+                      "sourcePortRange": "*",
+                      "destinationPortRange": "*",
+                      "sourceAddressPrefix": "VirtualNetwork",
+                      "destinationAddressPrefix": "VirtualNetwork"
+                    }
+                  },
+                  {
+                    "name": "DenyInternetInbound",
+                    "properties": {
+                      "priority": 4000,
+                      "access": "Deny",
+                      "direction": "Inbound",
+                      "protocol": "*",
+                      "sourcePortRange": "*",
+                      "destinationPortRange": "*",
+                      "sourceAddressPrefix": "Internet",
+                      "destinationAddressPrefix": "*"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "Microsoft.Network/virtualNetworks",
+              "apiVersion": "2023-11-01",
+              "name": "[variables('vnetName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "addressSpace": {
+                  "addressPrefixes": [
+                    "[parameters('vnetAddressSpace')]"
+                  ]
+                },
+                "subnets": [
+                  {
+                    "name": "container-apps",
+                    "properties": {
+                      "addressPrefix": "[parameters('containerAppsSubnetPrefix')]",
+                      "delegations": [
+                        {
+                          "name": "container-apps-delegation",
+                          "properties": {
+                            "serviceName": "Microsoft.App/environments"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "gpu",
+                    "properties": {
+                      "addressPrefix": "[parameters('gpuSubnetPrefix')]",
+                      "networkSecurityGroup": {
+                        "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('gpuNsgName'))]"
+                      },
+                      "delegations": "[if(equals(parameters('gpuMode'), 'aci-shared'), createArray(createObject('name', 'container-instances-delegation', 'properties', createObject('serviceName', 'Microsoft.ContainerInstance/containerGroups'))), createArray())]"
+                    }
+                  },
+                  {
+                    "name": "data",
+                    "properties": {
+                      "addressPrefix": "[parameters('dataSubnetPrefix')]",
+                      "networkSecurityGroup": {
+                        "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('dataNsgName'))]"
+                      }
+                    }
+                  },
+                  {
+                    "name": "private-endpoints",
+                    "properties": {
+                      "addressPrefix": "[parameters('privateEndpointSubnetPrefix')]",
+                      "privateEndpointNetworkPolicies": "Disabled"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/networkSecurityGroups', variables('dataNsgName'))]",
+                "[resourceId('Microsoft.Network/networkSecurityGroups', variables('gpuNsgName'))]"
+              ]
+            },
+            {
+              "copy": {
+                "name": "dnsZones",
+                "count": "[length(variables('privateDnsZones'))]"
+              },
+              "type": "Microsoft.Network/privateDnsZones",
+              "apiVersion": "2020-06-01",
+              "name": "[variables('privateDnsZones')[copyIndex()].name]",
+              "location": "global",
+              "tags": "[variables('commonTags')]"
+            },
+            {
+              "copy": {
+                "name": "dnsLinks",
+                "count": "[length(variables('privateDnsZones'))]"
+              },
+              "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+              "apiVersion": "2020-06-01",
+              "name": "[format('{0}/{1}', variables('privateDnsZones')[copyIndex()].name, format('{0}-link', variables('vnetName')))]",
+              "location": "global",
+              "properties": {
+                "virtualNetwork": {
+                  "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+                },
+                "registrationEnabled": false
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[copyIndex()].name)]",
+                "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "vnetId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+            },
+            "containerAppsSubnetId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '2023-11-01').subnets[0].id]"
+            },
+            "gpuSubnetId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '2023-11-01').subnets[1].id]"
+            },
+            "dataSubnetId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '2023-11-01').subnets[2].id]"
+            },
+            "privateEndpointSubnetId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '2023-11-01').subnets[3].id]"
+            },
+            "privateDnsZoneIds": {
+              "type": "object",
+              "value": {
+                "sql": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[0].name)]",
+                "acr": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[1].name)]",
+                "aiFoundry": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[2].name)]",
+                "search": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[3].name)]",
+                "serviceBus": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[4].name)]",
+                "keyVault": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[5].name)]",
+                "blob": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDnsZones')[6].name)]"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('managed-identity-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "3346748728205531354"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "identityName": "[format('{0}-mi-{1}', parameters('namePrefix'), parameters('environment'))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+              "apiVersion": "2023-01-31",
+              "name": "[variables('identityName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]"
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('identityName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', variables('identityName'))]"
+            },
+            "clientId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', variables('identityName')), '2023-01-31').clientId]"
+            },
+            "principalId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', variables('identityName')), '2023-01-31').principalId]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('key-vault-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.keyVault]"
+          },
+          "enablePrivateEndpoint": {
+            "value": "[parameters('enablePrivateEndpoints')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "14014057461829852269"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            },
+            "enablePrivateEndpoint": {
+              "type": "bool",
+              "defaultValue": true
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'kv'), 0, 6)]",
+            "keyVaultName": "[format('{0}-kv-{1}-{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix'))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.KeyVault/vaults",
+              "apiVersion": "2023-07-01",
+              "name": "[variables('keyVaultName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "tenantId": "[subscription().tenantId]",
+                "sku": {
+                  "family": "A",
+                  "name": "standard"
+                },
+                "accessPolicies": [],
+                "enabledForTemplateDeployment": true,
+                "enableRbacAuthorization": true,
+                "publicNetworkAccess": "[if(parameters('enablePrivateEndpoint'), 'Disabled', 'Enabled')]",
+                "networkAcls": {
+                  "bypass": "AzureServices",
+                  "defaultAction": "[if(parameters('enablePrivateEndpoint'), 'Deny', 'Allow')]"
+                }
+              }
+            },
+            {
+              "condition": "[parameters('enablePrivateEndpoint')]",
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}', variables('keyVaultName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "vault",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.KeyVault/vaults', variables('keyVaultName'))]",
+                      "groupIds": [
+                        "vault"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.KeyVault/vaults', variables('keyVaultName'))]"
+              ]
+            },
+            {
+              "condition": "[parameters('enablePrivateEndpoint')]",
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}', variables('keyVaultName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "keyvault",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('keyVaultName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('keyVaultName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.KeyVault/vaults', variables('keyVaultName'))]"
+            },
+            "vaultUri": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.KeyVault/vaults', variables('keyVaultName')), '2023-07-01').vaultUri]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('log-analytics-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "16794560147684491969"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "workspaceName": "[format('{0}-log-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "retentionInDays": "[if(equals(parameters('environment'), 'prod'), 90, 30)]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.OperationalInsights/workspaces",
+              "apiVersion": "2023-09-01",
+              "name": "[variables('workspaceName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "sku": {
+                  "name": "PerGB2018"
+                },
+                "retentionInDays": "[variables('retentionInDays')]",
+                "features": {
+                  "searchVersion": 1,
+                  "enableLogAccessUsingOnlyResourcePermissions": true
+                }
+              }
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('workspaceName')]"
+            },
+            "workspaceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.OperationalInsights/workspaces', variables('workspaceName'))]"
+            },
+            "customerId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', variables('workspaceName')), '2023-09-01').customerId]"
+            },
+            "sharedKey": {
+              "type": "string",
+              "value": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', variables('workspaceName')), '2023-09-01').primarySharedKey]"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('app-insights-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "logAnalyticsWorkspaceId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment'))), '2025-04-01').outputs.workspaceId.value]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "8290630083396960944"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "logAnalyticsWorkspaceId": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "appInsightsName": "[format('{0}-appi-{1}', parameters('namePrefix'), parameters('environment'))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/components",
+              "apiVersion": "2020-02-02",
+              "name": "[variables('appInsightsName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "kind": "web",
+              "properties": {
+                "Application_Type": "web",
+                "WorkspaceResourceId": "[parameters('logAnalyticsWorkspaceId')]",
+                "IngestionMode": "LogAnalytics",
+                "DisableLocalAuth": false
+              }
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('appInsightsName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Insights/components', variables('appInsightsName'))]"
+            },
+            "connectionString": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').ConnectionString]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('container-registry-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "sku": {
+            "value": "[parameters('containerRegistrySku')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.acr]"
+          },
+          "enablePrivateEndpoint": {
+            "value": "[parameters('enablePrivateEndpoints')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "8721399826057937359"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "sku": {
+              "type": "string",
+              "defaultValue": "Basic",
+              "allowedValues": [
+                "Basic",
+                "Standard",
+                "Premium"
+              ]
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            },
+            "enablePrivateEndpoint": {
+              "type": "bool",
+              "defaultValue": true
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'acr'), 0, 6)]",
+            "registryName": "[toLower(format('{0}acr{1}{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix')))]",
+            "supportsPrivateEndpoint": "[equals(parameters('sku'), 'Premium')]",
+            "privateEndpointEnabled": "[and(parameters('enablePrivateEndpoint'), variables('supportsPrivateEndpoint'))]",
+            "supportsPremiumPolicies": "[equals(parameters('sku'), 'Premium')]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.ContainerRegistry/registries",
+              "apiVersion": "2023-07-01",
+              "name": "[variables('registryName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "sku": {
+                "name": "[parameters('sku')]"
+              },
+              "properties": {
+                "adminUserEnabled": false,
+                "publicNetworkAccess": "[if(variables('privateEndpointEnabled'), 'Disabled', 'Enabled')]",
+                "networkRuleBypassOptions": "AzureServices",
+                "policies": "[if(variables('supportsPremiumPolicies'), createObject('retentionPolicy', createObject('status', 'enabled', 'days', 7)), createObject())]"
+              }
+            },
+            {
+              "condition": "[variables('privateEndpointEnabled')]",
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}', variables('registryName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "registry",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.ContainerRegistry/registries', variables('registryName'))]",
+                      "groupIds": [
+                        "registry"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.ContainerRegistry/registries', variables('registryName'))]"
+              ]
+            },
+            {
+              "condition": "[variables('privateEndpointEnabled')]",
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}', variables('registryName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "acr",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('registryName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('registryName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.ContainerRegistry/registries', variables('registryName'))]"
+            },
+            "loginServer": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', variables('registryName')), '2023-07-01').loginServer]"
+            },
+            "privateEndpointEnabled": {
+              "type": "bool",
+              "value": "[variables('privateEndpointEnabled')]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('app-insights-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('sql-database-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "sqlEntraAdminObjectId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.principalId.value]"
+          },
+          "sqlEntraAdminName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "databaseSku": {
+            "value": "[parameters('sqlDatabaseSku')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.sql]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "7224039804713006447"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "sqlEntraAdminObjectId": {
+              "type": "string",
+              "metadata": {
+                "description": "Object ID of the Managed Identity that will be the Entra admin for SQL."
+              }
+            },
+            "sqlEntraAdminName": {
+              "type": "string",
+              "metadata": {
+                "description": "Display name of the Managed Identity for Entra admin."
+              }
+            },
+            "databaseSku": {
+              "type": "string",
+              "defaultValue": "S0",
+              "allowedValues": [
+                "S0",
+                "S1",
+                "S2"
+              ]
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'sql'), 0, 6)]",
+            "sqlServerName": "[toLower(format('{0}-sql-{1}-{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix')))]",
+            "databaseName": "[format('{0}-db-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "databaseTier": "[if(startsWith(parameters('databaseSku'), 'S'), 'Standard', 'GeneralPurpose')]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Sql/servers",
+              "apiVersion": "2023-08-01-preview",
+              "name": "[variables('sqlServerName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "version": "12.0",
+                "publicNetworkAccess": "Disabled",
+                "minimalTlsVersion": "1.2",
+                "administrators": {
+                  "administratorType": "ActiveDirectory",
+                  "login": "[parameters('sqlEntraAdminName')]",
+                  "sid": "[parameters('sqlEntraAdminObjectId')]",
+                  "tenantId": "[tenant().tenantId]",
+                  "azureADOnlyAuthentication": true,
+                  "principalType": "Application"
+                }
+              }
+            },
+            {
+              "type": "Microsoft.Sql/servers/databases",
+              "apiVersion": "2022-05-01-preview",
+              "name": "[format('{0}/{1}', variables('sqlServerName'), variables('databaseName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "sku": {
+                "name": "[parameters('databaseSku')]",
+                "tier": "[variables('databaseTier')]"
+              },
+              "properties": {
+                "collation": "SQL_Latin1_General_CP1_CI_AS",
+                "zoneRedundant": false,
+                "readScale": "Disabled"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}', variables('sqlServerName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "sql",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]",
+                      "groupIds": [
+                        "sqlServer"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}', variables('sqlServerName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "sql",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('sqlServerName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "serverName": {
+              "type": "string",
+              "value": "[variables('sqlServerName')]"
+            },
+            "fullyQualifiedDomainName": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01-preview').fullyQualifiedDomainName]"
+            },
+            "serverResourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+            },
+            "databaseName": {
+              "type": "string",
+              "value": "[last(split(variables('databaseName'), '/'))]"
+            },
+            "databaseResourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Sql/servers/databases', variables('sqlServerName'), variables('databaseName'))]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('storage-account-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "sku": {
+            "value": "[parameters('storageSku')]"
+          },
+          "blobContainerName": {
+            "value": "[parameters('blobContainerName')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.blob]"
+          },
+          "enablePrivateEndpoint": {
+            "value": "[parameters('enablePrivateEndpoints')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "17494529506260004292"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "sku": {
+              "type": "string",
+              "defaultValue": "LRS",
+              "allowedValues": [
+                "LRS",
+                "GRS"
+              ]
+            },
+            "blobContainerName": {
+              "type": "string",
+              "defaultValue": "uploads"
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            },
+            "enablePrivateEndpoint": {
+              "type": "bool",
+              "defaultValue": true
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'stg'), 0, 8)]",
+            "storageAccountName": "[toLower(take(format('{0}st{1}{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix')), 24))]",
+            "storageSkuName": "[format('Standard_{0}', parameters('sku'))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Storage/storageAccounts",
+              "apiVersion": "2023-05-01",
+              "name": "[variables('storageAccountName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "kind": "StorageV2",
+              "sku": {
+                "name": "[variables('storageSkuName')]"
+              },
+              "properties": {
+                "accessTier": "Hot",
+                "publicNetworkAccess": "[if(parameters('enablePrivateEndpoint'), 'Disabled', 'Enabled')]",
+                "minimumTlsVersion": "TLS1_2",
+                "supportsHttpsTrafficOnly": true,
+                "allowBlobPublicAccess": false,
+                "allowCrossTenantReplication": false,
+                "networkAcls": {
+                  "bypass": "AzureServices",
+                  "defaultAction": "[if(parameters('enablePrivateEndpoint'), 'Deny', 'Allow')]"
+                },
+                "encryption": {
+                  "keySource": "Microsoft.Storage",
+                  "services": {
+                    "blob": {
+                      "enabled": true,
+                      "keyType": "Account"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "Microsoft.Storage/storageAccounts/blobServices",
+              "apiVersion": "2023-05-01",
+              "name": "[format('{0}/{1}', variables('storageAccountName'), 'default')]",
+              "dependsOn": [
+                "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+              "apiVersion": "2023-05-01",
+              "name": "[format('{0}/{1}/{2}', variables('storageAccountName'), 'default', parameters('blobContainerName'))]",
+              "properties": {
+                "publicAccess": "None"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Storage/storageAccounts/blobServices', variables('storageAccountName'), 'default')]"
+              ]
+            },
+            {
+              "type": "Microsoft.Storage/storageAccounts/managementPolicies",
+              "apiVersion": "2023-05-01",
+              "name": "[format('{0}/{1}', variables('storageAccountName'), 'default')]",
+              "properties": {
+                "policy": {
+                  "rules": [
+                    {
+                      "name": "delete-uploads-after-24h",
+                      "enabled": true,
+                      "type": "Lifecycle",
+                      "definition": {
+                        "actions": {
+                          "baseBlob": {
+                            "delete": {
+                              "daysAfterModificationGreaterThan": 1
+                            }
+                          }
+                        },
+                        "filters": {
+                          "blobTypes": [
+                            "blockBlob"
+                          ],
+                          "prefixMatch": [
+                            "[format('{0}/', parameters('blobContainerName'))]"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+              ]
+            },
+            {
+              "condition": "[parameters('enablePrivateEndpoint')]",
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}-blob', variables('storageAccountName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "blob",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]",
+                      "groupIds": [
+                        "blob"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+              ]
+            },
+            {
+              "condition": "[parameters('enablePrivateEndpoint')]",
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}-blob', variables('storageAccountName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "blob",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}-blob', variables('storageAccountName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "accountName": {
+              "type": "string",
+              "value": "[variables('storageAccountName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+            },
+            "blobContainerName": {
+              "type": "string",
+              "value": "[last(split(parameters('blobContainerName'), '/'))]"
+            },
+            "blobEndpoint": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').primaryEndpoints.blob]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('ai-search-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "sku": {
+            "value": "[parameters('aiSearchSku')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.search]"
+          },
+          "enablePrivateEndpoint": {
+            "value": "[parameters('enablePrivateEndpoints')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "3954725428015975980"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "sku": {
+              "type": "string",
+              "defaultValue": "free",
+              "allowedValues": [
+                "free",
+                "basic",
+                "standard"
+              ]
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            },
+            "enablePrivateEndpoint": {
+              "type": "bool",
+              "defaultValue": true
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'search'), 0, 6)]",
+            "searchName": "[toLower(format('{0}-search-{1}-{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix')))]",
+            "privateEndpointEnabled": "[and(parameters('enablePrivateEndpoint'), not(equals(toLower(parameters('sku')), 'free')))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Search/searchServices",
+              "apiVersion": "2023-11-01",
+              "name": "[variables('searchName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "sku": {
+                "name": "[parameters('sku')]"
+              },
+              "properties": {
+                "publicNetworkAccess": "[if(variables('privateEndpointEnabled'), 'disabled', 'enabled')]",
+                "replicaCount": 1,
+                "partitionCount": 1,
+                "disableLocalAuth": false,
+                "semanticSearch": "[if(equals(parameters('sku'), 'free'), 'disabled', 'standard')]"
+              }
+            },
+            {
+              "condition": "[variables('privateEndpointEnabled')]",
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}', variables('searchName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "search",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.Search/searchServices', variables('searchName'))]",
+                      "groupIds": [
+                        "searchService"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Search/searchServices', variables('searchName'))]"
+              ]
+            },
+            {
+              "condition": "[variables('privateEndpointEnabled')]",
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}', variables('searchName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "search",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('searchName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('searchName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Search/searchServices', variables('searchName'))]"
+            },
+            "endpoint": {
+              "type": "string",
+              "value": "[format('https://{0}.search.windows.net', variables('searchName'))]"
+            },
+            "privateEndpointEnabled": {
+              "type": "bool",
+              "value": "[variables('privateEndpointEnabled')]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('ai-foundry-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.aiFoundry]"
+          },
+          "enablePrivateEndpoint": {
+            "value": "[parameters('enablePrivateEndpoints')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "7650483358477731155"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            },
+            "enablePrivateEndpoint": {
+              "type": "bool",
+              "defaultValue": true
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment'), 'component', 'ai-foundry'))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'foundry'), 0, 6)]",
+            "foundryName": "[toLower(format('{0}-foundry-{1}-{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix')))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.CognitiveServices/accounts",
+              "apiVersion": "2023-05-01",
+              "name": "[variables('foundryName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "kind": "AIServices",
+              "sku": {
+                "name": "S0"
+              },
+              "identity": {
+                "type": "SystemAssigned"
+              },
+              "properties": {
+                "customSubDomainName": "[variables('foundryName')]",
+                "publicNetworkAccess": "[if(parameters('enablePrivateEndpoint'), 'Disabled', 'Enabled')]",
+                "disableLocalAuth": true,
+                "networkAcls": {
+                  "defaultAction": "[if(parameters('enablePrivateEndpoint'), 'Deny', 'Allow')]"
+                }
+              }
+            },
+            {
+              "condition": "[parameters('enablePrivateEndpoint')]",
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}', variables('foundryName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "foundry",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName'))]",
+                      "groupIds": [
+                        "account"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName'))]"
+              ]
+            },
+            {
+              "condition": "[parameters('enablePrivateEndpoint')]",
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}', variables('foundryName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "cognitiveservices",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('foundryName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "name": {
+              "type": "string",
+              "value": "[variables('foundryName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName'))]"
+            },
+            "endpoint": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName')), '2023-05-01').endpoint]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('ai-search-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('service-bus-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "sku": {
+            "value": "[parameters('serviceBusSku')]"
+          },
+          "queueName": {
+            "value": "[parameters('serviceBusQueueName')]"
+          },
+          "privateEndpointSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateEndpointSubnetId.value]"
+          },
+          "privateDnsZoneId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.privateDnsZoneIds.value.serviceBus]"
+          },
+          "enablePrivateEndpoint": {
+            "value": "[parameters('enablePrivateEndpoints')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "11761031703777194798"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "sku": {
+              "type": "string",
+              "defaultValue": "Basic",
+              "allowedValues": [
+                "Basic",
+                "Standard",
+                "Premium"
+              ]
+            },
+            "queueName": {
+              "type": "string",
+              "defaultValue": "cv-validation-jobs"
+            },
+            "privateEndpointSubnetId": {
+              "type": "string"
+            },
+            "privateDnsZoneId": {
+              "type": "string"
+            },
+            "enablePrivateEndpoint": {
+              "type": "bool",
+              "defaultValue": true
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "uniqueSuffix": "[substring(uniqueString(resourceGroup().id, parameters('environment'), 'sb'), 0, 6)]",
+            "namespaceName": "[toLower(format('{0}-sb-{1}-{2}', parameters('namePrefix'), parameters('environment'), variables('uniqueSuffix')))]",
+            "privateEndpointEnabled": "[and(parameters('enablePrivateEndpoint'), equals(parameters('sku'), 'Premium'))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.ServiceBus/namespaces",
+              "apiVersion": "2022-10-01-preview",
+              "name": "[variables('namespaceName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "sku": {
+                "name": "[parameters('sku')]",
+                "tier": "[parameters('sku')]",
+                "capacity": "[if(equals(parameters('sku'), 'Premium'), 1, 0)]"
+              },
+              "properties": {
+                "publicNetworkAccess": "[if(variables('privateEndpointEnabled'), 'Disabled', 'Enabled')]",
+                "minimumTlsVersion": "1.2",
+                "disableLocalAuth": false
+              }
+            },
+            {
+              "type": "Microsoft.ServiceBus/namespaces/queues",
+              "apiVersion": "2022-10-01-preview",
+              "name": "[format('{0}/{1}', variables('namespaceName'), parameters('queueName'))]",
+              "properties": {
+                "deadLetteringOnMessageExpiration": true,
+                "lockDuration": "PT30S",
+                "maxDeliveryCount": 3,
+                "maxSizeInMegabytes": 1024,
+                "enablePartitioning": "[not(equals(parameters('sku'), 'Basic'))]",
+                "requiresDuplicateDetection": false
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.ServiceBus/namespaces', variables('namespaceName'))]"
+              ]
+            },
+            {
+              "condition": "[variables('privateEndpointEnabled')]",
+              "type": "Microsoft.Network/privateEndpoints",
+              "apiVersion": "2023-11-01",
+              "name": "[format('pe-{0}', variables('namespaceName'))]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "subnet": {
+                  "id": "[parameters('privateEndpointSubnetId')]"
+                },
+                "privateLinkServiceConnections": [
+                  {
+                    "name": "servicebus",
+                    "properties": {
+                      "privateLinkServiceId": "[resourceId('Microsoft.ServiceBus/namespaces', variables('namespaceName'))]",
+                      "groupIds": [
+                        "namespace"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.ServiceBus/namespaces', variables('namespaceName'))]"
+              ]
+            },
+            {
+              "condition": "[variables('privateEndpointEnabled')]",
+              "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+              "apiVersion": "2023-11-01",
+              "name": "[format('{0}/{1}', format('pe-{0}', variables('namespaceName')), 'default')]",
+              "properties": {
+                "privateDnsZoneConfigs": [
+                  {
+                    "name": "servicebus",
+                    "properties": {
+                      "privateDnsZoneId": "[parameters('privateDnsZoneId')]"
+                    }
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('namespaceName')))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "namespaceName": {
+              "type": "string",
+              "value": "[variables('namespaceName')]"
+            },
+            "resourceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.ServiceBus/namespaces', variables('namespaceName'))]"
+            },
+            "fullyQualifiedNamespace": {
+              "type": "string",
+              "value": "[format('{0}.servicebus.windows.net', variables('namespaceName'))]"
+            },
+            "queueName": {
+              "type": "string",
+              "value": "[last(split(parameters('queueName'), '/'))]"
+            },
+            "privateEndpointEnabled": {
+              "type": "bool",
+              "value": "[variables('privateEndpointEnabled')]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('gpu-compute-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "gpuMode": {
+            "value": "[parameters('gpuMode')]"
+          },
+          "subnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.gpuSubnetId.value]"
+          },
+          "userAssignedIdentityId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "17646240100131942908"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "gpuMode": {
+              "type": "string",
+              "defaultValue": "aci-shared",
+              "allowedValues": [
+                "aci-shared",
+                "vm-dedicated"
+              ]
+            },
+            "subnetId": {
+              "type": "string"
+            },
+            "userAssignedIdentityId": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "gpuName": "[format('{0}-gpu-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "deployAci": "[equals(parameters('gpuMode'), 'aci-shared')]"
+          },
+          "resources": [
+            {
+              "condition": "[variables('deployAci')]",
+              "type": "Microsoft.ContainerInstance/containerGroups",
+              "apiVersion": "2023-05-01",
+              "name": "[variables('gpuName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "identity": {
+                "type": "SystemAssigned, UserAssigned",
+                "userAssignedIdentities": {
+                  "[format('{0}', parameters('userAssignedIdentityId'))]": {}
+                }
+              },
+              "properties": {
+                "osType": "Linux",
+                "restartPolicy": "Always",
+                "subnetIds": [
+                  {
+                    "id": "[parameters('subnetId')]"
+                  }
+                ],
+                "ipAddress": {
+                  "type": "Private",
+                  "ports": [
+                    {
+                      "port": 8080,
+                      "protocol": "TCP"
+                    }
+                  ]
+                },
+                "containers": [
+                  {
+                    "name": "ocr-worker",
+                    "properties": {
+                      "image": "mcr.microsoft.com/azurelinux/base/core:3.0",
+                      "command": [
+                        "/bin/sh",
+                        "-c",
+                        "while true; do sleep 300; done"
+                      ],
+                      "resources": {
+                        "requests": {
+                          "cpu": 1,
+                          "memoryInGB": 2
+                        }
+                      },
+                      "ports": [
+                        {
+                          "port": 8080,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "environmentVariables": [
+                        {
+                          "name": "GPU_MODE",
+                          "value": "[parameters('gpuMode')]"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "outputs": {
+            "gpuComputeId": {
+              "type": "string",
+              "value": "[if(variables('deployAci'), resourceId('Microsoft.ContainerInstance/containerGroups', variables('gpuName')), format('placeholder://{0}', variables('gpuName')))]"
+            },
+            "endpoint": {
+              "type": "string",
+              "value": "[if(variables('deployAci'), format('http://{0}:8080', reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('gpuName')), '2023-05-01').ipAddress.ip), format('vm-placeholder://{0}', variables('gpuName')))]"
+            },
+            "mode": {
+              "type": "string",
+              "value": "[parameters('gpuMode')]"
+            },
+            "note": {
+              "type": "string",
+              "value": "[if(variables('deployAci'), 'Shared Azure Container Instance provisioned for OCR workloads.', 'Prod GPU VM intentionally left as a placeholder; swap in an NC-series VM module when the CUDA image is ready.')]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('acr-build-api-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "acrName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "imageRepository": {
+            "value": "[parameters('apiImageRepository')]"
+          },
+          "imageTag": {
+            "value": "[parameters('imageTag')]"
+          },
+          "sourceUrl": {
+            "value": "[parameters('sourceUrl')]"
+          },
+          "forceRebuildToken": {
+            "value": "[parameters('forceRebuildToken')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "8358396193178926276"
+            }
+          },
+          "parameters": {
+            "location": {
+              "type": "string"
+            },
+            "acrName": {
+              "type": "string",
+              "metadata": {
+                "description": "ACR resource name."
+              }
+            },
+            "imageRepository": {
+              "type": "string",
+              "metadata": {
+                "description": "Repository name for the image (e.g. ats-api)."
+              }
+            },
+            "imageTag": {
+              "type": "string",
+              "defaultValue": "latest",
+              "metadata": {
+                "description": "Image tag to build."
+              }
+            },
+            "dockerfilePath": {
+              "type": "string",
+              "defaultValue": "ats-checker-main/backend/Dockerfile",
+              "metadata": {
+                "description": "Path to the Dockerfile relative to the source archive root (GitHub tarballs extract into a subdirectory)."
+              }
+            },
+            "sourceUrl": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Source code archive URL (e.g. GitHub tarball). When empty, build is skipped and the image is assumed to already exist."
+              }
+            },
+            "forceRebuildToken": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Force rebuild even if the image already exists. Pass utcNow() to always rebuild."
+              }
+            }
+          },
+          "variables": {
+            "fullImageName": "[format('{0}:{1}', parameters('imageRepository'), parameters('imageTag'))]",
+            "taskRunName": "[format('build-{0}-{1}', parameters('imageRepository'), take(uniqueString(parameters('imageTag'), parameters('forceRebuildToken'), parameters('sourceUrl')), 8))]"
+          },
+          "resources": [
+            {
+              "condition": "[not(equals(parameters('sourceUrl'), ''))]",
+              "type": "Microsoft.ContainerRegistry/registries/taskRuns",
+              "apiVersion": "2019-06-01-preview",
+              "name": "[format('{0}/{1}', parameters('acrName'), variables('taskRunName'))]",
+              "location": "[parameters('location')]",
+              "properties": {
+                "forceUpdateTag": "[parameters('forceRebuildToken')]",
+                "runRequest": {
+                  "type": "DockerBuildRequest",
+                  "dockerFilePath": "[parameters('dockerfilePath')]",
+                  "imageNames": [
+                    "[variables('fullImageName')]"
+                  ],
+                  "sourceLocation": "[parameters('sourceUrl')]",
+                  "platform": {
+                    "os": "Linux",
+                    "architecture": "amd64"
+                  },
+                  "isPushEnabled": true
+                }
+              }
+            }
+          ],
+          "outputs": {
+            "image": {
+              "type": "string",
+              "value": "[format('{0}/{1}', reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName')), '2023-07-01').loginServer, variables('fullImageName'))]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('acr-build-worker-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "acrName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "imageRepository": {
+            "value": "[parameters('workerImageRepository')]"
+          },
+          "imageTag": {
+            "value": "[parameters('imageTag')]"
+          },
+          "sourceUrl": {
+            "value": "[parameters('sourceUrl')]"
+          },
+          "forceRebuildToken": {
+            "value": "[parameters('forceRebuildToken')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "8358396193178926276"
+            }
+          },
+          "parameters": {
+            "location": {
+              "type": "string"
+            },
+            "acrName": {
+              "type": "string",
+              "metadata": {
+                "description": "ACR resource name."
+              }
+            },
+            "imageRepository": {
+              "type": "string",
+              "metadata": {
+                "description": "Repository name for the image (e.g. ats-api)."
+              }
+            },
+            "imageTag": {
+              "type": "string",
+              "defaultValue": "latest",
+              "metadata": {
+                "description": "Image tag to build."
+              }
+            },
+            "dockerfilePath": {
+              "type": "string",
+              "defaultValue": "ats-checker-main/backend/Dockerfile",
+              "metadata": {
+                "description": "Path to the Dockerfile relative to the source archive root (GitHub tarballs extract into a subdirectory)."
+              }
+            },
+            "sourceUrl": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Source code archive URL (e.g. GitHub tarball). When empty, build is skipped and the image is assumed to already exist."
+              }
+            },
+            "forceRebuildToken": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Force rebuild even if the image already exists. Pass utcNow() to always rebuild."
+              }
+            }
+          },
+          "variables": {
+            "fullImageName": "[format('{0}:{1}', parameters('imageRepository'), parameters('imageTag'))]",
+            "taskRunName": "[format('build-{0}-{1}', parameters('imageRepository'), take(uniqueString(parameters('imageTag'), parameters('forceRebuildToken'), parameters('sourceUrl')), 8))]"
+          },
+          "resources": [
+            {
+              "condition": "[not(equals(parameters('sourceUrl'), ''))]",
+              "type": "Microsoft.ContainerRegistry/registries/taskRuns",
+              "apiVersion": "2019-06-01-preview",
+              "name": "[format('{0}/{1}', parameters('acrName'), variables('taskRunName'))]",
+              "location": "[parameters('location')]",
+              "properties": {
+                "forceUpdateTag": "[parameters('forceRebuildToken')]",
+                "runRequest": {
+                  "type": "DockerBuildRequest",
+                  "dockerFilePath": "[parameters('dockerfilePath')]",
+                  "imageNames": [
+                    "[variables('fullImageName')]"
+                  ],
+                  "sourceLocation": "[parameters('sourceUrl')]",
+                  "platform": {
+                    "os": "Linux",
+                    "architecture": "amd64"
+                  },
+                  "isPushEnabled": true
+                }
+              }
+            }
+          ],
+          "outputs": {
+            "image": {
+              "type": "string",
+              "value": "[format('{0}/{1}', reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName')), '2023-07-01').loginServer, variables('fullImageName'))]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('acr-build-api-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('container-apps-{0}', parameters('environment'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "namePrefix": {
+            "value": "[parameters('namePrefix')]"
+          },
+          "tags": {
+            "value": "[variables('commonTags')]"
+          },
+          "containerAppsSubnetId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.containerAppsSubnetId.value]"
+          },
+          "logAnalyticsWorkspaceId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment'))), '2025-04-01').outputs.workspaceId.value]"
+          },
+          "logAnalyticsCustomerId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment'))), '2025-04-01').outputs.customerId.value]"
+          },
+          "logAnalyticsSharedKey": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment'))), '2025-04-01').outputs.sharedKey.value]"
+          },
+          "appInsightsConnectionString": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('app-insights-{0}', parameters('environment'))), '2025-04-01').outputs.connectionString.value]"
+          },
+          "acrName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "acrLoginServer": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment'))), '2025-04-01').outputs.loginServer.value]"
+          },
+          "sqlServerName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.serverName.value]"
+          },
+          "sqlServerFqdn": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.fullyQualifiedDomainName.value]"
+          },
+          "sqlDatabaseName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.databaseName.value]"
+          },
+          "storageAccountName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment'))), '2025-04-01').outputs.accountName.value]"
+          },
+          "blobContainerName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment'))), '2025-04-01').outputs.blobContainerName.value]"
+          },
+          "keyVaultName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('key-vault-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "keyVaultUri": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('key-vault-{0}', parameters('environment'))), '2025-04-01').outputs.vaultUri.value]"
+          },
+          "aiSearchName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-search-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "aiSearchEndpoint": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-search-{0}', parameters('environment'))), '2025-04-01').outputs.endpoint.value]"
+          },
+          "aiFoundryName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment'))), '2025-04-01').outputs.name.value]"
+          },
+          "aiFoundryEndpoint": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment'))), '2025-04-01').outputs.endpoint.value]"
+          },
+          "serviceBusNamespaceName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment'))), '2025-04-01').outputs.namespaceName.value]"
+          },
+          "serviceBusQueueName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment'))), '2025-04-01').outputs.queueName.value]"
+          },
+          "bootstrapIdentityResourceId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]"
+          },
+          "bootstrapIdentityClientId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.clientId.value]"
+          },
+          "bootstrapIdentityPrincipalId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.principalId.value]"
+          },
+          "apiCpu": {
+            "value": "[parameters('apiCpu')]"
+          },
+          "apiMemory": {
+            "value": "[parameters('apiMemory')]"
+          },
+          "workerCpu": {
+            "value": "[parameters('workerCpu')]"
+          },
+          "workerMemory": {
+            "value": "[parameters('workerMemory')]"
+          },
+          "apiMinReplicas": {
+            "value": "[parameters('apiMinReplicas')]"
+          },
+          "apiMaxReplicas": {
+            "value": "[parameters('apiMaxReplicas')]"
+          },
+          "workerMinReplicas": {
+            "value": "[parameters('workerMinReplicas')]"
+          },
+          "workerMaxReplicas": {
+            "value": "[parameters('workerMaxReplicas')]"
+          },
+          "apiImageRepository": {
+            "value": "[parameters('apiImageRepository')]"
+          },
+          "workerImageRepository": {
+            "value": "[parameters('workerImageRepository')]"
+          },
+          "imageTag": {
+            "value": "[parameters('imageTag')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.42.1.51946",
+              "templateHash": "16196616411290411686"
+            }
+          },
+          "parameters": {
+            "environment": {
+              "type": "string",
+              "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "namePrefix": {
+              "type": "string",
+              "defaultValue": "ats"
+            },
+            "tags": {
+              "type": "object",
+              "defaultValue": {}
+            },
+            "containerAppsSubnetId": {
+              "type": "string"
+            },
+            "logAnalyticsWorkspaceId": {
+              "type": "string"
+            },
+            "logAnalyticsCustomerId": {
+              "type": "string"
+            },
+            "logAnalyticsSharedKey": {
+              "type": "securestring"
+            },
+            "appInsightsConnectionString": {
+              "type": "string"
+            },
+            "acrName": {
+              "type": "string"
+            },
+            "acrLoginServer": {
+              "type": "string"
+            },
+            "sqlServerName": {
+              "type": "string"
+            },
+            "sqlServerFqdn": {
+              "type": "string"
+            },
+            "sqlDatabaseName": {
+              "type": "string"
+            },
+            "storageAccountName": {
+              "type": "string"
+            },
+            "blobContainerName": {
+              "type": "string"
+            },
+            "keyVaultName": {
+              "type": "string"
+            },
+            "keyVaultUri": {
+              "type": "string"
+            },
+            "aiSearchName": {
+              "type": "string"
+            },
+            "aiSearchEndpoint": {
+              "type": "string"
+            },
+            "aiFoundryName": {
+              "type": "string"
+            },
+            "aiFoundryEndpoint": {
+              "type": "string"
+            },
+            "serviceBusNamespaceName": {
+              "type": "string"
+            },
+            "serviceBusQueueName": {
+              "type": "string"
+            },
+            "bootstrapIdentityResourceId": {
+              "type": "string"
+            },
+            "bootstrapIdentityClientId": {
+              "type": "string"
+            },
+            "bootstrapIdentityPrincipalId": {
+              "type": "string"
+            },
+            "apiCpu": {
+              "type": "string",
+              "defaultValue": "0.25"
+            },
+            "apiMemory": {
+              "type": "string",
+              "defaultValue": "0.5Gi"
+            },
+            "workerCpu": {
+              "type": "string",
+              "defaultValue": "0.5"
+            },
+            "workerMemory": {
+              "type": "string",
+              "defaultValue": "1Gi"
+            },
+            "apiMinReplicas": {
+              "type": "int",
+              "defaultValue": 1
+            },
+            "apiMaxReplicas": {
+              "type": "int",
+              "defaultValue": 2
+            },
+            "workerMinReplicas": {
+              "type": "int",
+              "defaultValue": 0
+            },
+            "workerMaxReplicas": {
+              "type": "int",
+              "defaultValue": 3
+            },
+            "apiImageRepository": {
+              "type": "string",
+              "defaultValue": "ats-api"
+            },
+            "workerImageRepository": {
+              "type": "string",
+              "defaultValue": "ats-worker"
+            },
+            "imageTag": {
+              "type": "string",
+              "defaultValue": "latest"
+            }
+          },
+          "variables": {
+            "commonTags": "[union(parameters('tags'), createObject('project', 'ats-checker', 'environment', parameters('environment')))]",
+            "managedEnvironmentName": "[format('{0}-cae-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "apiAppName": "[format('{0}-api-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "workerAppName": "[format('{0}-worker-{1}', parameters('namePrefix'), parameters('environment'))]",
+            "acrPullRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')]",
+            "blobContributorRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')]",
+            "keyVaultSecretsUserRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b86a8fe4-44ce-4948-aee5-eccb2c155cd7')]",
+            "serviceBusSenderRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '69a216fc-b8fb-44d8-bc22-1f3c2cd27a39')]",
+            "serviceBusReceiverRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0')]",
+            "cognitiveServicesUserRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a97b65f3-24c7-4388-baec-2e87135dc908')]",
+            "searchDataContributorRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.App/managedEnvironments",
+              "apiVersion": "2024-03-01",
+              "name": "[variables('managedEnvironmentName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "properties": {
+                "appLogsConfiguration": {
+                  "destination": "log-analytics",
+                  "logAnalyticsConfiguration": {
+                    "customerId": "[parameters('logAnalyticsCustomerId')]",
+                    "sharedKey": "[parameters('logAnalyticsSharedKey')]"
+                  }
+                },
+                "vnetConfiguration": {
+                  "infrastructureSubnetId": "[parameters('containerAppsSubnetId')]",
+                  "internal": false
+                }
+              }
+            },
+            {
+              "type": "Microsoft.Insights/diagnosticSettings",
+              "apiVersion": "2021-05-01-preview",
+              "scope": "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]",
+              "name": "[format('diag-{0}', variables('managedEnvironmentName'))]",
+              "properties": {
+                "workspaceId": "[parameters('logAnalyticsWorkspaceId')]",
+                "logs": [
+                  {
+                    "categoryGroup": "allLogs",
+                    "enabled": true
+                  }
+                ]
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.App/containerApps",
+              "apiVersion": "2024-10-02-preview",
+              "name": "[variables('apiAppName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "identity": {
+                "type": "SystemAssigned, UserAssigned",
+                "userAssignedIdentities": {
+                  "[format('{0}', parameters('bootstrapIdentityResourceId'))]": {}
+                }
+              },
+              "properties": {
+                "managedEnvironmentId": "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]",
+                "configuration": {
+                  "activeRevisionsMode": "Single",
+                  "registries": [
+                    {
+                      "server": "[parameters('acrLoginServer')]",
+                      "identity": "[parameters('bootstrapIdentityResourceId')]"
+                    }
+                  ],
+                  "ingress": {
+                    "external": true,
+                    "targetPort": 8000,
+                    "transport": "Auto",
+                    "allowInsecure": false
+                  }
+                },
+                "template": {
+                  "containers": [
+                    {
+                      "name": "api",
+                      "image": "[format('{0}/{1}:{2}', parameters('acrLoginServer'), parameters('apiImageRepository'), parameters('imageTag'))]",
+                      "resources": {
+                        "cpu": "[json(parameters('apiCpu'))]",
+                        "memory": "[parameters('apiMemory')]"
+                      },
+                      "env": [
+                        {
+                          "name": "ENVIRONMENT",
+                          "value": "[parameters('environment')]"
+                        },
+                        {
+                          "name": "APP_INSIGHTS_CONNECTION_STRING",
+                          "value": "[parameters('appInsightsConnectionString')]"
+                        },
+                        {
+                          "name": "KEY_VAULT_URL",
+                          "value": "[parameters('keyVaultUri')]"
+                        },
+                        {
+                          "name": "SQL_SERVER_NAME",
+                          "value": "[parameters('sqlServerName')]"
+                        },
+                        {
+                          "name": "SQL_SERVER_FQDN",
+                          "value": "[parameters('sqlServerFqdn')]"
+                        },
+                        {
+                          "name": "SQL_DATABASE_NAME",
+                          "value": "[parameters('sqlDatabaseName')]"
+                        },
+                        {
+                          "name": "STORAGE_ACCOUNT_NAME",
+                          "value": "[parameters('storageAccountName')]"
+                        },
+                        {
+                          "name": "BLOB_CONTAINER_NAME",
+                          "value": "[parameters('blobContainerName')]"
+                        },
+                        {
+                          "name": "SERVICE_BUS_NAMESPACE",
+                          "value": "[parameters('serviceBusNamespaceName')]"
+                        },
+                        {
+                          "name": "SERVICE_BUS_QUEUE",
+                          "value": "[parameters('serviceBusQueueName')]"
+                        },
+                        {
+                          "name": "AZURE_OPENAI_ENDPOINT",
+                          "value": "[parameters('aiFoundryEndpoint')]"
+                        },
+                        {
+                          "name": "AI_SEARCH_ENDPOINT",
+                          "value": "[parameters('aiSearchEndpoint')]"
+                        },
+                        {
+                          "name": "BOOTSTRAP_IDENTITY_CLIENT_ID",
+                          "value": "[parameters('bootstrapIdentityClientId')]"
+                        }
+                      ]
+                    }
+                  ],
+                  "scale": {
+                    "minReplicas": "[parameters('apiMinReplicas')]",
+                    "maxReplicas": "[parameters('apiMaxReplicas')]"
+                  }
+                }
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.App/containerApps",
+              "apiVersion": "2024-10-02-preview",
+              "name": "[variables('workerAppName')]",
+              "location": "[parameters('location')]",
+              "tags": "[variables('commonTags')]",
+              "identity": {
+                "type": "SystemAssigned, UserAssigned",
+                "userAssignedIdentities": {
+                  "[format('{0}', parameters('bootstrapIdentityResourceId'))]": {}
+                }
+              },
+              "properties": {
+                "managedEnvironmentId": "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]",
+                "configuration": {
+                  "activeRevisionsMode": "Single",
+                  "registries": [
+                    {
+                      "server": "[parameters('acrLoginServer')]",
+                      "identity": "[parameters('bootstrapIdentityResourceId')]"
+                    }
+                  ]
+                },
+                "template": {
+                  "containers": [
+                    {
+                      "name": "worker",
+                      "image": "[format('{0}/{1}:{2}', parameters('acrLoginServer'), parameters('workerImageRepository'), parameters('imageTag'))]",
+                      "resources": {
+                        "cpu": "[json(parameters('workerCpu'))]",
+                        "memory": "[parameters('workerMemory')]"
+                      },
+                      "env": [
+                        {
+                          "name": "ENVIRONMENT",
+                          "value": "[parameters('environment')]"
+                        },
+                        {
+                          "name": "APP_INSIGHTS_CONNECTION_STRING",
+                          "value": "[parameters('appInsightsConnectionString')]"
+                        },
+                        {
+                          "name": "KEY_VAULT_URL",
+                          "value": "[parameters('keyVaultUri')]"
+                        },
+                        {
+                          "name": "SQL_SERVER_NAME",
+                          "value": "[parameters('sqlServerName')]"
+                        },
+                        {
+                          "name": "SQL_SERVER_FQDN",
+                          "value": "[parameters('sqlServerFqdn')]"
+                        },
+                        {
+                          "name": "SQL_DATABASE_NAME",
+                          "value": "[parameters('sqlDatabaseName')]"
+                        },
+                        {
+                          "name": "STORAGE_ACCOUNT_NAME",
+                          "value": "[parameters('storageAccountName')]"
+                        },
+                        {
+                          "name": "BLOB_CONTAINER_NAME",
+                          "value": "[parameters('blobContainerName')]"
+                        },
+                        {
+                          "name": "SERVICE_BUS_NAMESPACE",
+                          "value": "[parameters('serviceBusNamespaceName')]"
+                        },
+                        {
+                          "name": "SERVICE_BUS_QUEUE",
+                          "value": "[parameters('serviceBusQueueName')]"
+                        },
+                        {
+                          "name": "AZURE_OPENAI_ENDPOINT",
+                          "value": "[parameters('aiFoundryEndpoint')]"
+                        },
+                        {
+                          "name": "AI_SEARCH_ENDPOINT",
+                          "value": "[parameters('aiSearchEndpoint')]"
+                        },
+                        {
+                          "name": "BOOTSTRAP_IDENTITY_CLIENT_ID",
+                          "value": "[parameters('bootstrapIdentityClientId')]"
+                        }
+                      ]
+                    }
+                  ],
+                  "scale": {
+                    "minReplicas": "[parameters('workerMinReplicas')]",
+                    "maxReplicas": "[parameters('workerMaxReplicas')]",
+                    "rules": [
+                      {
+                        "name": "cv-validation-jobs",
+                        "custom": {
+                          "type": "azure-servicebus",
+                          "identity": "[parameters('bootstrapIdentityResourceId')]",
+                          "metadata": {
+                            "namespace": "[parameters('serviceBusNamespaceName')]",
+                            "queueName": "[parameters('serviceBusQueueName')]",
+                            "messageCount": "1"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName'))]",
+              "name": "[guid(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName')), parameters('bootstrapIdentityPrincipalId'), 'acr-pull')]",
+              "properties": {
+                "roleDefinitionId": "[variables('acrPullRoleId')]",
+                "principalId": "[parameters('bootstrapIdentityPrincipalId')]",
+                "principalType": "ServicePrincipal"
+              }
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
+              "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), variables('apiAppName'), 'blob-contrib')]",
+              "properties": {
+                "roleDefinitionId": "[variables('blobContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('apiAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('apiAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
+              "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), variables('workerAppName'), 'blob-contrib')]",
+              "properties": {
+                "roleDefinitionId": "[variables('blobContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('workerAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('workerAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]",
+              "name": "[guid(resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName')), variables('apiAppName'), 'kv-secrets')]",
+              "properties": {
+                "roleDefinitionId": "[variables('keyVaultSecretsUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('apiAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('apiAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]",
+              "name": "[guid(resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName')), variables('workerAppName'), 'kv-secrets')]",
+              "properties": {
+                "roleDefinitionId": "[variables('keyVaultSecretsUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('workerAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('workerAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.ServiceBus/namespaces', parameters('serviceBusNamespaceName'))]",
+              "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces', parameters('serviceBusNamespaceName')), variables('apiAppName'), 'sb-sender')]",
+              "properties": {
+                "roleDefinitionId": "[variables('serviceBusSenderRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('apiAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('apiAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.ServiceBus/namespaces', parameters('serviceBusNamespaceName'))]",
+              "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces', parameters('serviceBusNamespaceName')), variables('workerAppName'), 'sb-receiver')]",
+              "properties": {
+                "roleDefinitionId": "[variables('serviceBusReceiverRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('workerAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('workerAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.ServiceBus/namespaces', parameters('serviceBusNamespaceName'))]",
+              "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces', parameters('serviceBusNamespaceName')), parameters('bootstrapIdentityPrincipalId'), 'sb-receiver')]",
+              "properties": {
+                "roleDefinitionId": "[variables('serviceBusReceiverRoleId')]",
+                "principalId": "[parameters('bootstrapIdentityPrincipalId')]",
+                "principalType": "ServicePrincipal"
+              }
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('aiFoundryName'))]",
+              "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', parameters('aiFoundryName')), variables('apiAppName'), 'cog-user')]",
+              "properties": {
+                "roleDefinitionId": "[variables('cognitiveServicesUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('apiAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('apiAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('aiFoundryName'))]",
+              "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', parameters('aiFoundryName')), variables('workerAppName'), 'cog-user')]",
+              "properties": {
+                "roleDefinitionId": "[variables('cognitiveServicesUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('workerAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('workerAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Search/searchServices', parameters('aiSearchName'))]",
+              "name": "[guid(resourceId('Microsoft.Search/searchServices', parameters('aiSearchName')), variables('workerAppName'), 'search-data')]",
+              "properties": {
+                "roleDefinitionId": "[variables('searchDataContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.App/containerApps', variables('workerAppName')), '2024-10-02-preview', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.App/containerApps', variables('workerAppName'))]"
+              ]
+            }
+          ],
+          "outputs": {
+            "environmentId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.App/managedEnvironments', variables('managedEnvironmentName'))]"
+            },
+            "apiAppId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.App/containerApps', variables('apiAppName'))]"
+            },
+            "workerAppId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.App/containerApps', variables('workerAppName'))]"
+            },
+            "apiPrincipalId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.App/containerApps', variables('apiAppName')), '2024-10-02-preview', 'full').identity.principalId]"
+            },
+            "workerPrincipalId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.App/containerApps', variables('workerAppName')), '2024-10-02-preview', 'full').identity.principalId]"
+            },
+            "apiUrl": {
+              "type": "string",
+              "value": "[format('https://{0}', reference(resourceId('Microsoft.App/containerApps', variables('apiAppName')), '2024-10-02-preview').configuration.ingress.fqdn)]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('acr-build-api-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('acr-build-worker-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('ai-search-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('app-insights-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('gpu-compute-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('key-vault-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment')))]",
+        "[resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment')))]"
+      ]
+    }
+  ],
+  "outputs": {
+    "resourceIds": {
+      "type": "object",
+      "value": {
+        "network": "[reference(resourceId('Microsoft.Resources/deployments', format('networking-{0}', parameters('environment'))), '2025-04-01').outputs.vnetId.value]",
+        "managedIdentity": "[reference(resourceId('Microsoft.Resources/deployments', format('managed-identity-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "keyVault": "[reference(resourceId('Microsoft.Resources/deployments', format('key-vault-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "logAnalytics": "[reference(resourceId('Microsoft.Resources/deployments', format('log-analytics-{0}', parameters('environment'))), '2025-04-01').outputs.workspaceId.value]",
+        "appInsights": "[reference(resourceId('Microsoft.Resources/deployments', format('app-insights-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "containerRegistry": "[reference(resourceId('Microsoft.Resources/deployments', format('container-registry-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "sqlServer": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.serverResourceId.value]",
+        "sqlDatabase": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.databaseResourceId.value]",
+        "storage": "[reference(resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "aiSearch": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-search-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "aiFoundry": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "serviceBus": "[reference(resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment'))), '2025-04-01').outputs.resourceId.value]",
+        "gpuCompute": "[reference(resourceId('Microsoft.Resources/deployments', format('gpu-compute-{0}', parameters('environment'))), '2025-04-01').outputs.gpuComputeId.value]",
+        "containerAppsEnvironment": "[reference(resourceId('Microsoft.Resources/deployments', format('container-apps-{0}', parameters('environment'))), '2025-04-01').outputs.environmentId.value]",
+        "apiApp": "[reference(resourceId('Microsoft.Resources/deployments', format('container-apps-{0}', parameters('environment'))), '2025-04-01').outputs.apiAppId.value]",
+        "workerApp": "[reference(resourceId('Microsoft.Resources/deployments', format('container-apps-{0}', parameters('environment'))), '2025-04-01').outputs.workerAppId.value]"
+      }
+    },
+    "connectionDetails": {
+      "type": "object",
+      "value": {
+        "apiUrl": "[reference(resourceId('Microsoft.Resources/deployments', format('container-apps-{0}', parameters('environment'))), '2025-04-01').outputs.apiUrl.value]",
+        "sqlServerFqdn": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.fullyQualifiedDomainName.value]",
+        "sqlDatabaseName": "[reference(resourceId('Microsoft.Resources/deployments', format('sql-database-{0}', parameters('environment'))), '2025-04-01').outputs.databaseName.value]",
+        "storageAccount": "[reference(resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment'))), '2025-04-01').outputs.accountName.value]",
+        "blobContainer": "[reference(resourceId('Microsoft.Resources/deployments', format('storage-account-{0}', parameters('environment'))), '2025-04-01').outputs.blobContainerName.value]",
+        "searchEndpoint": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-search-{0}', parameters('environment'))), '2025-04-01').outputs.endpoint.value]",
+        "aiFoundryEndpoint": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment'))), '2025-04-01').outputs.endpoint.value]",
+        "keyVaultUri": "[reference(resourceId('Microsoft.Resources/deployments', format('key-vault-{0}', parameters('environment'))), '2025-04-01').outputs.vaultUri.value]",
+        "serviceBusNamespace": "[reference(resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment'))), '2025-04-01').outputs.fullyQualifiedNamespace.value]",
+        "serviceBusQueue": "[reference(resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment'))), '2025-04-01').outputs.queueName.value]",
+        "gpuEndpoint": "[reference(resourceId('Microsoft.Resources/deployments', format('gpu-compute-{0}', parameters('environment'))), '2025-04-01').outputs.endpoint.value]"
+      }
+    }
+  }
+}

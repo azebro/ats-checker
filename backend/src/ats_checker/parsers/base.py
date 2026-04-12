@@ -10,7 +10,7 @@ from pathlib import Path
 try:
     import magic
 except ImportError:  # pragma: no cover - libmagic may be unavailable in CI
-    magic = None
+    magic = None  # type: ignore[assignment]
 
 from ats_checker.core.errors import ParsingError
 from ats_checker.core.models import FileFormat, ParseResult

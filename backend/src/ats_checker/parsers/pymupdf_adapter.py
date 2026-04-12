@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import pymupdf
-import pymupdf4llm
+import pymupdf4llm  # type: ignore[import-untyped]
 
 from ats_checker.core.errors import ParsingError
 from ats_checker.core.models import FileFormat, ParseResult
@@ -24,7 +24,7 @@ class PyMuPDFAdapter(BaseParser):
             raise ParsingError("PyMuPDFAdapter only supports PDF files.")
 
         try:
-            with pymupdf.open(stream=file, filetype="pdf") as document:
+            with pymupdf.open(stream=file, filetype="pdf") as document:  # type: ignore[no-untyped-call]
                 if document.needs_pass:
                     raise ParsingError("Password-protected PDFs are not supported.")
 

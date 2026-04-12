@@ -36,8 +36,8 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
         api_version: str = "2024-08-01-preview",
         timeout: float = 30.0,
     ) -> None:
-        self.endpoint = endpoint or os.getenv("AZURE_OPENAI_ENDPOINT")
-        self.deployment = deployment or os.getenv("AZURE_OPENAI_DEPLOYMENT", "default")
+        self.endpoint: str | None = endpoint or os.getenv("AZURE_OPENAI_ENDPOINT")
+        self.deployment: str = deployment or os.getenv("AZURE_OPENAI_DEPLOYMENT", "default") or "default"
         self.api_version = os.getenv("AZURE_OPENAI_API_VERSION", api_version)
         self.timeout = timeout
         self._client: AzureOpenAI | None = None
@@ -54,7 +54,7 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
 
         try:
             response = self._get_client().chat.completions.create(
-                model=self.deployment,
+                model=self.deployment or "default",
                 temperature=0,
                 response_format={"type": "json_object"},
                 timeout=self.timeout,
@@ -143,7 +143,7 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
                 credential, "https://cognitiveservices.azure.com/.default"
             )
             self._client = AzureOpenAI(
-                azure_endpoint=self.endpoint,
+                azure_endpoint=self.endpoint or "",
                 azure_ad_token_provider=token_provider,
                 api_version=self.api_version,
             )

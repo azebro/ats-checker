@@ -11,10 +11,10 @@ from ats_checker.core.models import FileFormat, ParseResult
 from ats_checker.parsers.base import BaseParser
 
 try:
-    from surya.common.surya.schema import TaskNames
-    from surya.detection import DetectionPredictor
-    from surya.foundation import FoundationPredictor
-    from surya.recognition import RecognitionPredictor
+    from surya.common.surya.schema import TaskNames  # type: ignore[import-not-found]
+    from surya.detection import DetectionPredictor  # type: ignore[import-not-found]
+    from surya.foundation import FoundationPredictor  # type: ignore[import-not-found]
+    from surya.recognition import RecognitionPredictor  # type: ignore[import-not-found]
 except ImportError:  # pragma: no cover - optional runtime
     TaskNames = None
     DetectionPredictor = None
@@ -57,20 +57,20 @@ class SuryaAdapter(BaseParser):
 
     def _render_pages(self, file: bytes, format: FileFormat) -> list[Image.Image]:
         if format is FileFormat.IMAGE:
-            image = Image.open(BytesIO(file))
-            return [image.convert("RGB")]
+            source_image = Image.open(BytesIO(file))
+            return [source_image.convert("RGB")]
 
         if format is not FileFormat.PDF:
             raise ParsingError("SuryaAdapter supports PDF and image inputs only.")
 
         images: list[Image.Image] = []
-        with pymupdf.open(stream=file, filetype="pdf") as document:
+        with pymupdf.open(stream=file, filetype="pdf") as document:  # type: ignore[no-untyped-call]
             if document.needs_pass:
                 raise ParsingError("Password-protected PDFs are not supported.")
 
             for page in document:
-                pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
-                image = Image.frombytes("RGB", [pixmap.width, pixmap.height], pixmap.samples)
+                pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)  # type: ignore[no-untyped-call]
+                image: Image.Image = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
                 images.append(image)
         return images
 

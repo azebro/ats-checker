@@ -10,10 +10,10 @@ param aiSearchSku = 'free'
 param serviceBusSku = 'Basic'
 param gpuMode = 'aci-shared'
 
-param apiCpu = '0.25'
-param apiMemory = '0.5Gi'
-param workerCpu = '0.5'
-param workerMemory = '1Gi'
+param apiCpu = '1.0'
+param apiMemory = '2Gi'
+param workerCpu = '1.0'
+param workerMemory = '2Gi'
 param apiMinReplicas = 1
 param apiMaxReplicas = 2
 param workerMinReplicas = 0

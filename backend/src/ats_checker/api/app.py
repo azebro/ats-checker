@@ -4,6 +4,7 @@ import asyncio
 import logging
 from pathlib import Path
 from time import perf_counter
+from collections.abc import Awaitable, Callable
 from typing import Any
 from uuid import uuid4
 
@@ -168,7 +169,9 @@ def _validate_upload(file: UploadFile, content: bytes) -> None:
 
 
 @app.middleware("http")
-async def request_context_middleware(request: Request, call_next: Any) -> Response:
+async def request_context_middleware(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
     request_id = request.headers.get("x-request-id", str(uuid4()))
     request.state.request_id = request_id
     start = perf_counter()

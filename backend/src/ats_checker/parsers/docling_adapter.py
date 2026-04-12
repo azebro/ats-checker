@@ -12,9 +12,9 @@ try:
     from docling.document_converter import DocumentConverter
     from docling_core.types.io import DocumentStream
 except ImportError:  # pragma: no cover - exercised only when optional dependency is absent
-    ConversionStatus = None
-    DocumentConverter = None
-    DocumentStream = None
+    ConversionStatus = None  # type: ignore[assignment,misc]
+    DocumentConverter = None  # type: ignore[assignment,misc]
+    DocumentStream = None  # type: ignore[assignment,misc]
 
 
 class DoclingAdapter(BaseParser):
