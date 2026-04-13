@@ -121,8 +121,8 @@ class KeywordMatcher(BaseMatcher):
         if required_years is None or required_years <= 0:
             return 100.0
 
-        candidate_years = (
-            candidate.total_experience.years + (candidate.total_experience.months / 12)
+        candidate_years = candidate.total_experience.years + (
+            candidate.total_experience.months / 12
         )
         if candidate_years <= 0:
             return 0.0

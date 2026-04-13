@@ -14,9 +14,7 @@ class AuditLogger:
         self._events: list[AuditEvent] = []
         self._lock = RLock()
 
-    def _log(
-        self, event_type: str, job_id: UUID, actor: str, details: str
-    ) -> AuditEvent:
+    def _log(self, event_type: str, job_id: UUID, actor: str, details: str) -> AuditEvent:
         event = AuditEvent(
             job_id=job_id,
             event_type=event_type,
@@ -27,34 +25,22 @@ class AuditLogger:
             self._events.append(event)
         return event
 
-    def log_data_access(
-        self, job_id: UUID, actor: str, details: str
-    ) -> AuditEvent:
+    def log_data_access(self, job_id: UUID, actor: str, details: str) -> AuditEvent:
         return self._log("data_access", job_id, actor, details)
 
-    def log_data_deletion(
-        self, job_id: UUID, actor: str, details: str
-    ) -> AuditEvent:
+    def log_data_deletion(self, job_id: UUID, actor: str, details: str) -> AuditEvent:
         return self._log("data_deletion", job_id, actor, details)
 
-    def log_data_export(
-        self, job_id: UUID, actor: str, details: str
-    ) -> AuditEvent:
+    def log_data_export(self, job_id: UUID, actor: str, details: str) -> AuditEvent:
         return self._log("data_export", job_id, actor, details)
 
-    def log_processing(
-        self, job_id: UUID, actor: str, details: str
-    ) -> AuditEvent:
+    def log_processing(self, job_id: UUID, actor: str, details: str) -> AuditEvent:
         return self._log("processing", job_id, actor, details)
 
-    def log_redaction(
-        self, job_id: UUID, report: RedactionReport
-    ) -> AuditEvent:
+    def log_redaction(self, job_id: UUID, report: RedactionReport) -> AuditEvent:
         details = (
             f"redacted {report.total_redactions} items: "
-            + ", ".join(
-                f"{k}={v}" for k, v in sorted(report.redaction_types.items())
-            )
+            + ", ".join(f"{k}={v}" for k, v in sorted(report.redaction_types.items()))
             if report.redaction_types
             else "no redactions applied"
         )
@@ -74,7 +60,5 @@ class AuditLogger:
         """Remove all audit events for a job. Returns count of removed events."""
         with self._lock:
             before = len(self._events)
-            self._events = [
-                e for e in self._events if e.job_id != job_id
-            ]
+            self._events = [e for e in self._events if e.job_id != job_id]
             return before - len(self._events)

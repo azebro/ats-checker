@@ -146,151 +146,45 @@ DEPLOY_OUTPUT=$(az deployment group create \
 echo "  Infrastructure: DEPLOYED"
 
 ###############################################################################
-# Step 3: Get ACR details from deployed resources
+# Step 3: Build and deploy container images via deploy-image.sh
 ###############################################################################
-echo ""
-echo "[Step 3] Discovering ACR details..."
+DEPLOY_IMAGE_SCRIPT="$SCRIPT_DIR/deploy-image.sh"
 
-ACR_NAME=$(az acr list --resource-group "$RESOURCE_GROUP" --query "[0].name" -o tsv)
-if [[ -z "$ACR_NAME" ]]; then
-  echo "Error: No ACR found in resource group $RESOURCE_GROUP"
-  exit 1
-fi
-
-ACR_LOGIN_SERVER=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
-echo "  ACR Name:         $ACR_NAME"
-echo "  ACR Login Server: $ACR_LOGIN_SERVER"
-
-###############################################################################
-# Step 4: Build and push container images
-###############################################################################
 if [[ "$SKIP_BUILD" == "true" ]]; then
   echo ""
-  echo "[Step 4] Skipping image build (--skip-build)"
-
-  # Verify images exist
-  REPOS=$(az acr repository list --name "$ACR_NAME" -o tsv 2>/dev/null || echo "")
-  if ! echo "$REPOS" | grep -q "$API_IMAGE"; then
-    echo "  Warning: $API_IMAGE image not found in ACR. Deployment may fail."
-  fi
-  if ! echo "$REPOS" | grep -q "$WORKER_IMAGE"; then
-    echo "  Warning: $WORKER_IMAGE image not found in ACR. Deployment may fail."
-  fi
+  echo "[Step 3] Deploying existing images (--skip-build)..."
+  "$DEPLOY_IMAGE_SCRIPT" "$ENV" api --skip-build
+  "$DEPLOY_IMAGE_SCRIPT" "$ENV" worker --skip-build
 else
   echo ""
-  echo "[Step 4] Building and pushing container images via ACR Build..."
-
-  # Check if images already exist and skip unless forced
-  if [[ "$FORCE_BUILD" != "true" ]]; then
-    EXISTING_REPOS=$(az acr repository list --name "$ACR_NAME" -o tsv 2>/dev/null || echo "")
-    if echo "$EXISTING_REPOS" | grep -q "$API_IMAGE"; then
-      echo "  $API_IMAGE:$IMAGE_TAG already exists. Use --force-build to rebuild."
-      SKIP_API_BUILD=true
-    else
-      SKIP_API_BUILD=false
-    fi
+  echo "[Step 3] Building and deploying container images..."
+  if [[ "$FORCE_BUILD" == "true" ]]; then
+    "$DEPLOY_IMAGE_SCRIPT" "$ENV" api --force-build
+    "$DEPLOY_IMAGE_SCRIPT" "$ENV" worker --force-build
   else
-    SKIP_API_BUILD=false
+    "$DEPLOY_IMAGE_SCRIPT" "$ENV" api
+    "$DEPLOY_IMAGE_SCRIPT" "$ENV" worker
   fi
-
-  if [[ "$SKIP_API_BUILD" == "false" ]]; then
-    echo "  Building $API_IMAGE:$IMAGE_TAG (this takes 5-10 minutes)..."
-    az acr build \
-      --registry "$ACR_NAME" \
-      --image "${API_IMAGE}:${IMAGE_TAG}" \
-      --file "$BACKEND_DIR/Dockerfile" \
-      "$BACKEND_DIR" \
-      --no-logs 2>&1 || {
-        # Retry once — ACR build agents can be flaky
-        echo "  Build failed. Retrying..."
-        az acr build \
-          --registry "$ACR_NAME" \
-          --image "${API_IMAGE}:${IMAGE_TAG}" \
-          --file "$BACKEND_DIR/Dockerfile" \
-          "$BACKEND_DIR" \
-          --no-logs
-      }
-    echo "  $API_IMAGE:$IMAGE_TAG — PUSHED"
-  fi
-
-  # Import API image as worker (instant copy, no rebuild needed)
-  echo "  Importing $API_IMAGE:$IMAGE_TAG as $WORKER_IMAGE:$IMAGE_TAG..."
-  az acr import \
-    --name "$ACR_NAME" \
-    --source "${ACR_LOGIN_SERVER}/${API_IMAGE}:${IMAGE_TAG}" \
-    --image "${WORKER_IMAGE}:${IMAGE_TAG}" \
-    --force 2>/dev/null || true
-  echo "  $WORKER_IMAGE:$IMAGE_TAG — IMPORTED"
 fi
 
-# Verify both images exist
-echo ""
-echo "  Verifying images in ACR..."
-FINAL_REPOS=$(az acr repository list --name "$ACR_NAME" -o tsv 2>/dev/null || echo "")
-for IMG in "$API_IMAGE" "$WORKER_IMAGE"; do
-  if echo "$FINAL_REPOS" | grep -q "$IMG"; then
-    echo "  ✓ $IMG"
-  else
-    echo "  ✗ $IMG — MISSING"
-    echo "Error: Required image $IMG not found in ACR."
-    exit 1
-  fi
-done
-
 ###############################################################################
-# Step 5: Re-deploy to update Container Apps with images
+# Step 4: Get deployment outputs
 ###############################################################################
 echo ""
-echo "[Step 5] Updating Container Apps with deployed images..."
+echo "[Step 4] Deployment outputs..."
 
-az deployment group create \
+API_APP_NAME="${NAME_PREFIX:-ats}-api-${ENV}"
+API_FQDN=$(az containerapp show \
+  --name "$API_APP_NAME" \
   --resource-group "$RESOURCE_GROUP" \
-  --template-file "$TEMPLATE_FILE" \
-  --parameters "$PARAM_FILE" \
-  --name "${DEPLOYMENT_NAME}-apps" \
-  -o none
-
-echo "  Container Apps: DEPLOYED"
-
-###############################################################################
-# Step 6: Get deployment outputs
-###############################################################################
-echo ""
-echo "[Step 6] Deployment outputs..."
-
-API_URL=$(az deployment group show \
-  --resource-group "$RESOURCE_GROUP" \
-  --name "${DEPLOYMENT_NAME}-apps" \
-  --query "properties.outputs.connectionDetails.value.apiUrl" \
-  -o tsv 2>/dev/null || echo "unavailable")
+  --query "properties.configuration.ingress.fqdn" -o tsv 2>/dev/null || echo "")
+if [[ -n "$API_FQDN" ]]; then
+  API_URL="https://${API_FQDN}"
+else
+  API_URL="unavailable"
+fi
 
 echo "  API URL: $API_URL"
-
-###############################################################################
-# Step 7: Health check
-###############################################################################
-echo ""
-echo "[Step 7] Running health checks..."
-
-if [[ "$API_URL" != "unavailable" && -n "$API_URL" ]]; then
-  # Wait for Container Apps to start (can take 1-2 minutes for cold start)
-  echo "  Waiting 30s for Container Apps cold start..."
-  sleep 30
-
-  HEALTH_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${API_URL}/api/v1/health" --connect-timeout 10 --max-time 30 2>/dev/null || echo "000")
-
-  if [[ "$HEALTH_STATUS" == "200" ]]; then
-    echo "  Health check: PASS (HTTP 200)"
-    HEALTH_RESPONSE=$(curl -s "${API_URL}/api/v1/health" --max-time 10 2>/dev/null || echo "{}")
-    echo "  Response: $HEALTH_RESPONSE"
-  else
-    echo "  Health check: HTTP $HEALTH_STATUS (container may still be starting)"
-    echo "  Try manually: curl ${API_URL}/api/v1/health"
-  fi
-else
-  echo "  Skipping health check — API URL not available from deployment outputs."
-  echo "  Check Container Apps status in the Azure portal."
-fi
 
 ###############################################################################
 # Summary
@@ -300,9 +194,6 @@ echo "============================================================"
 echo "Deployment Complete — ${ENV_UPPER}"
 echo "============================================================"
 echo "Resource Group:    $RESOURCE_GROUP"
-echo "ACR:               $ACR_LOGIN_SERVER"
-echo "API Image:         ${ACR_LOGIN_SERVER}/${API_IMAGE}:${IMAGE_TAG}"
-echo "Worker Image:      ${ACR_LOGIN_SERVER}/${WORKER_IMAGE}:${IMAGE_TAG}"
 echo "API URL:           $API_URL"
 echo ""
 echo "Next steps:"

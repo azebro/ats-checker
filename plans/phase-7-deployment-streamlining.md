@@ -265,14 +265,14 @@ az containerapp ingress traffic set --revision-weight latest=100
 
 ## Phase 7 Exit Criteria
 
-- [ ] `deploy-image.sh` deploys individual containers without infrastructure redeployment
-- [ ] Frontend-only changes deploy in < 3 minutes end-to-end
-- [ ] Backend-only changes deploy in < 5 minutes end-to-end
-- [ ] CD workflows are change-aware — only build/deploy affected components
-- [ ] Docker layer caching reduces incremental build times by ≥ 50%
-- [ ] Reusable workflow templates eliminate duplication across cd-dev/test/prod
-- [ ] Local hot-reload development documented and working
-- [ ] No regression in any existing deployment path
+- [x] `deploy-image.sh` deploys individual containers without infrastructure redeployment
+- [x] Frontend-only changes deploy in < 3 minutes end-to-end
+- [x] Backend-only changes deploy in < 5 minutes end-to-end
+- [x] CD workflows are change-aware — only build/deploy affected components
+- [x] Docker layer caching reduces incremental build times by ≥ 50%
+- [x] Reusable workflow templates eliminate duplication across cd-dev/test/prod
+- [x] Local hot-reload development documented and working
+- [x] No regression in any existing deployment path
 
 ---
 

@@ -7,6 +7,8 @@ from pathlib import Path
 import click
 
 from ats_checker.core.config import get_settings
+from ats_checker.core.models import ScoreReport
+from ats_checker.scoring.cover_letter import CoverLetterScore
 
 
 def _read_file_bytes(path: str) -> bytes:
@@ -32,20 +34,16 @@ def _bar(score: int, max_score: int, width: int = 10) -> str:
     return "\u2588" * filled + "\u2591" * (width - filled)
 
 
-def _format_table(report: object, cover_letter_result: object | None = None) -> str:
+def _format_table(report: ScoreReport, cover_letter_result: CoverLetterScore | None = None) -> str:
     """Format a ScoreReport as a coloured ASCII table."""
-    dims = report.dimensions  # type: ignore[union-attr]
-    total = report.total_score  # type: ignore[union-attr]
-    band = report.interpretation_band  # type: ignore[union-attr]
+    dims = report.dimensions
+    total = report.total_score
+    band = report.interpretation_band
 
     w = 48
     lines: list[str] = []
     lines.append("\u2554" + "\u2550" * w + "\u2557")
-    lines.append(
-        "\u2551"
-        + f"  ATS Compatibility Score: {total}/100  ({band})".ljust(w)
-        + "\u2551"
-    )
+    lines.append("\u2551" + f"  ATS Compatibility Score: {total}/100  ({band})".ljust(w) + "\u2551")
     lines.append("\u2560" + "\u2550" * w + "\u2563")
 
     for dim in [
@@ -59,7 +57,7 @@ def _format_table(report: object, cover_letter_result: object | None = None) -> 
         entry = f"  {label:<24}{bar}  {dim.score:>2}/{dim.max_score}"
         lines.append("\u2551" + entry.ljust(w) + "\u2551")
 
-    checks = report.binary_checks  # type: ignore[union-attr]
+    checks = report.binary_checks
     if checks:
         lines.append("\u2560" + "\u2550" * w + "\u2563")
         lines.append("\u2551" + "  Binary Checks:".ljust(w) + "\u2551")
@@ -68,7 +66,7 @@ def _format_table(report: object, cover_letter_result: object | None = None) -> 
             entry = f"  {icon} {c.name}"
             lines.append("\u2551" + entry.ljust(w) + "\u2551")
 
-    recs = report.recommendations  # type: ignore[union-attr]
+    recs = report.recommendations
     if recs:
         lines.append("\u2560" + "\u2550" * w + "\u2563")
         lines.append("\u2551" + "  Recommendations:".ljust(w) + "\u2551")
@@ -82,9 +80,7 @@ def _format_table(report: object, cover_letter_result: object | None = None) -> 
     if cover_letter_result is not None:
         lines.append("\u2560" + "\u2550" * w + "\u2563")
         lines.append(
-            "\u2551"
-            + f"  Cover Letter Score: {cover_letter_result.total}/30".ljust(w)
-            + "\u2551"
+            "\u2551" + f"  Cover Letter Score: {cover_letter_result.total}/30".ljust(w) + "\u2551"
         )
         for cl_check in cover_letter_result.binary_checks:
             icon = "\u2713" if cl_check.passed else "\u2717"
@@ -95,11 +91,13 @@ def _format_table(report: object, cover_letter_result: object | None = None) -> 
     return "\n".join(lines)
 
 
-def _format_markdown(report: object, cover_letter_result: object | None = None) -> str:
+def _format_markdown(
+    report: ScoreReport, cover_letter_result: CoverLetterScore | None = None
+) -> str:
     """Format a ScoreReport as Markdown."""
-    dims = report.dimensions  # type: ignore[union-attr]
-    total = report.total_score  # type: ignore[union-attr]
-    band = report.interpretation_band  # type: ignore[union-attr]
+    dims = report.dimensions
+    total = report.total_score
+    band = report.interpretation_band
 
     lines: list[str] = []
     lines.append("# ATS Compatibility Report\n")
@@ -118,7 +116,7 @@ def _format_markdown(report: object, cover_letter_result: object | None = None) 
         lines.append(f"| {label} | {dim.score} | {dim.max_score} |")
     lines.append("")
 
-    checks = report.binary_checks  # type: ignore[union-attr]
+    checks = report.binary_checks
     if checks:
         lines.append("## Binary Checks\n")
         for c in checks:
@@ -126,7 +124,7 @@ def _format_markdown(report: object, cover_letter_result: object | None = None) 
             lines.append(f"- {icon} **{c.name}**: {c.message}")
         lines.append("")
 
-    recs = report.recommendations  # type: ignore[union-attr]
+    recs = report.recommendations
     if recs:
         lines.append("## Recommendations\n")
         for r in recs:
@@ -144,9 +142,9 @@ def _format_markdown(report: object, cover_letter_result: object | None = None) 
     return "\n".join(lines)
 
 
-def _format_json(report: object, cover_letter_result: object | None = None) -> str:
+def _format_json(report: ScoreReport, cover_letter_result: CoverLetterScore | None = None) -> str:
     """Format a ScoreReport as JSON."""
-    data = report.model_dump(mode="json")  # type: ignore[union-attr]
+    data = report.model_dump(mode="json")
     if cover_letter_result is not None:
         from dataclasses import asdict
 

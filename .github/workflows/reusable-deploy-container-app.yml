@@ -1,0 +1,50 @@
+name: Reusable — Deploy Container App
+
+on:
+  workflow_call:
+    inputs:
+      container_app_name:
+        description: "Name of the Container App to update"
+        required: true
+        type: string
+      image:
+        description: "Full image reference (registry/name:tag)"
+        required: true
+        type: string
+      health_url:
+        description: "URL to health check after deployment (empty to skip)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: Deploy ${{ inputs.container_app_name }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          imageToDeploy: ${{ inputs.image }}
+          containerAppName: ${{ inputs.container_app_name }}
+          containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
+          resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+          disableTelemetry: true
+
+      - name: Smoke test
+        if: ${{ inputs.health_url != '' }}
+        run: |
+          curl --fail --show-error --silent \
+            --retry 5 --retry-delay 10 --retry-connrefused \
+            "${{ inputs.health_url }}"

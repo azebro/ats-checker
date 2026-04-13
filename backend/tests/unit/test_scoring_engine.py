@@ -101,8 +101,7 @@ def make_layout_report(
     experience_details = (
         "Delivered Python, SQL, Azure, and Docker services for finance, health, "
         "and public-sector clients while improving reliability, automation, and "
-        "deployment standards across several teams. "
-        * 6
+        "deployment standards across several teams. " * 6
     )
     default_text = "\n".join(
         [
@@ -243,8 +242,7 @@ def test_keyword_matcher_is_case_insensitive_and_matches_experience_descriptions
 
     assert result.overall_match_pct == 100.0
     assert any(
-        match.cv_location and "experience" in match.cv_location
-        for match in result.skill_matches
+        match.cv_location and "experience" in match.cv_location for match in result.skill_matches
     )
 
 
@@ -452,8 +450,7 @@ def test_score_interpretation_boundaries(score: int, expected: str) -> None:
 
 def test_binary_checks_pass_for_a_complete_ats_friendly_cv() -> None:
     checks = {
-        check.name: check
-        for check in build_binary_checks(make_layout_report(), make_candidate())
+        check.name: check for check in build_binary_checks(make_layout_report(), make_candidate())
     }
 
     assert len(checks) == 15
@@ -479,9 +476,7 @@ def test_binary_checks_fail_for_an_unsafe_cv() -> None:
         ],
         size_bytes=6_000_000,
     )
-    checks = {
-        check.name: check for check in build_binary_checks(layout_report, CandidateRecord())
-    }
+    checks = {check.name: check for check in build_binary_checks(layout_report, CandidateRecord())}
 
     assert len(checks) == 15
     assert checks["file format"].passed is False
@@ -535,9 +530,7 @@ def test_keyword_alignment_contextual_placement_weighting() -> None:
     experience_match = build_keyword_alignment_dimension(
         MatchResult(
             skill_matches=[
-                SkillMatch(
-                    skill="Python", match_type="exact", cv_location="experience"
-                ),
+                SkillMatch(skill="Python", match_type="exact", cv_location="experience"),
             ],
             missing_required=["SQL"],
             overall_match_pct=50.0,
@@ -546,9 +539,7 @@ def test_keyword_alignment_contextual_placement_weighting() -> None:
     skills_match = build_keyword_alignment_dimension(
         MatchResult(
             skill_matches=[
-                SkillMatch(
-                    skill="Python", match_type="exact", cv_location="skills"
-                ),
+                SkillMatch(skill="Python", match_type="exact", cv_location="skills"),
             ],
             missing_required=["SQL"],
             overall_match_pct=50.0,
@@ -557,9 +548,7 @@ def test_keyword_alignment_contextual_placement_weighting() -> None:
     summary_match = build_keyword_alignment_dimension(
         MatchResult(
             skill_matches=[
-                SkillMatch(
-                    skill="Python", match_type="exact", cv_location="summary"
-                ),
+                SkillMatch(skill="Python", match_type="exact", cv_location="summary"),
             ],
             missing_required=["SQL"],
             overall_match_pct=50.0,
@@ -599,9 +588,7 @@ def test_keyword_alignment_match_type_weighting() -> None:
 def test_gap_analysis_identifies_all_gap_types() -> None:
     match_result = MatchResult(
         skill_matches=[
-            SkillMatch(
-                skill="Python", match_type="exact", cv_location="skills"
-            ),
+            SkillMatch(skill="Python", match_type="exact", cv_location="skills"),
             SkillMatch(
                 skill="FastAPI",
                 match_type="fuzzy",

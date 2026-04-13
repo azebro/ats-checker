@@ -171,9 +171,7 @@ def detect_file_format(
 
     if magic_format is FileFormat.UNKNOWN and _looks_like_docx(file):
         magic_format = FileFormat.DOCX
-        mime_type = (
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        )
+        mime_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
     detected_format = magic_format
     if detected_format is FileFormat.UNKNOWN and content_type:
@@ -206,9 +204,7 @@ class ParserRouter:
     ) -> FileFormat:
         return self.inspect(filename, file, content_type=content_type).format
 
-    def route(
-        self, file: bytes, filename: str, *, content_type: str | None = None
-    ) -> ParseResult:
+    def route(self, file: bytes, filename: str, *, content_type: str | None = None) -> ParseResult:
         inspection = self.inspect(filename, file, content_type=content_type)
         detected_format = inspection.format
         attempted: list[str] = []

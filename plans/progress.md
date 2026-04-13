@@ -16,7 +16,7 @@
 | **4** | Advanced Features | ✅ Complete | ATS simulation, cover letter validation, CLI |
 | **5** | Production Readiness | ✅ Complete | SkillNormalizer wiring, CD/IaC fix, frontend tests, SQL persistence, taxonomy expansion |
 | **6** | Hardening + Scale | 📋 Planned | Auth, async queue, IaC security, E2E tests, multilingual, Redis cache |
-| **7** | Deployment Streamlining | 📋 Planned | Independent container deploys, change-aware CD, build acceleration, dev hot-reload |
+| **7** | Deployment Streamlining | ✅ Complete | Independent container deploys, change-aware CD, build acceleration, dev hot-reload |
 
 ---
 
@@ -203,6 +203,40 @@
 | E2E tests (Playwright) | 0 | ❌ Not started |
 
 **Backend: 320 passed, 0 skipped** | **Frontend: 52 passed** (as of 13 April 2026)
+
+---
+
+## Phase 7: Deployment Streamlining — ✅ Complete
+
+### Sprint 7.1 — Independent Container Deployment
+- [x] `deploy-image.sh` — single-container build + deploy without Bicep
+- [x] Supports `--skip-build`, `--tag <sha>`, `--local` flags
+- [x] `deploy.sh` refactored to delegate image build/deploy to `deploy-image.sh`
+- [x] `deploy-frontend.sh` refactored to delegate to `deploy-image.sh` for existing apps
+
+### Sprint 7.2 — Change-Aware CD Workflows
+- [x] `reusable-build-push.yml` — shared build + push to ACR with GHA cache
+- [x] `reusable-deploy-container-app.yml` — shared Container App update + smoke test
+- [x] `cd-dev-backend.yml` — triggers on `backend/**` changes only
+- [x] `cd-dev-frontend.yml` — triggers on `frontend/**` changes only
+- [x] `cd-dev-infra.yml` — triggers on `infra/**/*.bicep` changes only
+- [x] Old `cd-dev.yml` demoted to manual-only fallback
+- [x] `cd-test.yml` updated with `component` input (all/backend/frontend)
+- [x] `cd-prod.yml` updated with `component` input (all/backend/frontend)
+
+### Sprint 7.3 — Docker Build Acceleration
+- [x] Backend Dockerfile: split dependency install from source copy for layer cache
+- [x] Backend Dockerfile: uv cache mount for faster rebuilds
+- [x] Frontend Dockerfile: copy `package-lock.json` before source, use `npm ci`
+- [x] Frontend Dockerfile: `NEXT_TELEMETRY_DISABLED=1`
+- [x] GHA cache (`cache-from: type=gha`) in CI Docker build
+- [x] GHA cache in reusable build workflow (per-component scopes)
+
+### Sprint 7.4 — Dev Inner-Loop Hot Reload
+- [x] `docker-compose.dev.yml` — full-stack hot-reload dev environment
+- [x] Frontend volume-mount with Next.js hot reload
+- [x] Backend volume-mount with uvicorn `--reload`
+- [x] `docs/dev-workflow.md` — decision tree and usage guide
 
 ---
 

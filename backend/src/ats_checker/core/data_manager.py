@@ -13,13 +13,11 @@ _DEFAULT_RETENTION_HOURS = 24
 class DataManager:
     """Handle GDPR data subject requests: export, deletion, retention info."""
 
-    def __init__(
-        self, job_manager: JobManager, audit_logger: AuditLogger
-    ) -> None:
+    def __init__(self, job_manager: JobManager, audit_logger: AuditLogger) -> None:
         self._job_manager = job_manager
         self._audit_logger = audit_logger
 
-    def export_user_data(self, job_id: UUID) -> dict:
+    def export_user_data(self, job_id: UUID) -> dict[str, object]:
         """Export all data associated with a job for GDPR data portability.
 
         Returns structured dict with job metadata, processing results,
@@ -29,9 +27,7 @@ class DataManager:
         if job is None:
             raise JobNotFoundError(f"Job {job_id} was not found")
 
-        self._audit_logger.log_data_export(
-            job_id, "user", "GDPR data portability export"
-        )
+        self._audit_logger.log_data_export(job_id, "user", "GDPR data portability export")
 
         audit_events = self._audit_logger.get_events(job_id)
 
@@ -41,9 +37,7 @@ class DataManager:
                 "status": job.status.value,
                 "created_at": job.created_at.isoformat(),
                 "updated_at": job.updated_at.isoformat(),
-                "completed_at": (
-                    job.completed_at.isoformat() if job.completed_at else None
-                ),
+                "completed_at": (job.completed_at.isoformat() if job.completed_at else None),
                 "market_profile": job.market_profile.profile_id,
                 "pipeline_version": job.pipeline_version,
             },
@@ -52,9 +46,7 @@ class DataManager:
                 "model_id": job.model_id,
                 "fallback_used": job.fallback_used,
             },
-            "result": (
-                job.result.model_dump(mode="json") if job.result else None
-            ),
+            "result": (job.result.model_dump(mode="json") if job.result else None),
             "audit_trail": [
                 {
                     "event_id": str(e.event_id),
@@ -66,7 +58,7 @@ class DataManager:
             ],
         }
 
-    def delete_user_data(self, job_id: UUID) -> dict:
+    def delete_user_data(self, job_id: UUID) -> dict[str, object]:
         """Delete all data for GDPR right to erasure. Returns confirmation."""
         job = self._job_manager.get_job(job_id)
         if job is None:
@@ -88,7 +80,7 @@ class DataManager:
             },
         }
 
-    def get_retention_info(self, job_id: UUID) -> dict:
+    def get_retention_info(self, job_id: UUID) -> dict[str, object]:
         """Return retention schedule info for a job."""
         job = self._job_manager.get_job(job_id)
         if job is None:

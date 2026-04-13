@@ -21,13 +21,17 @@ def runner() -> CliRunner:
 @pytest.fixture()
 def cv_file(tmp_path: Path) -> Path:
     """Create a minimal text CV in a temp directory."""
-    content = FIXTURE_PATH.read_text(encoding="utf-8") if FIXTURE_PATH.exists() else (
-        "Jane Doe\njane@example.com\n+44 7700 900123\nLondon\n\n"
-        "Personal Statement\nExperienced engineer.\n\n"
-        "Key Skills\nPython\nSQL\n\n"
-        "Career History\nEngineer | Acme Ltd | 2020-2024\n"
-        "Built things.\n\n"
-        "Education\nBSc Computer Science | University of London | 2019\n"
+    content = (
+        FIXTURE_PATH.read_text(encoding="utf-8")
+        if FIXTURE_PATH.exists()
+        else (
+            "Jane Doe\njane@example.com\n+44 7700 900123\nLondon\n\n"
+            "Personal Statement\nExperienced engineer.\n\n"
+            "Key Skills\nPython\nSQL\n\n"
+            "Career History\nEngineer | Acme Ltd | 2020-2024\n"
+            "Built things.\n\n"
+            "Education\nBSc Computer Science | University of London | 2019\n"
+        )
     )
     f = tmp_path / "test_cv.txt"
     f.write_text(content, encoding="utf-8")
@@ -53,7 +57,8 @@ def cover_letter_file(tmp_path: Path) -> Path:
     content = (
         "Dear Hiring Manager,\n\n"
         "I am writing to express my interest in the position. "
-        "I have experience with Python, SQL, and cloud infrastructure. " * 15
+        "I have experience with Python, SQL, and cloud infrastructure. "
+        * 15
         + "\n\nKind regards,\nJane Doe"
     )
     f = tmp_path / "cover.txt"
@@ -81,12 +86,8 @@ class TestValidateCommand:
         assert "# ATS Compatibility Report" in result.output
         assert "## Dimension Breakdown" in result.output
 
-    def test_validate_with_jd(
-        self, runner: CliRunner, cv_file: Path, jd_file: Path
-    ) -> None:
-        result = runner.invoke(
-            main, ["validate", str(cv_file), "--jd", str(jd_file), "-f", "json"]
-        )
+    def test_validate_with_jd(self, runner: CliRunner, cv_file: Path, jd_file: Path) -> None:
+        result = runner.invoke(main, ["validate", str(cv_file), "--jd", str(jd_file), "-f", "json"])
         assert result.exit_code == 0
         # Strip any log/warning lines before the JSON object
         output = result.output.strip()
@@ -110,9 +111,7 @@ class TestValidateCommand:
     def test_validate_cover_letter_in_table(
         self, runner: CliRunner, cv_file: Path, cover_letter_file: Path
     ) -> None:
-        result = runner.invoke(
-            main, ["validate", str(cv_file), "-c", str(cover_letter_file)]
-        )
+        result = runner.invoke(main, ["validate", str(cv_file), "-c", str(cover_letter_file)])
         assert result.exit_code == 0
         assert "Cover Letter Score" in result.output
 
@@ -123,17 +122,13 @@ class TestMissingFileError:
         assert result.exit_code != 0
 
     def test_missing_jd_file(self, runner: CliRunner, cv_file: Path) -> None:
-        result = runner.invoke(
-            main, ["validate", str(cv_file), "--jd", "/nonexistent/jd.txt"]
-        )
+        result = runner.invoke(main, ["validate", str(cv_file), "--jd", "/nonexistent/jd.txt"])
         assert result.exit_code != 0
 
 
 class TestInvalidProfile:
     def test_invalid_profile_error(self, runner: CliRunner, cv_file: Path) -> None:
-        result = runner.invoke(
-            main, ["validate", str(cv_file), "--profile", "nonexistent_profile"]
-        )
+        result = runner.invoke(main, ["validate", str(cv_file), "--profile", "nonexistent_profile"])
         assert result.exit_code != 0
         assert "Unknown profile" in result.stderr
 

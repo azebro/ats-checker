@@ -70,8 +70,7 @@ class LayoutAnalyzer:
                     risk_type="headers_footers",
                     severity=SeverityLevel.WARNING,
                     description=(
-                        "Repeated header/footer text suggests content may sit in "
-                        "page margins."
+                        "Repeated header/footer text suggests content may sit in page margins."
                     ),
                     penalty_points=-10,
                 )
@@ -153,9 +152,7 @@ class LayoutAnalyzer:
         split_counts: Counter[int] = Counter()
         for line in lines:
             cells = [
-                cell.strip()
-                for cell in re.split(r"\s{2,}|\t|\|", line.strip())
-                if cell.strip()
+                cell.strip() for cell in re.split(r"\s{2,}|\t|\|", line.strip()) if cell.strip()
             ]
             if len(cells) >= 3:
                 split_counts[len(cells)] += 1

@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import re
 
-from langdetect import DetectorFactory, LangDetectException, detect_langs
+from langdetect import (  # type: ignore[import-untyped]
+    DetectorFactory,
+    LangDetectException,
+    detect_langs,
+)
 
 DetectorFactory.seed = 0
 

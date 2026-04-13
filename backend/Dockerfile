@@ -6,9 +6,12 @@ WORKDIR /app
 ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1
 
+# Install dependencies first (cached when uv.lock unchanged)
 COPY pyproject.toml uv.lock README.md ./
-COPY src ./src
+RUN uv sync --frozen --no-dev --no-install-project
 
+# Copy source and finalise install (only rebuilds on source changes)
+COPY src ./src
 RUN uv sync --frozen --no-dev
 
 FROM python:3.13-slim AS runtime

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import sys
 from collections.abc import Awaitable, Callable
 from pathlib import Path
 from time import perf_counter
@@ -76,8 +77,6 @@ if settings.app_insights_connection_string:
         )
 else:
     _ai_enabled = False
-
-import sys
 
 _log_level = getattr(logging, settings.log_level.upper(), logging.INFO)
 logging.basicConfig(
@@ -315,9 +314,7 @@ async def handle_http_exception(request: Request, exc: HTTPException) -> JSONRes
 
 
 @app.exception_handler(RequestValidationError)
-async def handle_validation_error(
-    request: Request, exc: RequestValidationError
-) -> JSONResponse:
+async def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
     safe_errors = []
     for err in exc.errors():
         clean = {k: v for k, v in err.items() if k != "ctx"}
@@ -338,9 +335,7 @@ async def handle_validation_error(
 
 @app.exception_handler(Exception)
 async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
-    logger.exception(
-        "request.unhandled request_id=%s", getattr(request.state, "request_id", None)
-    )
+    logger.exception("request.unhandled request_id=%s", getattr(request.state, "request_id", None))
     return _error_response(
         request,
         status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -397,15 +392,19 @@ async def list_market_profiles() -> dict[str, object]:
 async def list_ats_profiles() -> dict[str, object]:
     """List available ATS vendor profiles."""
     from ats_checker.scoring.ats_profiles import ATSProfileRegistry
+
     registry = ATSProfileRegistry()
-    return {"profiles": [
-        {
-            "vendor_id": p.vendor_id,
-            "vendor_name": p.vendor_name,
-            "description": p.description,
-            "regions": p.regions,
-        } for p in registry.list_profiles()
-    ]}
+    return {
+        "profiles": [
+            {
+                "vendor_id": p.vendor_id,
+                "vendor_name": p.vendor_name,
+                "description": p.description,
+                "regions": p.regions,
+            }
+            for p in registry.list_profiles()
+        ]
+    }
 
 
 @app.post("/api/v1/cv/simulate-ats", status_code=status.HTTP_200_OK)
@@ -454,9 +453,9 @@ async def simulate_ats(
         market_context=_build_market_context(market_profile),
     )
     job = job_manager.create_job(file_input)
-    
+
     vendor_ids = [v.strip() for v in vendors.split(",")] if vendors else None
-    
+
     result = await asyncio.to_thread(
         orchestrator.simulate,
         job.job_id,
@@ -487,15 +486,19 @@ async def simulate_ats(
             "best_score": {
                 "vendor_id": result.best_score.vendor_id,
                 "adjusted_score": result.best_score.adjusted_score,
-            } if result.best_score else None,
+            }
+            if result.best_score
+            else None,
             "worst_score": {
                 "vendor_id": result.worst_score.vendor_id,
                 "adjusted_score": result.worst_score.adjusted_score,
-            } if result.worst_score else None,
+            }
+            if result.worst_score
+            else None,
             "average_score": result.average_score,
             "universal_issues": result.universal_issues,
             "summary": result.summary,
-        }
+        },
     }
 
 
@@ -547,7 +550,6 @@ async def validate_cover_letter(
             # Candidate is not persisted on ScoreReport; skip consistency for API
             pass
 
-
     result = validator.validate(cl_text, candidate=candidate, parsed_jd=parsed_jd)
     return {
         "parseability": result.parseability,
@@ -556,8 +558,7 @@ async def validate_cover_letter(
         "consistency": result.consistency,
         "total": result.total,
         "binary_checks": [
-            {"name": c.name, "passed": c.passed, "message": c.message}
-            for c in result.binary_checks
+            {"name": c.name, "passed": c.passed, "message": c.message} for c in result.binary_checks
         ],
         "recommendations": result.recommendations,
     }
@@ -644,25 +645,25 @@ async def delete_job(job_id: str) -> Response:
 
 
 @app.get("/api/v1/user/data/{job_id}")
-async def export_user_data(job_id: UUID) -> dict:
+async def export_user_data(job_id: UUID) -> dict[str, object]:
     """GDPR data portability — export all data for a validation job."""
     return data_manager.export_user_data(job_id)
 
 
 @app.delete("/api/v1/user/data/{job_id}")
-async def delete_user_data(job_id: UUID) -> dict:
+async def delete_user_data(job_id: UUID) -> dict[str, object]:
     """GDPR right to erasure — delete all data for a validation job."""
     return data_manager.delete_user_data(job_id)
 
 
 @app.get("/api/v1/user/data/{job_id}/retention")
-async def get_retention_info(job_id: UUID) -> dict:
+async def get_retention_info(job_id: UUID) -> dict[str, object]:
     """Get retention schedule for a validation job."""
     return data_manager.get_retention_info(job_id)
 
 
 @app.get("/api/v1/privacy/policy")
-async def get_privacy_policy() -> dict:
+async def get_privacy_policy() -> dict[str, object]:
     """Return data processing summary for transparency."""
     return {
         "data_collected": [

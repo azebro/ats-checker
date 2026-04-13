@@ -1,0 +1,87 @@
+name: Deploy Dev — Infrastructure
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-dev-infra
+  cancel-in-progress: false
+
+jobs:
+  check-changes:
+    name: Check infra changes
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      infra_changed: ${{ steps.filter.outputs.infra }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            infra:
+              - 'infra/**/*.bicep'
+              - 'infra/**/*.bicepparam'
+
+  deploy-infra:
+    name: Deploy infrastructure
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.infra_changed == 'true' }}
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Validate Bicep template
+        run: |
+          az deployment group validate \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --template-file infra/main.bicep \
+            --parameters infra/parameters/dev.bicepparam \
+            -o none
+
+      - name: Deploy Bicep template
+        run: |
+          az deployment group create \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --template-file infra/main.bicep \
+            --parameters infra/parameters/dev.bicepparam \
+            --name "cd-infra-${{ github.run_number }}" \
+            -o none
+
+      - name: Smoke test
+        run: |
+          curl --fail --show-error --silent \
+            --retry 5 --retry-delay 10 --retry-connrefused \
+            "${{ vars.CONTAINER_APP_URL }}/api/v1/health"
+
+  skip:
+    name: Skip (no infra changes)
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.infra_changed != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No infrastructure changes detected — skipping deployment."

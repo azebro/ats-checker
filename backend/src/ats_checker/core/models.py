@@ -209,9 +209,7 @@ class WorkEntry(ModelBase):
     start: date | str | None = Field(
         default=None, validation_alias=AliasChoices("start", "start_date")
     )
-    end: date | str | None = Field(
-        default=None, validation_alias=AliasChoices("end", "end_date")
-    )
+    end: date | str | None = Field(default=None, validation_alias=AliasChoices("end", "end_date"))
     duration_months: int | None = None
     description: str = ""
     skills: list[str] = Field(

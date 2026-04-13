@@ -65,9 +65,7 @@ _PATTERN_REPLACEMENTS: tuple[tuple[re.Pattern[str], str, str], ...] = (
     ),
     # Passport number (after label)
     (
-        re.compile(
-            r"(?im)^.*\b(?:passport\s*(?:no|number)?)\s*[:\-]?\s*[A-Z0-9]{6,12}.*$"
-        ),
+        re.compile(r"(?im)^.*\b(?:passport\s*(?:no|number)?)\s*[:\-]?\s*[A-Z0-9]{6,12}.*$"),
         "[REDACTED_PASSPORT]",
         "passport",
     ),
@@ -104,25 +102,19 @@ _PATTERN_REPLACEMENTS: tuple[tuple[re.Pattern[str], str, str], ...] = (
     ),
     # Disability
     (
-        re.compile(
-            r"(?im)^.*\b(?:disabilit(?:y|ies))\s*[:\-]?\s*[A-Za-z ,]{1,60}.*$"
-        ),
+        re.compile(r"(?im)^.*\b(?:disabilit(?:y|ies))\s*[:\-]?\s*[A-Za-z ,]{1,60}.*$"),
         "[REDACTED_DISABILITY]",
         "disability",
     ),
     # Sexual orientation
     (
-        re.compile(
-            r"(?im)^.*\bsexual\s+orientation\s*[:\-]?\s*[A-Za-z ]{1,30}.*$"
-        ),
+        re.compile(r"(?im)^.*\bsexual\s+orientation\s*[:\-]?\s*[A-Za-z ]{1,30}.*$"),
         "[REDACTED_SEXUAL_ORIENTATION]",
         "sexual_orientation",
     ),
     # Generic ID numbers (e.g. "ID:", "ID Number:")
     (
-        re.compile(
-            r"(?im)^.*\bid\s*(?:number|no)?\s*[:\-]\s*[A-Z0-9 -]{4,20}.*$"
-        ),
+        re.compile(r"(?im)^.*\bid\s*(?:number|no)?\s*[:\-]\s*[A-Z0-9 -]{4,20}.*$"),
         "[REDACTED_ID_NUMBER]",
         "id_number",
     ),

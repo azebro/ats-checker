@@ -34,6 +34,4 @@ def test_text_corpus_parse_rate(cv_fixtures_dir: Path) -> None:
             failures.append(f"{path.name}: {exc}")
 
     parse_rate = successes / len(fixture_paths)
-    assert parse_rate >= 0.95, (
-        f"Text corpus parse rate was {parse_rate:.1%}; failures={failures}"
-    )
+    assert parse_rate >= 0.95, f"Text corpus parse rate was {parse_rate:.1%}; failures={failures}"

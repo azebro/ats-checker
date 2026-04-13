@@ -3,6 +3,15 @@ name: Deploy Prod
 on:
   workflow_dispatch:
     inputs:
+      component:
+        description: "Component to deploy"
+        required: false
+        type: choice
+        options:
+          - all
+          - backend
+          - frontend
+        default: all
       image_tag:
         description: ACR image tag to deploy
         required: false
@@ -13,18 +22,21 @@ permissions:
   id-token: write
 
 concurrency:
-  group: deploy-${{ github.event.inputs.environment || 'production' }}
+  group: deploy-production
   cancel-in-progress: false
 
 env:
   API_IMAGE_NAME: ats-api
   WORKER_IMAGE_NAME: ats-worker
+  FRONTEND_IMAGE_NAME: ats-frontend
   API_CONTAINER_APP_NAME: ats-api-prod
   WORKER_CONTAINER_APP_NAME: ats-worker-prod
+  FRONTEND_CONTAINER_APP_NAME: ats-frontend-prod
 
 jobs:
-  deploy:
-    name: Deploy to prod
+  deploy-backend:
+    name: Deploy backend to prod
+    if: ${{ github.event.inputs.component == 'all' || github.event.inputs.component == 'backend' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -53,12 +65,40 @@ jobs:
           resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
           disableTelemetry: true
       - name: Smoke test
-        run: >
-          curl --fail --show-error --silent
-          --retry 5 --retry-delay 10 --retry-connrefused
-          "${{ vars.CONTAINER_APP_URL }}/api/v1/health"
+        run: |
+          curl --fail --show-error --silent \
+            --retry 5 --retry-delay 10 --retry-connrefused \
+            "${{ vars.CONTAINER_APP_URL }}/api/v1/health"
       - name: Health check
         run: |
           response="$(curl --fail --show-error --silent "${{ vars.CONTAINER_APP_URL }}/api/v1/health")"
           echo "$response"
           echo "$response" | grep -Eiq "ok|healthy|status"
+
+  deploy-frontend:
+    name: Deploy frontend to prod
+    if: ${{ github.event.inputs.component == 'all' || github.event.inputs.component == 'frontend' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Log in to ACR
+        run: az acr login --name ${{ vars.ACR_NAME }}
+      - name: Deploy Frontend Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.FRONTEND_IMAGE_NAME }}:${{ github.event.inputs.image_tag || 'latest' }}
+          containerAppName: ${{ env.FRONTEND_CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
+          resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+          disableTelemetry: true
+      - name: Smoke test frontend
+        run: |
+          curl --fail --show-error --silent \
+            --retry 5 --retry-delay 10 --retry-connrefused \
+            "${{ vars.FRONTEND_URL }}"

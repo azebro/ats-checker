@@ -33,9 +33,7 @@ class TaxonomyLoader:
                 raise ValueError(f"Duplicate ESCO URI '{uri}' in {csv_path}:{row_num}")
             seen_uris.add(uri)
             alt_labels = [
-                label.strip()
-                for label in row.get("alt_labels", "").split("|")
-                if label.strip()
+                label.strip() for label in row.get("alt_labels", "").split("|") if label.strip()
             ]
             skills.append(
                 ESCOSkill(
@@ -44,7 +42,10 @@ class TaxonomyLoader:
                     alt_labels=alt_labels,
                     category=cls._required_value(row, "category", row_num, csv_path),
                     description=cls._required_value(
-                        row, "description", row_num, csv_path,
+                        row,
+                        "description",
+                        row_num,
+                        csv_path,
                     ),
                 )
             )
@@ -78,7 +79,10 @@ class TaxonomyLoader:
                     title=cls._required_value(row, "title", row_num, csv_path),
                     group=group,
                     description=cls._required_value(
-                        row, "description", row_num, csv_path,
+                        row,
+                        "description",
+                        row_num,
+                        csv_path,
                     ),
                 )
             )
@@ -109,26 +113,28 @@ class TaxonomyLoader:
             soc_code = cls._required_value(row, "soc_code", row_num, csv_path)
             esco_uri = cls._required_value(row, "esco_uri", row_num, csv_path)
             relation_type = cls._required_value(
-                row, "relation_type", row_num, csv_path,
+                row,
+                "relation_type",
+                row_num,
+                csv_path,
             )
             reviewer_status = cls._required_value(
-                row, "reviewer_status", row_num, csv_path,
+                row,
+                "reviewer_status",
+                row_num,
+                csv_path,
             )
             if len(soc_code) != 4 or not soc_code.isdigit():
                 raise ValueError(f"Invalid SOC code '{soc_code}' in {csv_path}:{row_num}")
             if relation_type not in allowed_relations:
-                raise ValueError(
-                    f"Invalid relation_type '{relation_type}' in {csv_path}:{row_num}"
-                )
+                raise ValueError(f"Invalid relation_type '{relation_type}' in {csv_path}:{row_num}")
             if reviewer_status not in allowed_status:
                 raise ValueError(
                     f"Invalid reviewer_status '{reviewer_status}' in {csv_path}:{row_num}"
                 )
             pair = (soc_code, esco_uri)
             if pair in seen_pairs:
-                raise ValueError(
-                    f"Duplicate crosswalk mapping {pair!r} in {csv_path}:{row_num}"
-                )
+                raise ValueError(f"Duplicate crosswalk mapping {pair!r} in {csv_path}:{row_num}")
             seen_pairs.add(pair)
             confidence = float(cls._required_value(row, "confidence", row_num, csv_path))
             if not 0.0 <= confidence <= 1.0:
@@ -140,7 +146,10 @@ class TaxonomyLoader:
                     relation_type=relation_type,
                     confidence=confidence,
                     provenance=cls._required_value(
-                        row, "provenance", row_num, csv_path,
+                        row,
+                        "provenance",
+                        row_num,
+                        csv_path,
                     ),
                     reviewer_status=reviewer_status,
                 )

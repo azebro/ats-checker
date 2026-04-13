@@ -873,7 +873,7 @@ class ESCOIndex:
                 ESCOSkill(
                     uri=str(entry["uri"]),
                     preferred_label=str(entry["preferred_label"]),
-                    alt_labels=list(entry.get("alt_labels", [])),  # type: ignore[arg-type]
+                    alt_labels=list(entry.get("alt_labels", [])),  # type: ignore[call-overload]
                     category=str(entry.get("category", "")),
                     description=str(entry.get("description", "")),
                 )

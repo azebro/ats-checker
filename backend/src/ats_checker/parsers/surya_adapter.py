@@ -69,8 +69,8 @@ class SuryaAdapter(BaseParser):
                 raise ParsingError("Password-protected PDFs are not supported.")
 
             for page in document:
-                pixmap = page.get_pixmap(  # type: ignore[no-untyped-call]
-                    matrix=pymupdf.Matrix(2, 2),
+                pixmap = page.get_pixmap(
+                    matrix=pymupdf.Matrix(2, 2),  # type: ignore[no-untyped-call]
                     alpha=False,
                 )
                 image: Image.Image = Image.frombytes(

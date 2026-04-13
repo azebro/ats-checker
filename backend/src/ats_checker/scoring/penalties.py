@@ -12,9 +12,7 @@ def calculate_penalties(layout_report: LayoutReport) -> list[Penalty]:
     }
     if layout_report.hidden_text_detected and (
         hidden_risk_types
-        or not any(
-            risk.risk_type == "excessive_repetition" for risk in layout_report.risks
-        )
+        or not any(risk.risk_type == "excessive_repetition" for risk in layout_report.risks)
     ):
         penalties.append(
             Penalty(

@@ -28,12 +28,13 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self._lock = Lock()
         self._requests: dict[str, list[float]] = defaultdict(list)
 
-    async def dispatch(self, request: Request, call_next: Any) -> Response:
+    async def dispatch(self, request: Request, call_next: Any) -> Response:  # noqa: ANN401
         """Check rate limits before processing request."""
         client_ip = self._get_client_ip(request)
 
         if request.url.path in {"/api/v1/health", "/api/v1/health/ready"}:
-            return await call_next(request)
+            response: Response = await call_next(request)
+            return response
 
         if self._is_rate_limited(client_ip):
             return JSONResponse(
@@ -42,7 +43,8 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 headers={"Retry-After": "60"},
             )
 
-        return await call_next(request)
+        response = await call_next(request)
+        return response
 
     def _get_client_ip(self, request: Request) -> str:
         forwarded = request.headers.get("X-Forwarded-For")
@@ -71,9 +73,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 class RequestTimingMiddleware(BaseHTTPMiddleware):
     """Add X-Process-Time header to all responses."""
 
-    async def dispatch(self, request: Request, call_next: Any) -> Response:
+    async def dispatch(self, request: Request, call_next: Any) -> Response:  # noqa: ANN401
         start = time.monotonic()
-        response = await call_next(request)
+        response: Response = await call_next(request)
         process_time = time.monotonic() - start
         response.headers["X-Process-Time"] = f"{process_time:.4f}"
         return response

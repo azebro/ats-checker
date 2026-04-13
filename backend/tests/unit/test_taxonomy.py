@@ -14,6 +14,7 @@ pytestmark = pytest.mark.unit
 # Fixtures
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture(scope="module")
 def esco_index() -> ESCOIndex:
     return ESCOIndex()
@@ -38,6 +39,7 @@ def normalizer(esco_index: ESCOIndex) -> SkillNormalizer:
 # ESCO Index
 # ---------------------------------------------------------------------------
 
+
 class TestESCOExactSearch:
     def test_exact_preferred_label(self, esco_index: ESCOIndex) -> None:
         results = esco_index.search("Python")
@@ -46,7 +48,8 @@ class TestESCOExactSearch:
         assert results[0].uri == "http://data.europa.eu/esco/skill/python"
 
     def test_exact_preferred_label_case_insensitive(
-        self, esco_index: ESCOIndex,
+        self,
+        esco_index: ESCOIndex,
     ) -> None:
         results = esco_index.search("python")
         assert len(results) == 1
@@ -125,6 +128,7 @@ class TestESCORelated:
 # UK SOC Index
 # ---------------------------------------------------------------------------
 
+
 class TestUKSOCLookup:
     def test_valid_code(self, soc_index: UKSOCIndex) -> None:
         occ = soc_index.lookup("2136")
@@ -174,6 +178,7 @@ class TestUKSOCGroupFilter:
 # Crosswalk
 # ---------------------------------------------------------------------------
 
+
 class TestCrosswalkSOCToESCO:
     def test_mapped_soc_code(self, crosswalk: CrosswalkRepository) -> None:
         mappings = crosswalk.map_soc_to_esco("2136")
@@ -200,20 +205,23 @@ class TestCrosswalkESCOToSOC:
 
 class TestCrosswalkConfidenceFilter:
     def test_high_confidence_filter(
-        self, crosswalk: CrosswalkRepository,
+        self,
+        crosswalk: CrosswalkRepository,
     ) -> None:
         high = crosswalk.get_mappings_by_confidence(0.90)
         assert len(high) > 0
         assert all(m.confidence >= 0.90 for m in high)
 
     def test_low_threshold_returns_all(
-        self, crosswalk: CrosswalkRepository,
+        self,
+        crosswalk: CrosswalkRepository,
     ) -> None:
         all_mappings = crosswalk.get_mappings_by_confidence(0.0)
         assert len(all_mappings) > 10
 
     def test_impossible_threshold_returns_empty(
-        self, crosswalk: CrosswalkRepository,
+        self,
+        crosswalk: CrosswalkRepository,
     ) -> None:
         assert crosswalk.get_mappings_by_confidence(1.01) == []
 
@@ -278,6 +286,7 @@ class TestExternalTaxonomyConstruction:
 # Normalizer
 # ---------------------------------------------------------------------------
 
+
 class TestNormalizerExactMatch:
     def test_exact_preferred_label(self, normalizer: SkillNormalizer) -> None:
         result = normalizer.normalize("Python")
@@ -324,7 +333,8 @@ class TestNormalizerBatch:
 
 class TestNormalizerUnknownSkill:
     def test_unknown_skill_returns_lowered(
-        self, normalizer: SkillNormalizer,
+        self,
+        normalizer: SkillNormalizer,
     ) -> None:
         result = normalizer.normalize("QuantumFluxCapacitorDesign")
         assert result.esco_uri is None

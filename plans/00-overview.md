@@ -16,6 +16,7 @@
 | [Phase 5: Production Readiness](phase-5-production-readiness.md) | SkillNormalizer wiring, CD/IaC fix, frontend tests, SQL persistence, taxonomy expansion |
 | [Phase 6: Hardening + Scale](phase-6-hardening.md) | Auth, async queue, IaC security, E2E tests, multilingual, Redis cache |
 | [Phase 7: Deployment Streamlining](phase-7-deployment-streamlining.md) | Independent container deploys, change-aware CD, build acceleration, dev hot-reload |
+| [Phase 8: Telemetry & Observability](phase-8-telemetry-observability.md) | End-to-end OTel instrumentation, structured logging, distributed tracing, custom metrics, alerts, dashboards |
 | [Testing Strategy](testing-strategy.md) | Test pyramid, coverage targets, eval quality gates, commands |
 | [Progress Tracker](progress.md) | Current development status, deferred findings, next steps |
 

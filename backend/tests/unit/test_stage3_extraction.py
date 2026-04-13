@@ -265,11 +265,7 @@ def test_azure_foundry_extractor_parses_mocked_response(
     }
 
     response = SimpleNamespace(
-        choices=[
-            SimpleNamespace(
-                message=SimpleNamespace(content=json.dumps(payload))
-            )
-        ],
+        choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(payload)))],
         usage=SimpleNamespace(prompt_tokens=100, completion_tokens=40, total_tokens=140),
     )
 
@@ -336,3 +332,48 @@ def test_entity_extractor_uses_llm_output_and_preserves_metadata() -> None:
     assert record.extraction_meta.model_id == "gpt-4.1-mini"
     assert record.extraction_meta.token_usage == 321
     assert record.extraction_meta.fallback_used is False
+
+
+def test_entity_extractor_finds_contact_in_preamble_above_sections() -> None:
+    """Contact info above the first section heading must still be extracted."""
+    raw_text = "\n".join(
+        [
+            "Joshua Zebrowski",
+            "Mobile: +44 7534925234, Email: josh@zebrowski.me",
+            "LinkedIn: https://www.linkedin.com/in/joshua-zebrowski/",
+            "",
+            "PROFILE",
+            "I am a passionate computer science student pursuing a BSc.",
+            "",
+            "TECHNICAL SKILLS",
+            "Languages: Java, Python, TypeScript",
+        ]
+    )
+
+    layout = LayoutReport(
+        parse_result=ParseResult(raw_text=raw_text, reading_order_text=raw_text),
+        sections=[
+            Section(
+                heading="PROFILE",
+                canonical_name="summary",
+                text="I am a passionate computer science student pursuing a BSc.",
+            ),
+            Section(
+                heading="TECHNICAL SKILLS",
+                canonical_name="skills",
+                text="Languages: Java, Python, TypeScript",
+            ),
+        ],
+    )
+
+    class UnavailableLLM:
+        def extract(
+            self, text: str, schema: type[CandidateRecord]
+        ) -> ExtractionResult[CandidateRecord]:
+            raise ProviderError("not configured")
+
+    record = EntityExtractor(llm_extractor=UnavailableLLM()).process(layout)  # type: ignore[arg-type]
+
+    assert record.contact.name == "Joshua Zebrowski"
+    assert record.contact.email == "josh@zebrowski.me"
+    assert record.contact.phone == "+44 7534925234"

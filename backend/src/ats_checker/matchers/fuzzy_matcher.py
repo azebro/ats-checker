@@ -71,8 +71,7 @@ class FuzzyMatcher(BaseMatcher):
         achieved = (
             (len(parsed_jd.required.skills) - len(missing_required)) * self.REQUIRED_MATCH_WEIGHT
         ) + (
-            (len(parsed_jd.preferred.skills) - len(missing_preferred))
-            * self.PREFERRED_MATCH_WEIGHT
+            (len(parsed_jd.preferred.skills) - len(missing_preferred)) * self.PREFERRED_MATCH_WEIGHT
         )
         possible = (len(parsed_jd.required.skills) * self.REQUIRED_MATCH_WEIGHT) + (
             len(parsed_jd.preferred.skills) * self.PREFERRED_MATCH_WEIGHT

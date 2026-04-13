@@ -97,7 +97,7 @@ def _install_signal_handlers(stop_event: asyncio.Event) -> None:
         try:
             loop.add_signal_handler(sig, _request_shutdown, sig)
         except NotImplementedError:
-            signal.signal(sig, lambda _signum, _frame, current=sig: _request_shutdown(current))
+            signal.signal(sig, lambda _signum, _frame, current=sig: _request_shutdown(current))  # type: ignore[misc]
 
 
 async def run_worker() -> None:

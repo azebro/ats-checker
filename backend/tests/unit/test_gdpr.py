@@ -20,6 +20,7 @@ from ats_checker.pipeline.jobs import JobManager
 # Redaction tests
 # ---------------------------------------------------------------------------
 
+
 class TestRedactionPipeline:
     """Full coverage of the PII redaction pipeline."""
 
@@ -172,6 +173,7 @@ class TestRedactionReport:
 # Audit logger tests
 # ---------------------------------------------------------------------------
 
+
 class TestAuditLogger:
     """Verify audit event creation and filtering."""
 
@@ -271,6 +273,7 @@ class TestAuditLogger:
 # ---------------------------------------------------------------------------
 # Data manager tests
 # ---------------------------------------------------------------------------
+
 
 class TestDataManager:
     """GDPR data subject request handling."""
@@ -392,12 +395,14 @@ class TestDataManager:
 # API endpoint tests
 # ---------------------------------------------------------------------------
 
+
 class TestGDPREndpoints:
     """FastAPI endpoint tests for GDPR routes."""
 
     @pytest.fixture()
     def client(self) -> TestClient:
         from ats_checker.api.app import app
+
         return TestClient(app)
 
     @pytest.mark.unit

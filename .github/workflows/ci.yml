@@ -164,3 +164,5 @@ jobs:
           file: backend/Dockerfile
           push: false
           tags: ats-checker:ci
+          cache-from: type=gha,scope=backend-ci
+          cache-to: type=gha,mode=max,scope=backend-ci

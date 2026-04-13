@@ -1,0 +1,81 @@
+name: Deploy Dev — Backend
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-dev-backend
+  cancel-in-progress: false
+
+jobs:
+  check-changes:
+    name: Check backend changes
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      backend_changed: ${{ steps.filter.outputs.backend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+
+  build:
+    name: Build backend
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.backend_changed == 'true' }}
+    uses: ./.github/workflows/reusable-build-push.yml
+    with:
+      component: backend
+      context: backend
+      dockerfile: backend/Dockerfile
+      image_name: ats-api
+      acr_login_server: ${{ vars.ACR_LOGIN_SERVER }}
+      acr_name: ${{ vars.ACR_NAME }}
+      push: true
+    secrets: inherit
+
+  deploy-api:
+    name: Deploy API
+    needs: build
+    environment: dev
+    uses: ./.github/workflows/reusable-deploy-container-app.yml
+    with:
+      container_app_name: ats-api-dev
+      image: ${{ needs.build.outputs.image_tag }}
+      health_url: ${{ vars.CONTAINER_APP_URL }}/api/v1/health
+    secrets: inherit
+
+  deploy-worker:
+    name: Deploy Worker
+    needs: build
+    environment: dev
+    uses: ./.github/workflows/reusable-deploy-container-app.yml
+    with:
+      container_app_name: ats-worker-dev
+      image: ${{ needs.build.outputs.image_tag }}
+    secrets: inherit
+
+  skip:
+    name: Skip (no backend changes)
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.backend_changed != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No backend changes detected — skipping deployment."

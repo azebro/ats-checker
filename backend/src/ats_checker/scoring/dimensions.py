@@ -86,9 +86,7 @@ def build_section_completeness_dimension(
     candidate: CandidateRecord, layout_report: LayoutReport | None = None
 ) -> DimensionScore:
     section_names = (
-        {section.canonical_name for section in layout_report.sections}
-        if layout_report
-        else set()
+        {section.canonical_name for section in layout_report.sections} if layout_report else set()
     )
 
     contact_score = (
@@ -107,9 +105,8 @@ def build_section_completeness_dimension(
     )
     has_education_section = "education" in section_names or bool(candidate.education)
     education_score = (2 if has_education_section else 0) + (2 if candidate.education else 0)
-    skills_score = (
-        (2 if "skills" in section_names or bool(candidate.skills) else 0)
-        + (1 if candidate.certifications else 0)
+    skills_score = (2 if "skills" in section_names or bool(candidate.skills) else 0) + (
+        1 if candidate.certifications else 0
     )
     sub_scores = [
         SubScore(
@@ -164,12 +161,8 @@ def build_keyword_alignment_dimension(match_result: MatchResult | None) -> Dimen
     required_max = 15 if has_preferred else 20
     preferred_max = 5 if has_preferred else 0
 
-    required_score = _score_weighted_matches(
-        required_matches, total_required, required_max
-    )
-    preferred_score = _score_weighted_matches(
-        preferred_matches, total_preferred, preferred_max
-    )
+    required_score = _score_weighted_matches(required_matches, total_required, required_max)
+    preferred_score = _score_weighted_matches(preferred_matches, total_preferred, preferred_max)
 
     required_ratio = max(0.0, min(match_result.overall_match_pct / 100, 1.0))
     coverage_score = _score_section_coverage(match_result, required_ratio)
@@ -291,9 +284,7 @@ def _best_placement_weight(cv_location: str | None) -> float:
     return max(weights) if weights else 1.0
 
 
-def _score_weighted_matches(
-    matches: list[SkillMatch], total: int, max_points: int
-) -> int:
+def _score_weighted_matches(matches: list[SkillMatch], total: int, max_points: int) -> int:
     if total == 0 or max_points == 0:
         return 0
     weighted_sum = 0.0

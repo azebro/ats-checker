@@ -29,6 +29,7 @@ _CLEARANCE_RE = re.compile(r"(?im)\b(SC|DV|CTC|BPSS)\b(?:\s+clearance)?")
 
 logger = logging.getLogger(__name__)
 
+
 class EntityExtractor:
     """Stage 3 entity extraction pipeline with Azure-first and deterministic fallback paths."""
 
@@ -125,6 +126,13 @@ class EntityExtractor:
         )
 
     def _get_contact_window(self, layout_report: LayoutReport, text: str) -> str:
+        # Contact details almost always appear in the document header/preamble,
+        # ABOVE the first section heading.  Section text starts after headings,
+        # so using sections[0].text misses the preamble.  Always prefer the raw
+        # parse output which preserves the full document including the header.
+        raw = layout_report.parse_result.reading_order_text or layout_report.parse_result.raw_text
+        if raw and raw.strip():
+            return raw[:500]
         if layout_report.sections:
             first_section_text = layout_report.sections[0].text.strip()
             if first_section_text:

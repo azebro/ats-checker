@@ -10,10 +10,10 @@ from ats_checker.matchers.keyword_matcher import KeywordMatcher
 from ats_checker.matchers.semantic_matcher import SemanticMatcher
 
 __all__ = [
-	"BaseMatcher",
-	"BasicJDParser",
-	"CombinedMatcher",
-	"FuzzyMatcher",
-	"KeywordMatcher",
-	"SemanticMatcher",
+    "BaseMatcher",
+    "BasicJDParser",
+    "CombinedMatcher",
+    "FuzzyMatcher",
+    "KeywordMatcher",
+    "SemanticMatcher",
 ]

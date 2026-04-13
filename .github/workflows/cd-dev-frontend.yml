@@ -1,0 +1,71 @@
+name: Deploy Dev — Frontend
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-dev-frontend
+  cancel-in-progress: false
+
+jobs:
+  check-changes:
+    name: Check frontend changes
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      frontend_changed: ${{ steps.filter.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - 'frontend/**'
+
+  build:
+    name: Build frontend
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.frontend_changed == 'true' }}
+    uses: ./.github/workflows/reusable-build-push.yml
+    with:
+      component: frontend
+      context: frontend
+      dockerfile: frontend/Dockerfile
+      image_name: ats-frontend
+      acr_login_server: ${{ vars.ACR_LOGIN_SERVER }}
+      acr_name: ${{ vars.ACR_NAME }}
+      push: true
+    secrets: inherit
+
+  deploy:
+    name: Deploy frontend
+    needs: build
+    environment: dev
+    uses: ./.github/workflows/reusable-deploy-container-app.yml
+    with:
+      container_app_name: ats-frontend-dev
+      image: ${{ needs.build.outputs.image_tag }}
+      health_url: ${{ vars.FRONTEND_URL }}
+    secrets: inherit
+
+  skip:
+    name: Skip (no frontend changes)
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.frontend_changed != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No frontend changes detected — skipping deployment."

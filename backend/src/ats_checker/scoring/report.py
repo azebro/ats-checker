@@ -39,8 +39,7 @@ def build_binary_checks(
     )
     text_extractable = len(text.strip()) > 50
     name_detected = bool(candidate.contact.name) and (
-        candidate.contact.name.lower()
-        in top_window
+        candidate.contact.name.lower() in top_window
         if top_window and candidate.contact.name
         else True
     )
@@ -94,17 +93,13 @@ def build_binary_checks(
             name="phone detected",
             passed=bool(candidate.contact.phone),
             severity=SeverityLevel.WARNING,
-            message="Phone number present."
-            if candidate.contact.phone
-            else "Phone number missing.",
+            message="Phone number present." if candidate.contact.phone else "Phone number missing.",
         ),
         BinaryCheck(
             name="location detected",
             passed=bool(candidate.contact.location),
             severity=SeverityLevel.INFO,
-            message="Location present."
-            if candidate.contact.location
-            else "Location not detected.",
+            message="Location present." if candidate.contact.location else "Location not detected.",
         ),
         BinaryCheck(
             name="work experience section",
@@ -394,10 +389,7 @@ class ReportGenerator:
                     ),
                 ),
             )
-        if (
-            score_report.mode.value == "full_score"
-            and dimensions.keyword_alignment.score <= 15
-        ):
+        if score_report.mode.value == "full_score" and dimensions.keyword_alignment.score <= 15:
             yield (
                 "keyword_alignment",
                 Recommendation(
@@ -437,8 +429,7 @@ class ReportGenerator:
                     skill=skill,
                     gap_type="missing_required",
                     suggestion=(
-                        f"Add '{skill}' to your skills section "
-                        f"if you have this experience."
+                        f"Add '{skill}' to your skills section if you have this experience."
                     ),
                     match_confidence=0.0,
                 )
@@ -457,9 +448,7 @@ class ReportGenerator:
                 )
             )
         for sm in match_result.skill_matches:
-            category = (
-                "preferred" if sm.jd_requirement == "preferred" else "required"
-            )
+            category = "preferred" if sm.jd_requirement == "preferred" else "required"
             if sm.match_type == "fuzzy":
                 gaps.append(
                     GapItem(

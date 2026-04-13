@@ -1,0 +1,88 @@
+name: Reusable — Build and Push Image
+
+on:
+  workflow_call:
+    inputs:
+      component:
+        description: "Component to build (frontend, api, worker)"
+        required: true
+        type: string
+      context:
+        description: "Docker build context path"
+        required: true
+        type: string
+      dockerfile:
+        description: "Path to Dockerfile"
+        required: true
+        type: string
+      image_name:
+        description: "Image name in ACR (without registry prefix)"
+        required: true
+        type: string
+      acr_login_server:
+        description: "ACR login server (e.g. myacr.azurecr.io)"
+        required: true
+        type: string
+      acr_name:
+        description: "ACR resource name"
+        required: true
+        type: string
+      push:
+        description: "Push image to ACR"
+        required: false
+        type: boolean
+        default: true
+    outputs:
+      image_tag:
+        description: "The full image tag that was built"
+        value: ${{ jobs.build.outputs.image_tag }}
+      image_sha:
+        description: "The commit SHA used as image tag"
+        value: ${{ jobs.build.outputs.image_sha }}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    name: Build ${{ inputs.component }}
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.meta.outputs.full_image }}
+      image_sha: ${{ steps.meta.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image metadata
+        id: meta
+        run: |
+          SHA="${GITHUB_SHA::7}"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "full_image=${{ inputs.acr_login_server }}/${{ inputs.image_name }}:$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to Azure
+        if: ${{ inputs.push }}
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Log in to ACR
+        if: ${{ inputs.push }}
+        run: az acr login --name ${{ inputs.acr_name }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.dockerfile }}
+          push: ${{ inputs.push }}
+          tags: |
+            ${{ inputs.acr_login_server }}/${{ inputs.image_name }}:${{ steps.meta.outputs.sha }}
+            ${{ inputs.acr_login_server }}/${{ inputs.image_name }}:latest
+          cache-from: type=gha,scope=${{ inputs.component }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.component }}

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from ats_checker.core.models import MatchResult, ParsedJD, SkillMatch
+from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, SkillMatch
 from ats_checker.matchers.base import BaseMatcher
 from ats_checker.matchers.fuzzy_matcher import FuzzyMatcher
 from ats_checker.matchers.keyword_matcher import KeywordMatcher
@@ -32,7 +32,7 @@ class CombinedMatcher(BaseMatcher):
         self.fuzzy_matcher = fuzzy_matcher
         self.semantic_matcher = semantic_matcher
 
-    def match(self, candidate, parsed_jd: ParsedJD) -> MatchResult:
+    def match(self, candidate: CandidateRecord, parsed_jd: ParsedJD) -> MatchResult:
         exact_result = self.keyword_matcher.match(candidate, parsed_jd)
         matches_by_skill = {match.skill: match for match in exact_result.skill_matches}
 

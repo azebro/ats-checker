@@ -96,9 +96,7 @@ class CoverLetterValidator:
             recommendations=recommendations,
         )
 
-    def _check_parseability(
-        self, text: str
-    ) -> tuple[float, list[CoverLetterCheck]]:
+    def _check_parseability(self, text: str) -> tuple[float, list[CoverLetterCheck]]:
         checks: list[CoverLetterCheck] = []
         score = 0.0
 
@@ -206,9 +204,7 @@ class CoverLetterValidator:
 
         return min(score, 10.0), checks
 
-    def _check_structure(
-        self, text: str
-    ) -> tuple[float, list[CoverLetterCheck]]:
+    def _check_structure(self, text: str) -> tuple[float, list[CoverLetterCheck]]:
         checks: list[CoverLetterCheck] = []
         score = 0.0
 
@@ -272,9 +268,7 @@ class CoverLetterValidator:
 
         # Name present (heuristic: check for a capitalised name-like pattern in first/last lines)
         name_pattern = re.compile(r"\b[A-Z][a-z]+\s+[A-Z][a-z]+\b")
-        name_found = bool(name_pattern.search(first_lines)) or bool(
-            name_pattern.search(last_lines)
-        )
+        name_found = bool(name_pattern.search(first_lines)) or bool(name_pattern.search(last_lines))
         checks.append(
             CoverLetterCheck(
                 name="name_present",
@@ -354,9 +348,7 @@ class CoverLetterValidator:
             score += min(ratio * 3.0, 2.0)
 
         # Experience company mentions
-        cv_companies = [
-            e.company.lower() for e in candidate.experience if e.company
-        ]
+        cv_companies = [e.company.lower() for e in candidate.experience if e.company]
         company_matches = sum(1 for c in cv_companies if c in text_lower)
         if cv_companies:
             has_company = company_matches > 0

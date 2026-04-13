@@ -151,9 +151,7 @@ class TestStructure:
         validator = CoverLetterValidator()
         result = validator.validate(_casual_cover_letter())
         # professional_tone check should fail
-        tone_checks = [
-            c for c in result.binary_checks if c.name == "professional_tone"
-        ]
+        tone_checks = [c for c in result.binary_checks if c.name == "professional_tone"]
         assert tone_checks
         assert not tone_checks[0].passed
 
@@ -174,12 +172,8 @@ class TestConsistency:
         validator = CoverLetterValidator()
         candidate = _make_candidate(name="Bob Smith", skills=["Java", "C++"])
         result = validator.validate(_good_cover_letter(), candidate=candidate)
-        same_name_candidate = _make_candidate(
-            name="Jane Doe", skills=["Python", "Django"]
-        )
-        result_matched = validator.validate(
-            _good_cover_letter(), candidate=same_name_candidate
-        )
+        same_name_candidate = _make_candidate(name="Jane Doe", skills=["Python", "Django"])
+        result_matched = validator.validate(_good_cover_letter(), candidate=same_name_candidate)
         assert result.consistency < result_matched.consistency
 
 
@@ -282,9 +276,6 @@ class TestTotalScore:
         candidate = _make_candidate()
         result = validator.validate(_good_cover_letter(), candidate=candidate, parsed_jd=jd)
         expected = (
-            result.parseability
-            + result.content_relevance
-            + result.structure
-            + result.consistency
+            result.parseability + result.content_relevance + result.structure + result.consistency
         )
         assert result.total == round(expected, 1)

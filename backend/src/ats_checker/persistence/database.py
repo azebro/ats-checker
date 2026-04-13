@@ -78,7 +78,7 @@ def create_engine_from_config(settings: Settings) -> Engine:
 
         raw_token = credential.get_token(_ACCESS_TOKEN_SCOPE).token.encode("utf-16-le")
         token_struct = struct.pack(f"<I{len(raw_token)}s", len(raw_token), raw_token)
-        attrs_before = dict(cparams.get("attrs_before", {}))
+        attrs_before: dict[str | int, object] = dict(cparams.get("attrs_before", {}))  # type: ignore[call-overload]
         attrs_before[_SQL_COPT_SS_ACCESS_TOKEN] = token_struct
         cparams["attrs_before"] = attrs_before
 

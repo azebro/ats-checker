@@ -23,9 +23,7 @@ class FileTriage:
         warning_file_size_bytes: int = WARNING_FILE_SIZE_BYTES,
         max_file_size_bytes: int = MAX_FILE_SIZE_BYTES,
     ) -> None:
-        self.router = router or ParserRouter(
-            [DoclingAdapter(), PyMuPDFAdapter(), SuryaAdapter()]
-        )
+        self.router = router or ParserRouter([DoclingAdapter(), PyMuPDFAdapter(), SuryaAdapter()])
         self.warning_file_size_bytes = warning_file_size_bytes
         self.max_file_size_bytes = max_file_size_bytes
 
@@ -129,9 +127,7 @@ class FileTriage:
         result.metadata.setdefault("filename", file_input.filename)
         result.metadata.setdefault("content_type", file_input.content_type)
         result.metadata.setdefault("size_bytes", len(file_input.content))
-        result.metadata.setdefault(
-            "market_profile", file_input.market_context.profile.profile_id
-        )
+        result.metadata.setdefault("market_profile", file_input.market_context.profile.profile_id)
         result.metadata.setdefault("extension", inspection.extension)
         result.metadata.setdefault("extension_format", inspection.extension_format.value)
         result.metadata.setdefault("magic_format", inspection.magic_format.value)

@@ -62,10 +62,9 @@ class EducationExtractor:
         entries: list[EducationEntry] = []
         seen: set[tuple[str | None, str | None, str | None, str | None]] = set()
         for line in self._candidate_lines(text):
-            if (
-                any(keyword in line.lower() for keyword in _CERTIFICATION_KEYWORDS)
-                and not _DEGREE_RE.search(line)
-            ):
+            if any(
+                keyword in line.lower() for keyword in _CERTIFICATION_KEYWORDS
+            ) and not _DEGREE_RE.search(line):
                 continue
             entry = self._parse_line(line)
             if entry is None:

@@ -89,33 +89,11 @@ fi
 echo "  Prerequisites: PASS"
 
 ###############################################################################
-# Step 1: Discover existing infrastructure
+# Step 1: Discover backend API URL
 ###############################################################################
 echo ""
-echo "[Step 1] Discovering infrastructure..."
+echo "[Step 1] Discovering backend API..."
 
-ACR_NAME=$(az acr list --resource-group "$RESOURCE_GROUP" --query "[0].name" -o tsv)
-if [[ -z "$ACR_NAME" ]]; then
-  echo "Error: No ACR found in resource group $RESOURCE_GROUP."
-  echo "Deploy backend infrastructure first: ./deploy.sh $ENV"
-  exit 1
-fi
-ACR_LOGIN_SERVER=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
-echo "  ACR: $ACR_LOGIN_SERVER"
-
-CAE_NAME="${NAME_PREFIX}-cae-${ENV}"
-CAE_ID=$(az containerapp env show \
-  --name "$CAE_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --query id -o tsv 2>/dev/null || echo "")
-if [[ -z "$CAE_ID" ]]; then
-  echo "Error: Container Apps Environment '$CAE_NAME' not found."
-  echo "Deploy backend infrastructure first: ./deploy.sh $ENV"
-  exit 1
-fi
-echo "  Container Apps Environment: $CAE_NAME"
-
-# Get the backend API URL from the existing API container app
 API_APP_NAME="${NAME_PREFIX}-api-${ENV}"
 API_FQDN=$(az containerapp show \
   --name "$API_APP_NAME" \
@@ -129,41 +107,38 @@ fi
 API_URL="https://${API_FQDN}"
 echo "  Backend API URL: $API_URL"
 
-# Get managed identity for ACR pull
-IDENTITY_ID=$(az identity list \
-  --resource-group "$RESOURCE_GROUP" \
-  --query "[0].id" -o tsv 2>/dev/null || echo "")
-IDENTITY_CLIENT_ID=$(az identity list \
-  --resource-group "$RESOURCE_GROUP" \
-  --query "[0].clientId" -o tsv 2>/dev/null || echo "")
-if [[ -z "$IDENTITY_ID" ]]; then
-  echo "Warning: No managed identity found. ACR pull may fail."
-fi
-echo "  Managed Identity: ${IDENTITY_CLIENT_ID:-none}"
+###############################################################################
+# Step 2: Build and deploy frontend via deploy-image.sh
+###############################################################################
+echo ""
+echo "[Step 2] Building and deploying frontend..."
 
-###############################################################################
-# Step 2: Build and push frontend image
-###############################################################################
-if [[ "$SKIP_BUILD" == "true" ]]; then
-  echo ""
-  echo "[Step 2] Skipping image build (--skip-build)"
-  if ! az acr repository show --name "$ACR_NAME" --image "${FRONTEND_IMAGE}:${IMAGE_TAG}" &>/dev/null; then
-    echo "  Warning: ${FRONTEND_IMAGE}:${IMAGE_TAG} not found in ACR."
+DEPLOY_IMAGE_SCRIPT="$SCRIPT_DIR/deploy-image.sh"
+
+# Check if the Container App exists — if not, we need the full create path
+EXISTING=$(az containerapp show \
+  --name "$FRONTEND_APP_NAME" \
+  --resource-group "$RESOURCE_GROUP" \
+  --query name -o tsv 2>/dev/null || echo "")
+
+if [[ -n "$EXISTING" ]]; then
+  # App exists — delegate entirely to deploy-image.sh (handles build + update)
+  DEPLOY_ARGS=("$ENV" "frontend")
+  if [[ "$SKIP_BUILD" == "true" ]]; then
+    DEPLOY_ARGS+=("--skip-build")
   fi
+  "$DEPLOY_IMAGE_SCRIPT" "${DEPLOY_ARGS[@]}"
 else
-  echo ""
-  echo "[Step 2] Building and pushing frontend image via ACR Build..."
+  # First deploy — need to build and create the Container App
+  echo "  Creating new frontend Container App..."
 
-  SHOULD_BUILD=true
-  if [[ "$FORCE_BUILD" != "true" ]]; then
-    if az acr repository show --name "$ACR_NAME" --image "${FRONTEND_IMAGE}:${IMAGE_TAG}" &>/dev/null; then
-      echo "  ${FRONTEND_IMAGE}:${IMAGE_TAG} already exists. Use --force-build to rebuild."
-      SHOULD_BUILD=false
-    fi
-  fi
+  # Discover ACR
+  ACR_NAME=$(az acr list --resource-group "$RESOURCE_GROUP" --query "[0].name" -o tsv)
+  ACR_LOGIN_SERVER=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
 
-  if [[ "$SHOULD_BUILD" == "true" ]]; then
-    echo "  Building ${FRONTEND_IMAGE}:${IMAGE_TAG} (this takes 3-5 minutes)..."
+  # Build image if not skipping
+  if [[ "$SKIP_BUILD" != "true" ]]; then
+    echo "  Building ${FRONTEND_IMAGE}:${IMAGE_TAG} via ACR Build..."
     az acr build \
       --registry "$ACR_NAME" \
       --image "${FRONTEND_IMAGE}:${IMAGE_TAG}" \
@@ -178,45 +153,14 @@ else
           "$FRONTEND_DIR" \
           --no-logs
       }
-    echo "  ${FRONTEND_IMAGE}:${IMAGE_TAG} — PUSHED"
   fi
-fi
 
-# Verify image exists
-echo ""
-echo "  Verifying image in ACR..."
-if az acr repository show --name "$ACR_NAME" --image "${FRONTEND_IMAGE}:${IMAGE_TAG}" &>/dev/null; then
-  echo "  ✓ ${FRONTEND_IMAGE}:${IMAGE_TAG}"
-else
-  echo "  ✗ ${FRONTEND_IMAGE}:${IMAGE_TAG} — MISSING"
-  echo "Error: Frontend image not found in ACR."
-  exit 1
-fi
-
-###############################################################################
-# Step 3: Deploy or update frontend Container App
-###############################################################################
-echo ""
-echo "[Step 3] Deploying frontend Container App..."
-
-EXISTING=$(az containerapp show \
-  --name "$FRONTEND_APP_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --query name -o tsv 2>/dev/null || echo "")
-
-if [[ -n "$EXISTING" ]]; then
-  echo "  Updating existing app '$FRONTEND_APP_NAME'..."
-  az containerapp update \
-    --name "$FRONTEND_APP_NAME" \
+  # Get managed identity for ACR pull
+  IDENTITY_ID=$(az identity list \
     --resource-group "$RESOURCE_GROUP" \
-    --image "${ACR_LOGIN_SERVER}/${FRONTEND_IMAGE}:${IMAGE_TAG}" \
-    --set-env-vars \
-      "API_URL=${API_URL}" \
-      "NODE_ENV=production" \
-      "HOSTNAME=0.0.0.0" \
-    -o none
-else
-  echo "  Creating new app '$FRONTEND_APP_NAME'..."
+    --query "[0].id" -o tsv 2>/dev/null || echo "")
+
+  CAE_NAME="${NAME_PREFIX}-cae-${ENV}"
 
   if [[ -n "$IDENTITY_ID" ]]; then
     MSYS_NO_PATHCONV=1 az containerapp create \
@@ -251,12 +195,11 @@ else
       --tags "project=ats-checker" "environment=${ENV}" \
       -o none
   fi
+  echo "  Frontend Container App: CREATED"
 fi
 
-echo "  Frontend Container App: DEPLOYED"
-
 ###############################################################################
-# Step 4: Configure CORS on backend (allow frontend origin)
+# Step 3: Configure CORS on backend (allow frontend origin)
 ###############################################################################
 echo ""
 echo "[Step 4] Retrieving frontend URL..."
@@ -299,7 +242,6 @@ echo "============================================================"
 echo "Frontend Deployment Complete — ${ENV_UPPER}"
 echo "============================================================"
 echo "Resource Group:    $RESOURCE_GROUP"
-echo "ACR Image:         ${ACR_LOGIN_SERVER}/${FRONTEND_IMAGE}:${IMAGE_TAG}"
 echo "Frontend URL:      $FRONTEND_URL"
 echo "Backend API URL:   $API_URL"
 echo ""

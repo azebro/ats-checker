@@ -65,9 +65,7 @@ class ScoringEngine:
                 + dimensions.section_completeness.score
                 + dimensions.consistency.score
             )
-            standalone_total = max(
-                0, min(100, round((standalone_base / 75) * 100) + penalty_total)
-            )
+            standalone_total = max(0, min(100, round((standalone_base / 75) * 100) + penalty_total))
             standalone_report = ScoreReport(
                 total_score=standalone_total,
                 mode=ScoringMode.STANDALONE,
@@ -80,10 +78,8 @@ class ScoringEngine:
                 penalties=penalties,
                 interpretation_band=interpret_score(standalone_total),
             )
-            score_report.score_comparison = (
-                self.report_generator.build_score_comparison(
-                    standalone_report, score_report
-                )
+            score_report.score_comparison = self.report_generator.build_score_comparison(
+                standalone_report, score_report
             )
 
         return score_report

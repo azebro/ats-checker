@@ -32,7 +32,7 @@ from ats_checker.pipeline.stage3_extraction import EntityExtractionStage
 from ats_checker.pipeline.stage4_matching import JDMatchingStage
 from ats_checker.pipeline.stage5_scoring import ScoringStage
 from ats_checker.scoring.ats_profiles import ATSProfileRegistry
-from ats_checker.scoring.ats_simulator import ATSSimulator
+from ats_checker.scoring.ats_simulator import ATSSimulationReport, ATSSimulator
 from ats_checker.scoring.engine import ScoringEngine
 from ats_checker.taxonomy import (
     CrosswalkRepository,
@@ -97,7 +97,7 @@ class PipelineOrchestrator:
         *,
         market_profile_explicit: bool = True,
         content_type: str | None = None,
-    ):
+    ) -> ATSSimulationReport:
         file_input = FileInput(
             content=file_content,
             filename=filename,
@@ -200,9 +200,7 @@ class PipelineOrchestrator:
                 stage_timings=stage_timings,
                 stage=current_stage,
             )
-            raise ATSCheckerError(
-                "Internal error", details={"stage": current_stage.value}
-            ) from exc
+            raise ATSCheckerError("Internal error", details={"stage": current_stage.value}) from exc
 
     def run(
         self,
@@ -227,9 +225,7 @@ class PipelineOrchestrator:
 
         try:
             if self.audit_logger is not None:
-                self.audit_logger.log_data_access(
-                    uid, "system", f"CV data received: {filename}"
-                )
+                self.audit_logger.log_data_access(uid, "system", f"CV data received: {filename}")
 
             self.job_manager.update_status(
                 job_id,
@@ -365,9 +361,7 @@ class PipelineOrchestrator:
                 stage_timings=stage_timings,
                 stage=current_stage,
             )
-            raise ATSCheckerError(
-                "Internal error", details={"stage": current_stage.value}
-            ) from exc
+            raise ATSCheckerError("Internal error", details={"stage": current_stage.value}) from exc
 
     @staticmethod
     def _build_market_context(market_profile: str) -> MarketContext:

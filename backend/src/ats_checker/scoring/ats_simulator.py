@@ -56,7 +56,7 @@ class ATSSimulator:
             )
 
         results = [self.simulate_single(scoring_input, p) for p in profiles]
-        
+
         # Calculate best, worst, average
         best_result = max(results, key=lambda r: r.adjusted_score)
         worst_result = min(results, key=lambda r: r.adjusted_score)
@@ -87,9 +87,7 @@ class ATSSimulator:
             summary=summary,
         )
 
-    def simulate_single(
-        self, scoring_input: ScoringInput, profile: ATSProfile
-    ) -> ATSVendorResult:
+    def simulate_single(self, scoring_input: ScoringInput, profile: ATSProfile) -> ATSVendorResult:
         base_report = self.scoring_engine.score(scoring_input)
 
         # Start calculating adjusted dimension scores
@@ -113,9 +111,7 @@ class ATSSimulator:
                 + 10 * profile.consistency_weight
                 + 25 * profile.keyword_weight
             )
-            total_adjusted_dim = (
-                parseability_adj + section_adj + consistency_adj + keyword_adj
-            )
+            total_adjusted_dim = parseability_adj + section_adj + consistency_adj + keyword_adj
             normalized_dim_score = (
                 (total_adjusted_dim / total_raw_max) * 100 if total_raw_max else 0
             )
@@ -131,9 +127,9 @@ class ATSSimulator:
             )
 
         # Adjust penalties
-        penalty_points = 0
-        issues = []
-        recommendations = []
+        penalty_points: float = 0
+        issues: list[str] = []
+        recommendations: list[str] = []
 
         # Evaluate layout penalties against profile sensitivities
         if scoring_input.layout_report.multi_column:
@@ -142,9 +138,7 @@ class ATSSimulator:
                 points -= 10
             penalty_points += points
             if points < -5:
-                issues.append(
-                    f"Multi-column layout is severely penalized by {profile.vendor_name}"
-                )
+                issues.append(f"Multi-column layout is severely penalized by {profile.vendor_name}")
                 recommendations.append("Convert to a single-column layout for this ATS.")
 
         if scoring_input.layout_report.has_tables:
@@ -195,7 +189,7 @@ class ATSSimulator:
                     break
                 if p.reason not in issues:
                     issues.append(p.reason)
-                    
+
         # Add basic recommendations
         for rec in base_report.recommendations:
             if len(recommendations) >= 3:

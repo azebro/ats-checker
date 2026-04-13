@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 @dataclass(frozen=True)
 class ATSProfile:
     """Configuration for simulating a specific ATS vendor's behavior."""
+
     vendor_id: str
     vendor_name: str
     description: str
@@ -36,11 +37,11 @@ class ATSProfile:
 
 class ATSProfileRegistry:
     """Registry of ATS vendor profiles."""
-    
+
     def __init__(self) -> None:
         self._profiles: dict[str, ATSProfile] = {}
         self._register_defaults()
-    
+
     def _register_defaults(self) -> None:
         defaults = [
             # Global/UK ATS vendors (9)
@@ -84,8 +85,7 @@ class ATSProfileRegistry:
                 vendor_id="lever",
                 vendor_name="Lever",
                 description=(
-                    "Similar to Greenhouse. Good parsing capabilities. "
-                    "Skills-focused matching."
+                    "Similar to Greenhouse. Good parsing capabilities. Skills-focused matching."
                 ),
                 keyword_weight=1.2,
                 synonym_aware=True,
@@ -119,8 +119,7 @@ class ATSProfileRegistry:
                 vendor_id="trac",
                 vendor_name="NHS Trac",
                 description=(
-                    "UK NHS recruitment. Very structured expectations. "
-                    "Section-heavy scoring."
+                    "UK NHS recruitment. Very structured expectations. Section-heavy scoring."
                 ),
                 section_weight=1.3,
                 consistency_weight=1.2,
@@ -137,7 +136,6 @@ class ATSProfileRegistry:
                 exact_match_only=True,
                 regions=["uk"],
             ),
-            
             # European ATS vendors (4)
             ATSProfile(
                 vendor_id="personio",
@@ -172,15 +170,15 @@ class ATSProfileRegistry:
                 regions=["uk"],
             ),
         ]
-        
+
         for profile in defaults:
             self._profiles[profile.vendor_id] = profile
 
     def get(self, vendor_id: str) -> ATSProfile | None:
         return self._profiles.get(vendor_id)
-        
+
     def list_profiles(self) -> list[ATSProfile]:
         return list(self._profiles.values())
-        
+
     def get_by_region(self, region: str) -> list[ATSProfile]:
         return [p for p in self._profiles.values() if region in p.regions]

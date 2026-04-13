@@ -171,8 +171,7 @@ class SectionDetector:
     @classmethod
     def _has_adjacent_separator(cls, lines: list[str], index: int) -> bool:
         prev_is_separator = (
-            index > 0
-            and cls.separator_pattern.fullmatch(lines[index - 1].strip()) is not None
+            index > 0 and cls.separator_pattern.fullmatch(lines[index - 1].strip()) is not None
         )
         next_is_separator = (
             index + 1 < len(lines)
@@ -220,6 +219,5 @@ class SectionDetector:
         if not stripped or not stripped[0].isalpha():
             return False
         return all(
-            char.isalpha() or char.isspace() or char in {"/", "&", "-", "'"}
-            for char in stripped
+            char.isalpha() or char.isspace() or char in {"/", "&", "-", "'"} for char in stripped
         )

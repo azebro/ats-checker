@@ -42,7 +42,6 @@ class JDMatchingStage:
             semantic_matcher=semantic_matcher,
         )
 
-
     def process(self, candidate: CandidateRecord, jd_text: str | None) -> MatchResult | None:
         if jd_text is None or not jd_text.strip():
             return None
