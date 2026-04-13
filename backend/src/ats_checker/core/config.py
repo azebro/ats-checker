@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -33,6 +34,9 @@ class Settings(BaseSettings):
     sql_database_name: str | None = Field(default=None, alias="SQL_DATABASE_NAME")
     storage_account_name: str | None = Field(default=None, alias="STORAGE_ACCOUNT_NAME")
     blob_container_name: str = Field(default="cv-uploads", alias="BLOB_CONTAINER_NAME")
+    service_bus_connection_string: str | None = Field(
+        default=None, alias="SERVICE_BUS_CONNECTION_STRING"
+    )
     service_bus_namespace: str | None = Field(default=None, alias="SERVICE_BUS_NAMESPACE")
     service_bus_queue: str = Field(default="cv-validation-jobs", alias="SERVICE_BUS_QUEUE")
     azure_openai_endpoint: str | None = Field(default=None, alias="AZURE_OPENAI_ENDPOINT")
@@ -42,16 +46,19 @@ class Settings(BaseSettings):
     app_insights_connection_string: str | None = Field(
         default=None, alias="APP_INSIGHTS_CONNECTION_STRING"
     )
+    taxonomy_data_dir: Path | None = Field(default=None, alias="TAXONOMY_DATA_DIR")
 
     @field_validator(
         "sql_server_fqdn",
         "sql_database_name",
         "storage_account_name",
+        "service_bus_connection_string",
         "service_bus_namespace",
         "azure_openai_endpoint",
         "ai_search_endpoint",
         "key_vault_url",
         "app_insights_connection_string",
+        "taxonomy_data_dir",
         mode="before",
     )
     @classmethod

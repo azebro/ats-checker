@@ -50,8 +50,13 @@ export default function ResultsPage({ params }: ResultsPageProps) {
   const [actionError, setActionError] = useState<string | null>(null);
 
   const result = job?.result;
-  const isLoading = state === "processing" || state === "idle" || !job;
-  const isFailed = state === "failed" || job?.status === "failed";
+  const isFailed =
+    state === "failed" ||
+    job?.status === "failed" ||
+    job?.status === "expired" ||
+    job?.status === "deleted" ||
+    job?.status === "dead_lettered";
+  const isLoading = !isFailed && (state === "processing" || state === "idle" || !job);
 
   async function handleExport() {
     setActionState("exporting");

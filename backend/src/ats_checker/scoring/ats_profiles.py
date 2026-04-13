@@ -47,7 +47,10 @@ class ATSProfileRegistry:
             ATSProfile(
                 vendor_id="workday",
                 vendor_name="Workday Recruiting",
-                description="Strict parsing. High penalty for complex layouts, tables. Keyword-heavy scoring. Good PDF support.",
+                description=(
+                    "Strict parsing. High penalty for complex layouts, tables. "
+                    "Keyword-heavy scoring. Good PDF support."
+                ),
                 keyword_weight=1.3,
                 multi_column_penalty=2.0,
                 table_penalty=1.5,
@@ -56,7 +59,10 @@ class ATSProfileRegistry:
             ATSProfile(
                 vendor_id="taleo",
                 vendor_name="Oracle Taleo",
-                description="Legacy system. Very strict on format. Prefers simple layouts. Poor table handling.",
+                description=(
+                    "Legacy system. Very strict on format. Prefers simple layouts. "
+                    "Poor table handling."
+                ),
                 parseability_weight=1.3,
                 multi_column_penalty=2.0,
                 table_penalty=2.0,
@@ -77,7 +83,10 @@ class ATSProfileRegistry:
             ATSProfile(
                 vendor_id="lever",
                 vendor_name="Lever",
-                description="Similar to Greenhouse. Good parsing capabilities. Skills-focused matching.",
+                description=(
+                    "Similar to Greenhouse. Good parsing capabilities. "
+                    "Skills-focused matching."
+                ),
                 keyword_weight=1.2,
                 synonym_aware=True,
                 handles_tables=True,
@@ -109,7 +118,10 @@ class ATSProfileRegistry:
             ATSProfile(
                 vendor_id="trac",
                 vendor_name="NHS Trac",
-                description="UK NHS recruitment. Very structured expectations. Section-heavy scoring.",
+                description=(
+                    "UK NHS recruitment. Very structured expectations. "
+                    "Section-heavy scoring."
+                ),
                 section_weight=1.3,
                 consistency_weight=1.2,
                 creative_heading_penalty=2.0,

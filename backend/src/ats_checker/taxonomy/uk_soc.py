@@ -276,22 +276,28 @@ _SOC_MAJOR_GROUPS: dict[str, str] = {
 class UKSOCIndex:
     """In-memory UK SOC 2020 occupation index with fuzzy search."""
 
-    def __init__(self) -> None:
+    def __init__(self, occupations: list[SOCOccupation] | None = None) -> None:
         self._occupations: list[SOCOccupation] = []
         self._by_code: dict[str, SOCOccupation] = {}
         self._by_group: dict[str, list[SOCOccupation]] = {}
         self._titles: list[str] = []
         self._title_to_occ: dict[str, SOCOccupation] = {}
-        self._load_bootstrap()
+        self._load(occupations)
 
-    def _load_bootstrap(self) -> None:
-        for entry in _SOC_OCCUPATIONS:
-            occ = SOCOccupation(
-                code=entry["code"],
-                title=entry["title"],
-                group=entry["group"],
-                description=entry.get("description", ""),
-            )
+    def _load(self, occupations: list[SOCOccupation] | None) -> None:
+        if occupations is None:
+            source = [
+                SOCOccupation(
+                    code=entry["code"],
+                    title=entry["title"],
+                    group=entry["group"],
+                    description=entry.get("description", ""),
+                )
+                for entry in _SOC_OCCUPATIONS
+            ]
+        else:
+            source = occupations
+        for occ in source:
             self._occupations.append(occ)
             self._by_code[occ.code] = occ
             grp = occ.group
@@ -331,3 +337,7 @@ class UKSOCIndex:
     @staticmethod
     def major_group_name(group_code: str) -> str | None:
         return _SOC_MAJOR_GROUPS.get(group_code.strip())
+
+    @property
+    def occupations(self) -> list[SOCOccupation]:
+        return list(self._occupations)

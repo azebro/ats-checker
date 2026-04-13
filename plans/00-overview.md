@@ -13,7 +13,10 @@
 | [Phase 2: Semantic Matching](phase-2-semantic.md) | ESCO/UK SOC taxonomy, fuzzy+semantic matching, advanced scoring |
 | [Phase 3: EU Expansion](phase-3-eu-expansion.md) | Market profiles, multilingual, GDPR, React/Next.js frontend |
 | [Phase 4: Advanced Features](phase-4-advanced.md) | ATS simulation, cover letter, CLI, production hardening |
+| [Phase 5: Production Readiness](phase-5-production-readiness.md) | SkillNormalizer wiring, CD/IaC fix, frontend tests, SQL persistence, taxonomy expansion |
+| [Phase 6: Hardening + Scale](phase-6-hardening.md) | Auth, async queue, IaC security, E2E tests, multilingual, Redis cache |
 | [Testing Strategy](testing-strategy.md) | Test pyramid, coverage targets, eval quality gates, commands |
+| [Progress Tracker](progress.md) | Current development status, deferred findings, next steps |
 
 ---
 

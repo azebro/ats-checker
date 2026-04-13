@@ -89,14 +89,18 @@ class CombinedMatcher(BaseMatcher):
                 "required": parsed_jd.required.model_copy(
                     update={
                         "skills": [
-                            skill for skill in parsed_jd.required.skills if skill not in matched_skills
+                            skill
+                            for skill in parsed_jd.required.skills
+                            if skill not in matched_skills
                         ]
                     }
                 ),
                 "preferred": parsed_jd.preferred.model_copy(
                     update={
                         "skills": [
-                            skill for skill in parsed_jd.preferred.skills if skill not in matched_skills
+                            skill
+                            for skill in parsed_jd.preferred.skills
+                            if skill not in matched_skills
                         ]
                     }
                 ),
@@ -114,7 +118,10 @@ class CombinedMatcher(BaseMatcher):
                 matches_by_skill[match.skill] = match
 
     @staticmethod
-    def _ordered_matches(parsed_jd: ParsedJD, matches_by_skill: dict[str, SkillMatch]) -> list[SkillMatch]:
+    def _ordered_matches(
+        parsed_jd: ParsedJD,
+        matches_by_skill: dict[str, SkillMatch],
+    ) -> list[SkillMatch]:
         ordered_skills = [*parsed_jd.required.skills, *parsed_jd.preferred.skills]
         return [matches_by_skill[skill] for skill in ordered_skills if skill in matches_by_skill]
 

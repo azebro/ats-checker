@@ -1,0 +1,413 @@
+code,title,group,description
+1111,Chief executives and senior officials,1,Chairpersons; Chief executives; Diplomats and foreign office officials; Senior public service officials
+1112,Elected officers and representatives,1,Assembly members and Members of Parliament; Councillors; Elected officers and representatives not elsewhere classified.
+1121,Production managers and directors in manufacturing,1,Occupations involved in production managers and directors in manufacturing.
+1122,Production managers and directors in construction,1,Occupations involved in production managers and directors in construction.
+1123,Production managers and directors in mining and energy,1,Managers and directors in the extraction of fossil fuels; Managers and directors in the production of energy; Production managers and directors in mining and energy not elsewhere classified.
+1131,Financial managers and directors,1,"Bank, building society and post office managers; Company secretaries and finance managers and directors; Investment bankers and directors; Financial managers and directors not elsewhere classified."
+1132,"Marketing, sales and advertising directors",1,"Advertising and marketing directors; Sales directors; Marketing, sales and advertising directors not elsewhere classified."
+1133,Public relations and communications directors,1,Occupations involved in public relations and communications directors.
+1134,Purchasing managers and directors,1,Estimating managers and directors; Procurement and purchasing managers and directors; Purchasing managers and directors not elsewhere classified.
+1135,Charitable organisation managers and directors,1,Occupations involved in charitable organisation managers and directors.
+1136,Human resource managers and directors,1,"Employee relations managers; Equality, diversity and inclusion managers; Learning and development managers and directors; Recruitment managers and directors"
+1137,Information technology directors,1,Information security directors; Information technology operations directors; Information technology programme managers and directors; Information technology technical directors
+1139,Functional managers and directors not elsewhere classified.,1,Accounts directors; Administration directors; Complaints and customer service directors; Events directors
+1140,"Directors in logistics, warehousing and transport",1,"Supply chain directors; Directors in logistics, warehousing and transport not elsewhere classified."
+1150,Managers and directors in retail and wholesale,1,Occupations involved in managers and directors in retail and wholesale.
+1161,Officers in armed forces,1,Army officers; Royal Air Force officers; Royal Marines officers; Royal Navy officers
+1162,Senior police officers,1,"Chief, deputy chief and assistant chief constables; Chief inspectors; Chief superintendents; Senior police officers not elsewhere classified."
+1163,"Senior officers in fire, ambulance, prison and related services",1,Senior officers in ambulance services; Senior officers in fire services; Senior officers in immigration services; Senior officers in prison services
+1171,Health services and public health managers and directors,1,Clinical governance and information managers; Healthcare service managers and directors; Health services and public health managers and directors not elsewhere classified.
+1172,Social services managers and directors,1,Occupations involved in social services managers and directors.
+1211,Managers and proprietors in agriculture and horticulture,1,Occupations involved in managers and proprietors in agriculture and horticulture.
+1212,"Managers and proprietors in forestry, fishing and related services",1,Cattery and kennel managers and proprietors; Fisheries managers and proprietors; Forestry managers; Livery yard and stud farm managers and proprietors
+1221,Hotel and accommodation managers and proprietors,1,Occupations involved in hotel and accommodation managers and proprietors.
+1222,Restaurant and catering establishment managers and proprietors,1,Café and restaurant managers and proprietors; Catering operations managers; Takeaway managers and proprietors; Restaurant and catering establishment managers and proprietors not elsewhere classified.
+1223,Publicans and managers of licensed premises,1,Occupations involved in publicans and managers of licensed premises.
+1224,Leisure and sports managers and proprietors,1,"Cinema managers and proprietors; Golf course managers; Gym, fitness and leisure services managers and proprietors; Marina managers"
+1225,Travel agency managers and proprietors,1,Occupations involved in travel agency managers and proprietors.
+1231,Health care practice managers,1,Dental practice managers; Medical practice managers; Opticians managers; Veterinary practice managers
+1232,"Residential, day and domiciliary care managers and proprietors",1,"Day care managers; Home care managers; Residential care managers and proprietors; Residential, day and domiciliary care managers and proprietors not elsewhere classified."
+1233,Early education and childcare services proprietors,1,Occupations involved in early education and childcare services proprietors.
+1241,Managers in transport and distribution,1,Airport managers; Depot and fleet managers; Dispatch and distribution managers; Harbour and port managers
+1242,Managers in storage and warehousing,1,Occupations involved in managers in storage and warehousing.
+1243,Managers in logistics,1,Occupations involved in managers in logistics.
+1251,"Property, housing and estate managers",1,"Facilities managers; Landlords, property and housing managers; Property investors and developers; Sales and lettings managers"
+1252,Garage managers and proprietors,1,Occupations involved in garage managers and proprietors.
+1253,Hairdressing and beauty salon managers and proprietors,1,Beauty salon managers and proprietors; Hairdressing managers and proprietors; Hairdressing and beauty salon managers and proprietors not elsewhere classified.
+1254,Waste disposal and environmental services managers,1,Landfill site managers; Recycling managers; Scrap yard managers; Sewage works and water treatment managers
+1255,Managers and directors in the creative industries,1,Art gallery managers and directors; Film and television production managers; Publishing managers and directors; Radio production managers
+1256,Betting shop and gambling establishment managers,1,Betting shop managers; Bingo hall managers; Casino managers; Betting shop and gambling establishment managers not elsewhere classified.
+1257,Hire services managers and proprietors,1,Occupations involved in hire services managers and proprietors.
+1258,Directors in consultancy services,1,Design consultancy directors; Environmental consultancy directors; Management consultancy directors; Surveying consultancy directors
+1259,Managers and proprietors in other services not elsewhere classified.,1,Cleaning and hygiene services managers and proprietors; Educational establishment managers and proprietors; Funeral services and crematorium managers and proprietors; Library managers
+2111,Chemical scientists,2,Analytical chemists; Industrial chemists; Nuclear and radiochemists; Research and development chemists
+2112,Biological scientists,2,Agricultural scientists; Biologists; Botanical and horticultural scientists; Microbiologists and bacteriologists
+2113,Biochemists and biomedical scientists,2,Biochemists; Biomedical scientists; Biotechnologists; Clinical scientists
+2114,Physical scientists,2,Geologists; Geophysicists; Hydrogeologists and hydrologists; Meteorologists
+2115,Social and humanities scientists,2,Anthropologists; Archaeologists; Behavioural scientists; Epidemiologists
+2119,Natural and social science professionals not elsewhere classified.,2,Sports scientists
+2121,Civil engineers,2,Building and building services engineers; Geotechnical engineers; Mining engineers; Structural engineers
+2122,Mechanical engineers,2,Automotive engineers (professional); Marine engineers and naval architects; Mechanical design engineers; Mechanical engineers not elsewhere classified.
+2123,Electrical engineers,2,Laser engineers; Power systems engineers; Railway signalling engineers; Electrical engineers not elsewhere classified.
+2124,Electronics engineers,2,Broadcast engineers (professional); Telecommunications engineers (professional); Electronics engineers not elsewhere classified.
+2125,Production and process engineers,2,Chemical engineers; Control and instrumentation engineers; Industrial and production engineers; Production and process engineers not elsewhere classified.
+2126,Aerospace engineers,2,Aeronautical engineers (professional); Aircraft engineers (professional); Avionics engineers; Aerospace engineers not elsewhere classified.
+2127,Engineering project managers and project engineers,2,Occupations involved in engineering project managers and project engineers.
+2129,Engineering professionals not elsewhere classified.,2,Acoustic engineers; Biomedical engineers; Brewers (qualified); Clinical Engineers
+2131,IT project managers,2,Occupations involved in it project managers.
+2132,IT managers,2,IT information managers; IT product managers; IT service delivery managers; IT systems managers
+2133,"IT business analysts, architects and systems designers",2,Computer analysts and scientists; Data architects; Data engineers; IT systems architects
+2134,Programmers and software development professionals,2,Computer games designers; Computer programmers; Software developers; Programmers and software development professionals not elsewhere classified.
+2135,Cyber security professionals,2,Cyber operational defence specialists; Cyber security management and governance specialists; Forensic computer specialists; Secure system development specialists
+2136,IT quality and testing professionals,2,Occupations involved in it quality and testing professionals.
+2137,IT network professionals,2,Occupations involved in it network professionals.
+2139,Information technology professionals not elsewhere classified.,2,DevOps engineers; IT consultants; Webmasters and website managers
+2141,Web design professionals,2,Application designers; UI and UX designers and researchers; Web designers; Web design professionals not elsewhere classified.
+2142,Graphic and multimedia designers,2,Multimedia animators; Graphic and multimedia designers not elsewhere classified.
+2151,Conservation professionals,2,Conservationists; Ecologists; Heritage officers; Conservation professionals not elsewhere classified.
+2152,Environment professionals,2,Energy managers; Environmental and geo-environmental engineers; Environmental consultants; Environmental scientists
+2161,Research and development (r&d) managers,2,Laboratory managers; Research and development (R&D) design managers; Research and development (R&D) managers not elsewhere classified.
+2162,"Other researchers, unspecified discipline",2,"Occupations involved in other researchers, unspecified discipline."
+2211,Generalist medical practitioners,2,General practitioners; Public health doctors; Generalist medical practitioners not elsewhere classified.
+2212,Specialist medical practitioners,2,Anaesthetists; Cardiologists; Dermatologists; Gastroenterologists
+2221,Physiotherapists,2,Occupations involved in physiotherapists.
+2222,Occupational therapists,2,Occupations involved in occupational therapists.
+2223,Speech and language therapists,2,Occupations involved in speech and language therapists.
+2224,Psychotherapists and cognitive behaviour therapists,2,Cognitive behavioural therapists; Psychotherapists; Psychotherapists and cognitive behaviour therapists not elsewhere classified.
+2225,Clinical psychologists,2,Occupations involved in clinical psychologists.
+2226,Other psychologists,2,Counselling psychologists; Educational psychologists; Forensic psychologists; Health psychologists
+2229,Therapy professionals not elsewhere classified.,2,Acupuncturists; Art therapists; Chiropractors and osteopaths; Drama therapists
+2231,Midwifery nurses,2,Occupations involved in midwifery nurses.
+2232,Registered community nurses,2,Learning disability community nurses; Community nurses not elsewhere classified.
+2233,Registered specialist nurses,2,Diabetes specialist nurses; Intensive care nurses; Theatre nurses; Specialist nurses not elsewhere classified.
+2234,Registered nurse practitioners,2,Mental health nurse practitioners; Nurse practitioners not elsewhere classified.
+2235,Registered mental health nurses,2,Occupations involved in registered mental health nurses.
+2236,Registered children’s nurses,2,Neonatal nurses; Paediatric nurses; School nurses
+2237,Other registered nursing professionals,2,Occupations involved in other registered nursing professionals.
+2240,Veterinarians,2,Occupations involved in veterinarians.
+2251,Pharmacists,2,Occupations involved in pharmacists.
+2252,Optometrists,2,Occupations involved in optometrists.
+2253,Dental practitioners,2,Dentists and dental surgeons; Endodontists; Orthodontists; Periodontists
+2254,Medical radiographers,2,Diagnostic radiographers and sonographers; Therapeutic radiographers; Vascular scientists; Medical radiographers not elsewhere classified.
+2255,Paramedics,2,Occupations involved in paramedics.
+2256,Podiatrists,2,Occupations involved in podiatrists.
+2259,Other health professionals not elsewhere classified.,2,Audiologists; Cardiac physiologists; Dietitians; Health promotion officers
+2311,Higher education teaching professionals,2,Occupations involved in higher education teaching professionals.
+2312,Further education teaching professionals,2,Occupations involved in further education teaching professionals.
+2313,Secondary education teaching professionals,2,Teachers of art; Teachers of biology; Teachers of chemistry; Teachers of design technology
+2314,Primary education teaching professionals,2,Occupations involved in primary education teaching professionals.
+2315,Nursery education teaching professionals,2,Occupations involved in nursery education teaching professionals.
+2316,Special and additional needs education teaching professionals,2,Special and additional educational needs teachers and coordinators; Teachers of the deaf; Teachers of the visually impaired; Special and additional needs education teaching professionals not elsewhere classified.
+2317,Teachers of english as a foreign language,2,Teachers of English as a Foreign Language
+2319,Teaching professionals not elsewhere classified.,2,Adult education tutors; Dance and drama school principals and owners; Private music and singing teachers; Private tutors
+2321,Head teachers and principals,2,Heads of further education establishments; Heads of higher education establishments; Heads of nursery schools; Heads of primary schools
+2322,Education managers,2,Occupations involved in education managers.
+2323,Education advisers and school inspectors,2,Educational advisers; School inspectors
+2324,Early education and childcare services managers,2,Occupations involved in early education and childcare services managers.
+2329,Other educational professionals not elsewhere classified,2,Bursars; Educational administrators; Examiners and markers; Other educational professionals not elsewhere classified.
+2411,Barristers and judges,2,Barristers and advocates; Judges; Barristers and judges not elsewhere classified.
+2412,Solicitors and lawyers,2,Commercial solicitors and lawyers; Criminal solicitors and lawyers; Family solicitors and lawyers; Property solicitors and lawyers
+2419,Legal professionals not elsewhere classified.,2,Conveyancers; Litigation executives; Paralegals; Patent and trademark attorneys
+2421,Chartered and certified accountants,2,Auditors (qualified accountant); Financial accountants (qualified); Forensic accountants; Fund accountants
+2422,Finance and investment analysts and advisers,2,Credit analysts; Financial advisers and planners; Financial analysts; Mortgage advisers
+2423,Taxation experts,2,Occupations involved in taxation experts.
+2431,Management consultants and business analysts,2,Business analysts and consultants; Management advisers and consultants; Risk analysts; Management consultants and business analysts not elsewhere classified.
+2432,Marketing and commercial managers,2,Commercial managers; Marketing managers; Marketing and commercial managers not elsewhere classified.
+2433,"Actuaries, economists and statisticians",2,Actuaries and actuarial analysts; Economists; Mathematicians; Statistical data scientists
+2434,Business and related research professionals,2,Intelligence analysts; Researchers in media and entertainment; Business and related research professionals not elsewhere classified.
+2435,Professional/chartered company secretaries,2,Occupations involved in professional/chartered company secretaries.
+2439,"Business, research and administrative professionals not elsewhere classified.",2,Policy officers
+2440,Business and financial project management professionals,2,Business change managers; Clinical trials coordinators; Risk managers; Business and financial project management professionals not elsewhere classified.
+2451,Architects,2,Landscape architects and designers
+2452,"Chartered architectural technologists, planning officers and consultants",2,"Chartered architectural technologists; Town planning officers; Urban designers; Chartered architectural technologists, planning officers and consultants not elsewhere classified."
+2453,Quantity surveyors,2,Occupations involved in quantity surveyors.
+2454,Chartered surveyors,2,Building control surveyors; Hydrographic surveyors; Land surveyors; Property surveyors
+2455,Construction project managers and related professionals,2,Construction project and contract managers; Transport planners; Construction project managers and related professionals not elsewhere classified.
+2461,Social workers,2,"Adult social workers; Children, family and school social workers; Criminal justice social workers; Mental health and healthcare social workers"
+2462,Probation officers,2,Occupations involved in probation officers.
+2463,Clergy,2,Occupations involved in clergy.
+2464,Youth work professionals,2,Occupations involved in youth work professionals.
+2469,Welfare professionals not elsewhere classified.,2,Adoption officers; Children and family services professionals; Mediators and restorative practice professionals
+2471,Librarians,2,Occupations involved in librarians.
+2472,"Archivists, conservators and curators",2,Archivists; Collection managers and curators; Conservators; Museum education officers
+2481,Quality control and planning engineers,2,Garment technologists; Planning engineers; Quality control engineers; Quality control and planning engineers not elsewhere classified.
+2482,Quality assurance and regulatory professionals,2,Compliance and regulatory professionals; Quality assurance professionals
+2483,Environmental health professionals,2,Occupations involved in environmental health professionals.
+2491,"Newspaper, periodical and broadcast editors",2,"Occupations involved in newspaper, periodical and broadcast editors."
+2492,Newspaper and periodical broadcast journalists and reporters,2,Broadcast journalists; Newspaper journalists and reporters; Newspaper and periodical journalists and reporters not elsewhere classified.
+2493,Public relations professionals,2,Press officers; Public relations officers; Social media managers; Public relations professionals not elsewhere classified.
+2494,Advertising accounts managers and creative directors,2,Advertising account managers; Creative directors; Fundraising managers
+3111,Laboratory technicians,3,Biological laboratory technicians; Chemical laboratory technicians; Health physics monitors; Laboratory food technicians
+3112,Electrical and electronics technicians,3,Avionics technicians; Electrical and electronics technicians not elsewhere classified.
+3113,Engineering technicians,3,Aerospace technicians; Wind turbine technicians; Engineering technicians not elsewhere classified.
+3114,Building and civil engineering technicians,3,Building technicians; Civil engineering technicians; Surveying technicians; Building and civil engineering technicians not elsewhere classified.
+3115,Quality assurance technicians,3,Occupations involved in quality assurance technicians.
+3116,"Planning, process and production technicians",3,"Occupations involved in planning, process and production technicians."
+3119,"Science, engineering and production technicians not elsewhere classified.",3,School technicians; Textile consultants
+3120,"CAD, drawing and architectural technicians",3,"Architectural technicians; BIM and CAD technicians; Cartographers; CAD, drawing and architectural technicians not elsewhere classified"
+3131,IT operations technicians,3,Games testers; Network and systems administrators; Quality assurance testers; Software technicians
+3132,IT user support technicians,3,Occupations involved in it user support technicians.
+3133,Database administrators and web content technicians,3,Database administrators; Web content technicians; Database administrators and web content technicians not elsewhere classified.
+3211,Dispensing opticians,3,Occupations involved in dispensing opticians.
+3212,Pharmaceutical technicians,3,Occupations involved in pharmaceutical technicians.
+3213,Medical and dental technicians,3,Cardiac technicians; Dental hygienists; Dental technicians; Hearing aid dispensers
+3214,Complementary health associate professionals,3,Alexander technique teachers; Aromatherapists; Homeopaths (excludes medically qualified); Hospital play specialists
+3219,Health associate professionals not elsewhere classified.,3,Antenatal teachers; Dietetic assistants; Equine dentists; Foot health practitioners (excludes podiatrists)
+3221,Youth and community workers,3,Community workers; Family support workers; Youth workers (excludes youth work professionals); Youth and community workers not elsewhere classified.
+3222,Child and early years officers,3,Child protection officers; Learning and behaviour mentors; Welfare and attendance officers; Child and early years officers not elsewhere classified.
+3223,Housing officers,3,Occupations involved in housing officers.
+3224,Counsellors,3,Bereavement counsellors; Debt advisers; Life coaches; Relationship counsellors
+3229,Welfare and housing associate professionals not elsewhere classified.,3,Advocates (excludes solicitor advocates); Celebrants; Charity workers; Day care officers
+3231,Higher level teaching assistants,3,Occupations involved in higher level teaching assistants.
+3232,Early education and childcare practitioners,3,Occupations involved in early education and childcare practitioners.
+3240,Veterinary nurses,3,Occupations involved in veterinary nurses.
+3311,Non-commissioned officers and other ranks,3,Non-commissioned Army officers and others ranks; Non-commissioned Royal Air Force officers and other ranks; Non-commissioned Royal Navy officers and other ranks; Royal Marines Commandos
+3312,Police officers (sergeant and below),3,Police constable; Police sergeant; Police officers (sergeant and below) not elsewhere classified.
+3313,Fire service officers (watch manager and below),3,Firefighters; Fire service crew managers; Watch managers; Fire service officers (watch manager and below) not elsewhere classified.
+3314,Prison service officers (below principal officer),3,Operational support grades; Prison officers; Prison service officers (below principal officer) not elsewhere classified.
+3319,Protective service associate professionals not elsewhere classified.,3,Coastguard; Customs and border control officers; Fraud investigators (excludes benefit fraud); Immigration officers
+3411,Artists,3,Art technicians (excludes education); Drawing and painting artists; Hand drawn animators; Illustrators (excludes medical and scientific)
+3412,"Authors, writers and translators",3,Authors; Bloggers; Copywriters; Literary editors
+3413,"Actors, entertainers and presenters",3,"Actors; Broadcasters, podcasters and presenters; Children’s entertainers; Comedians"
+3414,Dancers and choreographers,3,Choreographers; Dance teachers (excludes educational establishments); Dancers
+3415,Musicians,3,Composers and musical arrangers; Music conductors; Instrumentalists; Musicians not elsewhere classified.
+3416,"Arts officers, producers and directors",3,Art consultants; Broadcasting and entertainment directors; Broadcasting and entertainment editors; Broadcasting and entertainment producers
+3417,"Photographers, audio-visual and broadcasting equipment operators",3,Camera operators and videographers; Lighting designers; Photographers; Sound designers
+3421,Interior designers,3,Occupations involved in interior designers.
+3422,"Clothing, fashion and accessories designers",3,Clothing and fashion consultants; Clothing and fashion designers; Footwear designers; Jewellery designers
+3429,Design occupations not elsewhere classified.,3,Industrial and product designers; Packaging designers; Performance make-up artists; Set designers
+3431,Sports players,3,Occupations involved in sports players.
+3432,"Sports coaches, instructors and officials",3,Basketball coaches; Cricket coaches; Football coaches; Forest school practitioners
+3433,Fitness and wellbeing instructors,3,Group fitness instructors and personal trainers; Pilates teachers; Yoga teachers; Fitness and wellbeing instructors not elsewhere classified.
+3511,Aircraft pilots and air traffic controllers,3,Airline pilots; Air traffic controllers; Flying instructors; Helicopter pilots
+3512,Ship and hovercraft officers,3,Ship and hovercraft captains and deck officers (excludes armed forces and fishing); Marine engineers; Ship and hovercraft officers not elsewhere classified.
+3520,Legal associate professionals,3,Conveyancing professionals; Cost lawyers; Barrister’s and judge’s clerks; Litigation officers
+3531,Brokers,3,Commodity brokers and traders; Insurance and mortgage brokers; Shipbrokers; Stockbrokers
+3532,Insurance underwriters,3,Occupations involved in insurance underwriters.
+3533,Financial and accounting technicians,3,Accounting technicians; Financial control technicians; Financial and accounting technicians not elsewhere classified.
+3534,Financial accounts managers,3,Claims managers; Credit managers; Investment managers; Relationship managers
+3541,"Estimators, valuers and assessors",3,Energy advisers and assessors; Estimators; Loss adjusters; Valuers
+3542,Importers and exporters,3,Occupations involved in importers and exporters.
+3543,Project support officers,3,Occupations involved in project support officers.
+3544,Data analysts,3,Occupations involved in data analysts.
+3549,Business associate professionals not elsewhere classified.,3,Business support officers; Business systems analysts; Contract administrators; Clinical coders
+3551,Buyers and procurement officers,3,Occupations involved in buyers and procurement officers.
+3552,Business sales executives,3,Occupations involved in business sales executives.
+3553,Merchandisers,3,Occupations involved in merchandisers.
+3554,Advertising and marketing associate professionals,3,Advertising and marketing executives; Fundraisers; Market researchers (excludes interviewers); Marketing associate professionals not elsewhere classified.
+3555,Estate agents and auctioneers,3,Estate agents; Land and property auctioneers and valuers; Letting agents; Estate agents and auctioneers not elsewhere classified
+3556,Sales accounts and business development managers,3,Brand managers; Business development managers; Sales account managers; Sales accounts and business development managers not elsewhere classified.
+3557,Events managers and organisers,3,Conference managers and organisers; Exhibition managers and organisers; Festival managers and organisers; Hospitality managers
+3560,Public services associate professionals,3,Electoral services officers; Health service administrators; Job Centre officers; Waste management officers
+3571,Human resources and industrial relations officers,3,Equality and diversity officers; Human resources advisers; Recruitment consultants; Human resources and industrial relations officers not elsewhere classified.
+3572,Careers advisers and vocational guidance specialists,3,Careers advisers and coaches; Work placement officers; Careers advisers and vocational guidance specialists not elsewhere classified.
+3573,Information technology trainers,3,Occupations involved in information technology trainers.
+3574,Other vocational and industrial trainers,3,Business coaches; Retail and store trainers; Training assessors; Other vocational and industrial trainers not elsewhere classified.
+3581,Inspectors of standards and regulations,3,Animal health inspectors and officers; Building control officers; Driving examiners; Health and safety inspectors
+3582,Health and safety managers and officers,3,Asbestos safety officers; Fire safety managers and officers; Occupational health and safety managers and officers; Road traffic and transport safety officers
+4111,National government administrative occupations,4,National government benefits officers; National government revenue officers; Passport officers; National government administrative occupations not elsewhere classified.
+4112,Local government administrative occupations,4,Local government benefits officers; Local government housing assistants; Local government revenue officers; Parish clerks
+4113,Officers of non-governmental organisations,4,Charity administrators; Clerks to governors; Union officials; Officers of non-governmental organisations not elsewhere classified.
+4121,Credit controllers,4,Occupations involved in credit controllers.
+4122,"Book-keepers, payroll managers and wages clerks",4,"Accounting clerks and bookkeepers; Payroll officers and wages clerks; Bookkeepers, payroll managers and wage clerks not elsewhere classified."
+4123,Bank and post office clerks,4,Bank and building society clerks; Post office clerks; Bank and post office clerks not elsewhere classified.
+4124,Finance officers,4,Occupations involved in finance officers.
+4129,Financial administrative occupations not elsewhere classified.,4,Box office assistants; Grants officers; Mortgage administrators; Revenue assistants (excludes National and Local government revenue occupations)
+4131,Records clerks and assistants,4,Admissions officers; Court officers; Enumerators; Examinations officers
+4132,Pensions and insurance clerks and assistants,4,Claims handlers; Insurance administrators; Pensions administrators; Pensions and insurance clerks and assistants not elsewhere classified.
+4133,Stock control clerks and assistants,4,Occupations involved in stock control clerks and assistants.
+4134,Transport and distribution clerks and assistants,4,Occupations involved in transport and distribution clerks and assistants.
+4135,Library clerks and assistants,4,Occupations involved in library clerks and assistants.
+4136,Human resources administrative occupations,4,Recruitment administrators; Training administrators; Human resources administrative occupations not elsewhere classified.
+4141,Office managers,4,Occupations involved in office managers.
+4142,Office supervisors,4,Occupations involved in office supervisors.
+4143,Customer service managers,4,Call centre managers; Customer service managers not elsewhere classified.
+4151,Sales administrators,4,Occupations involved in sales administrators.
+4152,Data entry administrators,4,Occupations involved in data entry administrators.
+4159,Other administrative occupations not elsewhere classified.,4,Business administrators; Church administrators; Facilities coordinators; Proofreaders
+4211,Medical secretaries,4,Occupations involved in medical secretaries.
+4212,Legal secretaries,4,Occupations involved in legal secretaries.
+4213,School secretaries,4,Occupations involved in school secretaries.
+4214,Company secretaries and administrators,4,Occupations involved in company secretaries and administrators.
+4215,Personal assistants and other secretaries,4,Farm secretaries; Personal assistants (excludes care workers); Personal assistants and other secretaries not elsewhere classified.
+4216,Receptionists,4,Occupations involved in receptionists.
+4217,Typists and related keyboard occupations,4,Stenographers; Transcribers; Typists; Typists and related keyboard occupations not elsewhere classified.
+5111,Farmers,5,Agricultural contractors; Aquaculture farmers; Arable farmers; Dairy farmers
+5112,Horticultural trades,5,Occupations involved in horticultural trades.
+5113,Gardeners and landscape gardeners,5,Garden designers; Gardeners (excludes horticultural/market gardening); Green roof installers; Landscape gardeners
+5114,Groundsmen and greenkeepers,5,Occupations involved in groundsmen and greenkeepers.
+5119,Agricultural and fishing trades not elsewhere classified.,5,Arborists; Beekeepers; Countryside and park officers and rangers; Falconers
+5211,Sheet metal workers,5,Metal fabricators and finishers; Panel beaters (excludes vehicles); Whitesmiths; Sheet metal workers not elsewhere classified.
+5212,"Metal plate workers, smiths, moulders and related occupations",5,"Die casters; Farriers; Moulders, mould makers and core makers; Smiths"
+5213,Welding trades,5,Braziers and solderers; Pipe welders; Plate welders; Welding trades not elsewhere classified.
+5214,Pipe fitters,5,Occupations involved in pipe fitters.
+5221,Metal machining setters and setter-operators,5,Computer numerical control (CNC) machine setters and setter-operators; Metal machining setters and setter-operators not elsewhere classified.
+5222,"Tool makers, tool fitters and markers-out",5,"Tool fitters; Tool makers; Tool makers, tool fitters and markers-out not elsewhere classified."
+5223,Metal working production and maintenance fitters,5,Automation maintenance technicians; Bicycle mechanics; Catering equipment technicians; Door fitters and makers
+5224,Precision instrument makers and repairers,5,"Calibration and precision instrument technicians; Camera and photographic equipment technicians; Horologists, watch makers and repairers; Optical technicians"
+5225,Air-conditioning and refrigeration installers and repairers,5,Occupations involved in air-conditioning and refrigeration installers and repairers.
+5231,"Vehicle technicians, mechanics and electricians",5,Auto electricians; Car/light vehicle technicians; Heavy and large vehicle technicians; Motorcycle technicians
+5232,Vehicle body builders and repairers,5,Occupations involved in vehicle body builders and repairers.
+5233,Vehicle paint technicians,5,Occupations involved in vehicle paint technicians.
+5234,Aircraft maintenance and related trades,5,Occupations involved in aircraft maintenance and related trades.
+5235,Boat and ship builders and repairers,5,Occupations involved in boat and ship builders and repairers.
+5236,Rail and rolling stock builders and repairers,5,Occupations involved in rail and rolling stock builders and repairers.
+5241,Electricians and electrical fitters,5,Electric vehicle charging point installers; Electro-mechanical technicians; Installation and maintenance electricians; Smart energy experts
+5242,Telecoms and related network installers and repairers,5,Occupations involved in telecoms and related network installers and repairers.
+5243,"Tv, video and audio servicers and repairers",5,"TV, video and audio servicers and repairers"
+5244,Computer system and equipment installers and servicers,5,Occupations involved in computer system and equipment installers and servicers.
+5245,Security system installers and repairers,5,Occupations involved in security system installers and repairers.
+5246,Electrical service and maintenance mechanics and repairers,5,Occupations involved in electrical service and maintenance mechanics and repairers.
+5249,Electrical and electronic trades not elsewhere classified.,5,Broadcast and communications technicians; Overhead line workers; Signal workers
+5250,"Skilled metal, electrical and electronic trades supervisors",5,"Occupations involved in skilled metal, electrical and electronic trades supervisors."
+5311,Steel erectors,5,Occupations involved in steel erectors.
+5312,Stonemasons and related trades,5,Dry stone wallers; Monumental masons; Stonemasons; Stonemasons and related trades not elsewhere classified.
+5313,Bricklayers,5,Occupations involved in bricklayers.
+5314,"Roofers, roof tilers and slaters",5,Felt and flat roofers; Sheeters and cladders; Thatchers; Tilers and slaters
+5315,Plumbers and heating and ventilating installers and repairers,5,Plumbers and heating and ventilation installers and repairers
+5316,Carpenters and joiners,5,Bedroom and kitchen fitters; Carpenters; Joiners; Carpenters and joiners not elsewhere classified.
+5317,"Glaziers, window fabricators and fitters",5,"Glass cutters and glaziers; Window fabricators; Window fitters; Glaziers, window fabricators and fitters not elsewhere classified."
+5319,Construction and building trades not elsewhere classified.,5,Builders; Divers; Fence erectors; Industrial climbers
+5321,Plasterers,5,Dry liners; Plasterers (wall and decorative)
+5322,Floorers and wall tilers,5,Carpet and linoleum fitters; Floor layers; Tilers; Floorers and wall tilers not elsewhere classified.
+5323,Painters and decorators,5,Occupations involved in painters and decorators.
+5330,Construction and building trades supervisors,5,Carpenter and joinery supervisors; Demolition supervisors; Painting supervisors; Plumbing supervisors
+5411,Upholsterers,5,Curtain makers; Trimmers and upholsterers; Upholsterers not elsewhere classified.
+5412,Footwear and leather working trades,5,Footwear makers and repairers; Leather workers (excludes leather dressing); Footwear and leather working trades not elsewhere classified.
+5413,Tailors and dressmakers,5,Costume makers; Dressmakers; Fitters and alterations assistants; Kilt makers
+5419,"Textiles, garments and related trades not elsewhere classified.",5,"Embroiderers and sewers; Knitters; Sail makers; Weavers (excludes basket, wig and wire goods mfr)"
+5421,Pre-press technicians,5,Occupations involved in pre-press technicians.
+5422,Printers,5,Digital printers; Flexographic printers; Lithographic printers; Screen printers
+5423,Print finishing and binding workers,5,Occupations involved in print finishing and binding workers.
+5431,Butchers,5,Slaughterers
+5432,Bakers and flour confectioners,5,Bakers (excludes food process bakery workers and textile manufacturing); Cake decorators and designers; Bakers and flour confectioners not elsewhere classified.
+5433,Fishmongers and poultry dressers,5,Fishmongers; Poultry dressers; Fishmongers and poultry dressers not elsewhere classified.
+5434,Chefs,5,Occupations involved in chefs.
+5435,Cooks,5,Occupations involved in cooks.
+5436,Catering and bar managers,5,Occupations involved in catering and bar managers.
+5441,"Glass and ceramics makers, decorators and finishers",5,"Ceramic makers, decorators and finishers; Ceramic potters; Glass blowers; Glass makers, decorators and finishers"
+5442,Furniture makers and other craft woodworkers,5,Cabinet makers (excludes metal); Furniture makers and fitters; Furniture restorers; Furniture sprayers and finishers
+5443,Florists,5,Occupations involved in florists.
+5449,Other skilled trades not elsewhere classified.,5,"Basket makers (excludes wire goods mfr); Candle makers; Goldsmiths, silversmiths, jewellers and precious stone workers; Hairpiece and wig makers"
+6111,Early education and childcare assistants,6,Occupations involved in early education and childcare assistants.
+6112,Teaching assistants,6,Cover supervisors; School teaching assistants; Teaching assistants not elsewhere classified.
+6113,Educational support assistants,6,Behaviour support assistants; Communication support assistants; Learning support assistants; Educational support assistants not elsewhere classified.
+6114,Childminders,6,Occupations involved in childminders.
+6116,Nannies and au pairs,6,Au pairs; Nannies; Medium Skilled– extending in same occupation only
+6117,Playworkers,6,Occupations involved in playworkers.
+6121,Pest control officers,6,Fumigators; Mole catchers; Rodent control officers; Pest control officers not elsewhere classified.
+6129,Animal care services occupations not elsewhere classified,6,Animal boarding assistants; Animal breeders; Animal groomers; Animal trainers (excludes performing animals)
+6131,Nursing auxiliaries and assistants,6,Blood donor carers and phlebotomists; First aid trainers; Maternity care assistants; Occupational therapy assistants
+6132,Ambulance staff (excluding paramedics),6,Occupations involved in ambulance staff (excluding paramedics).
+6133,Dental nurses,6,Occupations involved in dental nurses.
+6134,Houseparents and residential wardens,6,Foster carers; Residential childcare practitioners; School matrons and houseparents; Residential housing wardens
+6135,Care workers and home carers,6,Community support workers; Home care workers; Residential care workers; Care workers and home carers not elsewhere classified.
+6136,Senior care workers,6,Senior community support workers; Senior home care workers; Senior residential care workers; Senior care workers not elsewhere classified.
+6137,Care escorts,6,Occupations involved in care escorts.
+6138,"Undertakers, mortuary and crematorium assistants",6,Crematorium assistants; Driver-bearers; Embalmers; Funeral directors and undertakers
+6211,Sports and leisure assistants,6,Bookmakers; Croupiers; Film and television runners; Leisure and recreation assistants
+6212,Travel agents,6,Occupations involved in travel agents.
+6213,Air travel assistants,6,Flight attendants; Passenger services assistants; Air travel assistants not elsewhere classified.
+6214,Rail travel assistants,6,Railway station assistants; Revenue protection officers; Train conductors and guards; Rail travel assistants not elsewhere classified.
+6219,Leisure and travel service occupations not elsewhere classified.,6,Holiday representatives; Ship stewards (excludes catering); Tour guides; Tourist information assistants
+6221,Hairdressers and barbers,6,Barbers; Hairdressers; Hairdressers and barbers not elsewhere classified.
+6222,Beauticians and related occupations,6,Body piercers; Make-up artists (excludes performance make-up); Nail technicians; Weight loss advisers
+6231,Housekeepers and related occupations,6,Occupations involved in housekeepers and related occupations.
+6232,Caretakers,6,Medium Skilled– extending in same occupation only
+6240,Cleaning and housekeeping managers and supervisors,6,Occupations involved in cleaning and housekeeping managers and supervisors.
+6250,Bed and breakfast and guest house owners and proprietors,6,Medium Skilled– extending in same occupation only
+6311,Police community support officers,6,Occupations involved in police community support officers.
+6312,Parking and civil enforcement occupations,6,Car park attendants; Civil enforcement officers; Neighbourhood wardens; Parking and civil enforcement occupations not elsewhere classified.
+7111,Sales and retail assistants,7,Sales and retail and assistants
+7112,Retail cashiers and check-out operators,7,Occupations involved in retail cashiers and check-out operators.
+7113,Telephone salespersons,7,Occupations involved in telephone salespersons.
+7114,Pharmacy and optical dispensing assistants,7,Optical dispensing assistants; Pharmacy dispensing assistants; Pharmacy and optical dispensing assistants not elsewhere classified.
+7115,Vehicle and parts salespersons and advisers,7,Vehicle parts advisers; Vehicle sales executives; Medium Skilled– extending in same occupation only
+7121,Collector salespersons and credit agents,7,Occupations involved in collector salespersons and credit agents.
+7122,"Debt, rent and other cash collectors",7,Bailiffs; Debt collectors; Meter readers; Pawn brokers
+7123,Roundspersons and van salespersons,7,Occupations involved in roundspersons and van salespersons.
+7124,Market and street traders and assistants,7,Occupations involved in market and street traders and assistants.
+7125,Visual merchandisers and related occupations,7,Fashion stylists; Visual merchandisers and window dressers; Visual merchandisers and related occupations not elsewhere classified.; Medium Skilled– extending in same occupation only
+7129,Sales related occupations not elsewhere classified.,7,Demonstrators and product promoters; Hire desk controllers; Sales energy consultants; Medium Skilled– extending in same occupation only
+7131,Shopkeepers and owners - retail and wholesale,7,Antique dealers; Art dealers; Car traders; Newsagents
+7132,Sales supervisors - retail and wholesale,7,Occupations involved in sales supervisors - retail and wholesale.
+7211,Call and contact centre occupations,7,Occupations involved in call and contact centre occupations.
+7212,Telephonists,7,Occupations involved in telephonists.
+7213,Communication operators,7,Air traffic control assistants; Emergency services call handlers; Taxi controllers; Communication operators not elsewhere classified.
+7214,Market research interviewers,7,Field and telephone interviewers; Mystery shoppers; Political canvassers; Traffic enumerators
+7219,Customer service occupations not elsewhere classified.,7,Student ambassadors
+7220,Customer service supervisors,7,Occupations involved in customer service supervisors.
+8111,"Food, drink and tobacco process operatives",8,Brewery and distillery workers; Dairy workers; Food process bakery workers; Tobacco workers
+8112,Textile process operatives,8,Occupations involved in textile process operatives.
+8113,Chemical and related process operatives,8,Occupations involved in chemical and related process operatives.
+8114,Plastics process operatives,8,Plastic fabricators; Plastics process operatives not elsewhere classified.
+8115,Metal making and treating process operatives,8,Galvanisers and platers; Metal sprayers and powder coaters; Metal making and treating process operatives not elsewhere classified.; Medium Skilled– extending in same occupation only
+8119,Process operatives not elsewhere classified.,8,Ceramic workers; Concrete operatives (concrete production); Glass workers (excludes agriculture); Rubber workers
+8120,Metal working machine operatives,8,Press and stamp operators; Metal working machine operatives not elsewhere classified.
+8131,Paper and wood machine operatives,8,Occupations involved in paper and wood machine operatives.
+8132,Mining and quarry workers and related operatives,8,Coal miners and quarry workers; Offshore drilling workers; Mining and quarry workers and related operatives not elsewhere classified.
+8133,Energy plant operatives,8,Boiler operatives; Compressor operatives; Nuclear decommissioning operatives; Energy plant operatives not elsewhere classified.
+8134,Water and sewerage plant operatives,8,Water and sewerage distribution operatives; Water treatment operatives; Water and sewerage plant operatives not elsewhere classified.
+8135,Printing machine assistants,8,Occupations involved in printing machine assistants.
+8139,Plant and machine operatives not elsewhere classified.,8,Aerial installers; Cable operatives; Laser operators; Spring makers
+8141,Assemblers (electrical and electronic products),8,Occupations involved in assemblers (electrical and electronic products).
+8142,Assemblers (vehicles and metal goods),8,Metal goods assemblers (excludes vehicles); Vehicle and vehicle part assemblers; Assemblers (vehicles and metal goods) not elsewhere classified.
+8143,Routine inspectors and testers,8,Occupations involved in routine inspectors and testers.
+8144,"Weighers, graders and sorters",8,"Occupations involved in weighers, graders and sorters."
+8145,"Tyre, exhaust and windscreen fitters",8,"Tyre technicians; Windscreen fitters; Tyre, exhaust and windscreen fitters not elsewhere classified."
+8146,Sewing machinists,8,Occupations involved in sewing machinists.
+8149,Assemblers and routine operatives not elsewhere classified.,8,Occupations involved in assemblers and routine operatives not elsewhere classified..
+8151,"Scaffolders, stagers and riggers",8,"Engineering construction riggers; Scaffolders and stagers; Scaffolders, stagers and riggers not elsewhere classified."
+8152,Road construction operatives,8,Occupations involved in road construction operatives.
+8153,Rail construction and maintenance operatives,8,Occupations involved in rail construction and maintenance operatives.
+8159,Construction operatives not elsewhere classified.,8,Asbestos removers; Blind fitters; Building maintenance operatives; Cable layers
+8160,"Production, factory and assembly supervisors",8,"Occupations involved in production, factory and assembly supervisors."
+8211,Heavy and large goods vehicle drivers,8,Occupations involved in heavy and large goods vehicle drivers.
+8212,Bus and coach drivers,8,Occupations involved in bus and coach drivers.
+8213,Taxi and cab drivers and chauffeurs,8,Occupations involved in taxi and cab drivers and chauffeurs.
+8214,Delivery drivers and couriers,8,Bicycle and motorcycle couriers; Delivery drivers and couriers not elsewhere classified.
+8215,Driving instructors,8,Cycling instructors; Forklift instructors; Heavy and large vehicle driving instructors; Motorcycle instructors
+8219,Road transport drivers not elsewhere classified.,8,Occupations involved in road transport drivers not elsewhere classified..
+8221,Crane drivers,8,Occupations involved in crane drivers.
+8222,Fork-lift truck drivers,8,Occupations involved in fork-lift truck drivers.
+8229,Mobile machine drivers and operatives not elsewhere classified.,8,Agricultural machinery operators
+8231,Train and tram drivers,8,Occupations involved in train and tram drivers.
+8232,Marine and waterways transport operatives,8,Occupations involved in marine and waterways transport operatives.
+8233,Air transport operatives,8,Aircraft refuellers; Baggage handlers and ramp agents; Air transport operatives not elsewhere classified.
+8234,Rail transport operatives,8,Level crossing attendants; Railway controllers and signallers; Shunters (excludes passenger road transport); Rail transport operatives not elsewhere classified.
+8239,Other drivers and transport operatives not elsewhere classified.,8,Occupations involved in other drivers and transport operatives not elsewhere classified..
+9111,Farm workers,9,Farm labourers
+9112,Forestry and related workers,9,Forest workers; Park wardens; Forestry and related workers not elsewhere classified.
+9119,Fishing and other elementary agriculture occupations not elsewhere classified.,9,Cutters and pickers; Fisheries and aquaculture labourers; Garden and park labourers; Milkers
+9121,Groundworkers,9,Occupations involved in groundworkers.
+9129,Elementary construction occupations not elsewhere classified.,9,Builder’s labourers; Carpenter and joiner assistants; Construction electrician’s assistants; Grave diggers
+9131,Industrial cleaning process occupations,9,Occupations involved in industrial cleaning process occupations.
+9132,"Packers, bottlers, canners and fillers",9,"Occupations involved in packers, bottlers, canners and fillers."
+9139,Elementary process plant occupations not elsewhere classified.,9,Occupations involved in elementary process plant occupations not elsewhere classified..
+9211,"Postal workers, mail sorters and messengers",9,"Postal delivery workers; Mail sorters; Postal workers, mail sorters and messengers not elsewhere classified."
+9219,Elementary administration occupations not elsewhere classified.,9,Reprographics assistants
+9221,Window cleaners,9,Occupations involved in window cleaners.
+9222,Street cleaners,9,Occupations involved in street cleaners.
+9223,Cleaners and domestics,9,Commercial cleaners; Private house cleaners; Cleaners and domestics not elsewhere classified.
+9224,"Launderers, dry cleaners and pressers",9,"Carpet cleaners; Dry cleaners and laundry workers; Ironers and pressers; Launderers, dry cleaners and pressers not elsewhere classified."
+9225,Refuse and salvage occupations,9,Recycling operatives; Refuse collectors; Refuse and salvage occupations not elsewhere classified.
+9226,Vehicle valeters and cleaners,9,Occupations involved in vehicle valeters and cleaners.
+9229,Elementary cleaning occupations not elsewhere classified.,9,Bin cleaners; Chimney sweepers; Drain cleaners; Toilet attendants
+9231,Security guards and related occupations,9,CCTV operators (excludes drain surveying); Court ushers; Detention officers; Door supervisors
+9232,School midday and crossing patrol occupations,9,Occupations involved in school midday and crossing patrol occupations.
+9233,Exam invigilators,9,Occupations involved in exam invigilators.
+9241,Shelf fillers,9,Occupations involved in shelf fillers.
+9249,Elementary sales occupations not elsewhere classified.,9,Retail order pickers; Trolley collectors
+9251,Elementary storage supervisors,9,Occupations involved in elementary storage supervisors.
+9252,Warehouse operatives,9,Medium Skilled– extending in same occupation only
+9253,Delivery operatives,9,Occupations involved in delivery operatives.
+9259,Elementary storage occupations not elsewhere classified.,9,"Dockers, slingers and stevedores"
+9261,Bar and catering supervisors,9,Occupations involved in bar and catering supervisors.
+9262,Hospital porters,9,Occupations involved in hospital porters.
+9263,Kitchen and catering assistants,9,Occupations involved in kitchen and catering assistants.
+9264,Waiters and waitresses,9,Occupations involved in waiters and waitresses.
+9265,Bar staff,9,Occupations involved in bar staff.
+9266,Coffee shop workers,9,Occupations involved in coffee shop workers.
+9267,Leisure and theme park attendants,9,Arcade attendants; Cinema and theatre attendants; Event stewards; Gallery and museum attendants
+9269,Other elementary services occupations not elsewhere classified.,9,"Bingo callers and assistants; Clairvoyants, mediums and astrologers; Stagehands; Turnstile operators"

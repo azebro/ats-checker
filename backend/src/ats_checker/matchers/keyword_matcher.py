@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, SkillMatch
+from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, Skill, SkillMatch
 from ats_checker.matchers.base import BaseMatcher
 
 
@@ -71,7 +71,8 @@ class KeywordMatcher(BaseMatcher):
 
         locations: list[str] = []
         if any(
-            self._normalize(skill.name) == normalized_requirement for skill in candidate.skills
+            self._normalize(self._skill_text(skill)) == normalized_requirement
+            for skill in candidate.skills
         ):
             locations.append("skills")
 
@@ -101,6 +102,12 @@ class KeywordMatcher(BaseMatcher):
     @staticmethod
     def _normalize(value: str) -> str:
         return re.sub(r"[^a-z0-9+#./]+", " ", value.lower()).strip()
+
+    @staticmethod
+    def _skill_text(skill: Skill) -> str:
+        if skill.esco_uri and skill.canonical_name:
+            return skill.canonical_name
+        return skill.name or skill.canonical_name or ""
 
     def _contains_phrase(self, text: str, normalized_requirement: str) -> bool:
         normalized_text = self._normalize(text)

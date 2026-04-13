@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from ats_checker.core.audit import AuditLogger
 from ats_checker.core.data_manager import DataManager
 from ats_checker.core.models import (
-    AuditEvent,
     JobStatus,
     MarketProfile,
     ScoreReport,
@@ -16,7 +15,6 @@ from ats_checker.core.models import (
 )
 from ats_checker.core.privacy import RedactionReport, redact_for_llm, redact_for_llm_with_report
 from ats_checker.pipeline.jobs import JobManager
-
 
 # ---------------------------------------------------------------------------
 # Redaction tests

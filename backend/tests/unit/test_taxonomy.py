@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from ats_checker.taxonomy.crosswalk import CrosswalkRepository
-from ats_checker.taxonomy.esco_index import ESCOIndex
+from ats_checker.taxonomy.crosswalk import CrosswalkMapping, CrosswalkRepository
+from ats_checker.taxonomy.esco_index import ESCOIndex, ESCOSkill
 from ats_checker.taxonomy.normalizer import SkillNormalizer
-from ats_checker.taxonomy.uk_soc import UKSOCIndex
+from ats_checker.taxonomy.uk_soc import SOCOccupation, UKSOCIndex
 
 pytestmark = pytest.mark.unit
 
@@ -216,6 +216,62 @@ class TestCrosswalkConfidenceFilter:
         self, crosswalk: CrosswalkRepository,
     ) -> None:
         assert crosswalk.get_mappings_by_confidence(1.01) == []
+
+
+class TestExternalTaxonomyConstruction:
+    def test_esco_index_accepts_external_data(self) -> None:
+        index = ESCOIndex(
+            [
+                ESCOSkill(
+                    uri="http://data.europa.eu/esco/skill/pyspark",
+                    preferred_label="PySpark",
+                    alt_labels=["Spark with Python"],
+                    category="IT",
+                    description="Build distributed data pipelines.",
+                ),
+            ]
+        )
+
+        result = index.search("Spark with Python")
+
+        assert len(index.skills) == 1
+        assert result[0].preferred_label == "PySpark"
+
+    def test_soc_index_accepts_external_data(self) -> None:
+        index = UKSOCIndex(
+            [
+                SOCOccupation(
+                    code="3550",
+                    title="Data quality specialists",
+                    group="3",
+                    description="Maintain high-quality business data.",
+                ),
+            ]
+        )
+
+        occupation = index.lookup("3550")
+
+        assert occupation is not None
+        assert occupation.title == "Data quality specialists"
+
+    def test_crosswalk_repository_accepts_external_data(self) -> None:
+        repository = CrosswalkRepository(
+            [
+                CrosswalkMapping(
+                    soc_code="3550",
+                    esco_uri="http://data.europa.eu/esco/skill/data-quality",
+                    relation_type="exact",
+                    confidence=0.94,
+                    provenance="llm-generated",
+                    reviewer_status="pending",
+                ),
+            ]
+        )
+
+        mappings = repository.map_soc_to_esco("3550")
+
+        assert len(repository.mappings) == 1
+        assert mappings[0].esco_uri.endswith("/data-quality")
 
 
 # ---------------------------------------------------------------------------

@@ -23,9 +23,12 @@ ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
 COPY --from=builder --chown=appuser:appuser /app /app
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+
+RUN chmod 755 /usr/local/bin/entrypoint.sh
 
 USER appuser
 
 EXPOSE 8000
 
-CMD ["uvicorn", "ats_checker.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

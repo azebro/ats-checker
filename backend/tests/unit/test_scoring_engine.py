@@ -9,7 +9,6 @@ from ats_checker.core.models import (
     EducationEntry,
     ExperienceSummary,
     FileFormat,
-    GapItem,
     LayoutReport,
     LayoutRisk,
     MatchResult,

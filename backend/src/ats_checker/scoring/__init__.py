@@ -2,7 +2,11 @@
 
 from ats_checker.scoring.ats_profiles import ATSProfile, ATSProfileRegistry
 from ats_checker.scoring.ats_simulator import ATSSimulationReport, ATSSimulator, ATSVendorResult
-from ats_checker.scoring.cover_letter import CoverLetterCheck, CoverLetterScore, CoverLetterValidator
+from ats_checker.scoring.cover_letter import (
+    CoverLetterCheck,
+    CoverLetterScore,
+    CoverLetterValidator,
+)
 
 __all__ = [
     "ATSProfile",

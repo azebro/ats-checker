@@ -18,7 +18,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE_NAME: ats-checker
+  API_IMAGE_NAME: ats-api
+  WORKER_IMAGE_NAME: ats-worker
+  API_CONTAINER_APP_NAME: ats-api-dev
+  WORKER_CONTAINER_APP_NAME: ats-worker-dev
 
 jobs:
   deploy:
@@ -46,13 +49,23 @@ jobs:
           file: backend/Dockerfile
           push: true
           tags: |
-            ${{ vars.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.event.workflow_run.head_sha }}
-            ${{ vars.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest
-      - name: Deploy to Container Apps
+            ${{ vars.ACR_LOGIN_SERVER }}/${{ env.API_IMAGE_NAME }}:${{ github.event.workflow_run.head_sha }}
+            ${{ vars.ACR_LOGIN_SERVER }}/${{ env.API_IMAGE_NAME }}:latest
+            ${{ vars.ACR_LOGIN_SERVER }}/${{ env.WORKER_IMAGE_NAME }}:${{ github.event.workflow_run.head_sha }}
+            ${{ vars.ACR_LOGIN_SERVER }}/${{ env.WORKER_IMAGE_NAME }}:latest
+      - name: Deploy API Container App
         uses: azure/container-apps-deploy-action@v1
         with:
-          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.event.workflow_run.head_sha }}
-          containerAppName: ${{ vars.CONTAINER_APP_NAME }}
+          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.API_IMAGE_NAME }}:${{ github.event.workflow_run.head_sha }}
+          containerAppName: ${{ env.API_CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
+          resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+          disableTelemetry: true
+      - name: Deploy Worker Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.WORKER_IMAGE_NAME }}:${{ github.event.workflow_run.head_sha }}
+          containerAppName: ${{ env.WORKER_CONTAINER_APP_NAME }}
           containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
           resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
           disableTelemetry: true

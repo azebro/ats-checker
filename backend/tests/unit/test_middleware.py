@@ -10,7 +10,6 @@ from starlette.requests import Request
 
 from ats_checker.api.middleware import RateLimitMiddleware, RequestTimingMiddleware
 
-
 pytestmark = pytest.mark.unit
 
 
@@ -35,7 +34,7 @@ def _build_test_app(*, requests_per_minute: int = 60) -> FastAPI:
 
 
 @pytest.fixture
-def client() -> Generator[TestClient, None, None]:
+def client() -> Generator[TestClient]:
     with TestClient(_build_test_app(requests_per_minute=2)) as test_client:
         yield test_client
 

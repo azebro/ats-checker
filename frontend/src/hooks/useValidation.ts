@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { getJobStatus, validateCV } from "@/lib/api";
 import type { JobResponse } from "@/lib/types";
@@ -29,7 +29,14 @@ export function useValidation(initialJobId?: string): UseValidationResult {
   const attemptRef = useRef(0);
   const timerRef = useRef<number | null>(null);
 
-  async function pollOnce(activeJobId: string): Promise<void> {
+  const clearTimer = useCallback((): void => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const pollOnce = useCallback(async (activeJobId: string): Promise<void> => {
     try {
       const nextJob = await getJobStatus(activeJobId);
       setJob(nextJob);
@@ -55,18 +62,14 @@ export function useValidation(initialJobId?: string): UseValidationResult {
       setState("failed");
       setError(caughtError instanceof Error ? caughtError.message : "Validation request failed.");
     }
-  }
+  }, []);
 
   async function refresh(): Promise<void> {
     if (!jobId) {
       return;
     }
 
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-
+    clearTimer();
     attemptRef.current = 0;
     setState("processing");
     await pollOnce(jobId);
@@ -77,26 +80,33 @@ export function useValidation(initialJobId?: string): UseValidationResult {
     setError(null);
     setJob(null);
     attemptRef.current = 0;
+    clearTimer();
 
-    const response = await validateCV(file, jd, profile);
+    try {
+      const response = await validateCV(file, jd, profile);
 
-    setJobId(response.job_id);
+      setJobId(response.job_id);
 
-    if (response.status === "completed") {
-      setState("completed");
-    } else {
-      setState("processing");
+      if (response.status === "completed") {
+        setState("completed");
+      } else if (TERMINAL_FAILURE.has(response.status)) {
+        setState("failed");
+        setError("Validation failed.");
+      } else {
+        setState("processing");
+        void pollOnce(response.job_id);
+      }
+
+      return response.job_id;
+    } catch (caughtError) {
+      setState("failed");
+      setError(caughtError instanceof Error ? caughtError.message : "Validation request failed.");
+      throw caughtError;
     }
-
-    return response.job_id;
   }
 
   function reset(): void {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-
+    clearTimer();
     attemptRef.current = 0;
     setState("idle");
     setJobId(null);
@@ -105,19 +115,24 @@ export function useValidation(initialJobId?: string): UseValidationResult {
   }
 
   useEffect(() => {
+    return () => {
+      clearTimer();
+    };
+  }, [clearTimer]);
+
+  useEffect(() => {
     if (!initialJobId) {
       return undefined;
     }
 
+    clearTimer();
     attemptRef.current = 0;
     void pollOnce(initialJobId);
 
     return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
+      clearTimer();
     };
-  }, [initialJobId]);
+  }, [clearTimer, initialJobId, pollOnce]);
 
   return {
     state,

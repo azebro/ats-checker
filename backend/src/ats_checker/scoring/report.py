@@ -39,7 +39,10 @@ def build_binary_checks(
     )
     text_extractable = len(text.strip()) > 50
     name_detected = bool(candidate.contact.name) and (
-        candidate.contact.name.lower() in top_window if top_window and candidate.contact.name else True
+        candidate.contact.name.lower()
+        in top_window
+        if top_window and candidate.contact.name
+        else True
     )
     dates_present = any(entry.start or entry.end for entry in candidate.experience) or any(
         char.isdigit() for char in parse_result.raw_text

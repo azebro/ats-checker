@@ -4,7 +4,7 @@ import logging
 import math
 from typing import Any
 
-from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, SkillMatch
+from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, Skill, SkillMatch
 from ats_checker.matchers.base import BaseMatcher
 
 logger = logging.getLogger(__name__)
@@ -82,7 +82,10 @@ class SemanticMatcher(BaseMatcher):
 
         achieved = (
             (len(parsed_jd.required.skills) - len(missing_required)) * self.REQUIRED_MATCH_WEIGHT
-        ) + ((len(parsed_jd.preferred.skills) - len(missing_preferred)) * self.PREFERRED_MATCH_WEIGHT)
+        ) + (
+            (len(parsed_jd.preferred.skills) - len(missing_preferred))
+            * self.PREFERRED_MATCH_WEIGHT
+        )
         possible = (len(parsed_jd.required.skills) * self.REQUIRED_MATCH_WEIGHT) + (
             len(parsed_jd.preferred.skills) * self.PREFERRED_MATCH_WEIGHT
         )
@@ -143,10 +146,9 @@ class SemanticMatcher(BaseMatcher):
         if candidate.summary.strip():
             segments.append(("summary", candidate.summary.strip()))
         for skill in candidate.skills:
-            if skill.name.strip():
-                segments.append(("skills", skill.name.strip()))
-            if skill.canonical_name and skill.canonical_name.strip() != skill.name.strip():
-                segments.append(("skills", skill.canonical_name.strip()))
+            skill_text = SemanticMatcher._skill_text(skill)
+            if skill_text:
+                segments.append(("skills", skill_text))
         for entry in candidate.experience:
             blob = " ".join(
                 filter(
@@ -168,6 +170,12 @@ class SemanticMatcher(BaseMatcher):
         if not responsibility_context:
             return skill
         return f"{skill}. Responsibilities: {responsibility_context}"
+
+    @staticmethod
+    def _skill_text(skill: Skill) -> str:
+        if skill.esco_uri and skill.canonical_name:
+            return skill.canonical_name.strip()
+        return (skill.name or skill.canonical_name or "").strip()
 
     @staticmethod
     def _as_vectors(embeddings: Any) -> list[list[float]]:

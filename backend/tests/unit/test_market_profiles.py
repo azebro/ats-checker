@@ -91,7 +91,8 @@ def test_market_profile_registry_lookup_listing_and_language_selection() -> None
             "es",
         ),
         (
-            "Professionista con esperienza pluriennale nella gestione di progetti, nel coordinamento "
+            "Professionista con esperienza pluriennale nella gestione di progetti, "
+            "nel coordinamento "
             "dei team e nel miglioramento dei processi in contesti internazionali.",
             "it",
         ),
@@ -175,7 +176,7 @@ def test_orchestrator_autoselects_profile_from_detected_cv_language() -> None:
         "Master of Science in Wirtschaftsinformatik\n"
         "Fähigkeiten\n"
         "Projektmanagement, Kommunikation, Prozessverbesserung\n"
-    ).encode("utf-8")
+    ).encode()
     file_input = FileInput(
         content=german_cv,
         filename="kandidat.txt",

@@ -4,7 +4,7 @@ import re
 
 from rapidfuzz import fuzz
 
-from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, SkillMatch
+from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD, Skill, SkillMatch
 from ats_checker.matchers.base import BaseMatcher
 from ats_checker.taxonomy import ESCOIndex
 
@@ -70,7 +70,10 @@ class FuzzyMatcher(BaseMatcher):
 
         achieved = (
             (len(parsed_jd.required.skills) - len(missing_required)) * self.REQUIRED_MATCH_WEIGHT
-        ) + ((len(parsed_jd.preferred.skills) - len(missing_preferred)) * self.PREFERRED_MATCH_WEIGHT)
+        ) + (
+            (len(parsed_jd.preferred.skills) - len(missing_preferred))
+            * self.PREFERRED_MATCH_WEIGHT
+        )
         possible = (len(parsed_jd.required.skills) * self.REQUIRED_MATCH_WEIGHT) + (
             len(parsed_jd.preferred.skills) * self.PREFERRED_MATCH_WEIGHT
         )
@@ -102,15 +105,18 @@ class FuzzyMatcher(BaseMatcher):
         expanded.update(self.esco_index.get_synonyms(skill))
         return {term for term in expanded if term and term.strip()}
 
-    def _search_cv(self, candidate: CandidateRecord, terms: set[str]) -> tuple[str | None, float, str]:
+    def _search_cv(
+        self,
+        candidate: CandidateRecord,
+        terms: set[str],
+    ) -> tuple[str | None, float, str]:
         """Search CV skills, experience, and certifications for the best fuzzy match."""
         search_space: list[tuple[str, str]] = []
 
         for skill in candidate.skills:
-            if skill.name:
-                search_space.append(("skills", skill.name))
-            if skill.canonical_name and skill.canonical_name != skill.name:
-                search_space.append(("skills", skill.canonical_name))
+            skill_text = self._skill_text(skill)
+            if skill_text:
+                search_space.append(("skills", skill_text))
 
         for entry in candidate.experience:
             blob = " ".join(
@@ -147,3 +153,9 @@ class FuzzyMatcher(BaseMatcher):
     @staticmethod
     def _normalize(value: str) -> str:
         return re.sub(r"[^a-z0-9+#./]+", " ", value.lower()).strip()
+
+    @staticmethod
+    def _skill_text(skill: Skill) -> str:
+        if skill.esco_uri and skill.canonical_name:
+            return skill.canonical_name
+        return skill.name or skill.canonical_name or ""

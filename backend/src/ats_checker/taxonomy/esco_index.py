@@ -857,7 +857,7 @@ class ESCOIndex:
     Azure AI Search.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, skills: list[ESCOSkill] | None = None) -> None:
         self._skills: list[ESCOSkill] = []
         self._by_uri: dict[str, ESCOSkill] = {}
         self._by_label: dict[str, ESCOSkill] = {}
@@ -865,17 +865,23 @@ class ESCOIndex:
         self._by_category: dict[str, list[ESCOSkill]] = {}
         self._all_labels: list[str] = []
         self._label_to_skill: dict[str, ESCOSkill] = {}
-        self._load_bootstrap()
+        self._load(skills)
 
-    def _load_bootstrap(self) -> None:
-        for entry in _ESCO_SKILLS:
-            skill = ESCOSkill(
-                uri=str(entry["uri"]),
-                preferred_label=str(entry["preferred_label"]),
-                alt_labels=list(entry.get("alt_labels", [])),  # type: ignore[arg-type]
-                category=str(entry.get("category", "")),
-                description=str(entry.get("description", "")),
-            )
+    def _load(self, skills: list[ESCOSkill] | None) -> None:
+        if skills is None:
+            source = [
+                ESCOSkill(
+                    uri=str(entry["uri"]),
+                    preferred_label=str(entry["preferred_label"]),
+                    alt_labels=list(entry.get("alt_labels", [])),  # type: ignore[arg-type]
+                    category=str(entry.get("category", "")),
+                    description=str(entry.get("description", "")),
+                )
+                for entry in _ESCO_SKILLS
+            ]
+        else:
+            source = skills
+        for skill in source:
             self._skills.append(skill)
             self._by_uri[skill.uri] = skill
             key = skill.preferred_label.lower()
@@ -950,3 +956,7 @@ class ESCOIndex:
     def get_by_alt(self, key: str) -> ESCOSkill | None:
         """Public lookup by alternative label (case-insensitive)."""
         return self._by_alt.get(key.lower())
+
+    @property
+    def skills(self) -> list[ESCOSkill]:
+        return list(self._skills)

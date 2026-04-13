@@ -1,14 +1,19 @@
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
+from pathlib import Path
 from time import perf_counter
 from typing import TypeVar
 from uuid import UUID
 
+from ats_checker.core.audit import AuditLogger
+from ats_checker.core.config import Settings, get_settings
 from ats_checker.core.errors import ATSCheckerError
 from ats_checker.core.language_detector import LanguageDetector
 from ats_checker.core.market_profiles import MarketProfileRegistry
 from ats_checker.core.models import (
+    CandidateRecord,
     FileInput,
     JobError,
     JobStage,
@@ -18,7 +23,6 @@ from ats_checker.core.models import (
     ScoreReport,
     ScoringInput,
 )
-from ats_checker.core.audit import AuditLogger
 from ats_checker.core.privacy import redact_for_llm_with_report
 from ats_checker.parsers.europass_detector import EuropassDetector
 from ats_checker.pipeline.jobs import JobManager
@@ -27,8 +31,19 @@ from ats_checker.pipeline.stage2_layout import LayoutAnalysisStage
 from ats_checker.pipeline.stage3_extraction import EntityExtractionStage
 from ats_checker.pipeline.stage4_matching import JDMatchingStage
 from ats_checker.pipeline.stage5_scoring import ScoringStage
+from ats_checker.scoring.ats_profiles import ATSProfileRegistry
+from ats_checker.scoring.ats_simulator import ATSSimulator
+from ats_checker.scoring.engine import ScoringEngine
+from ats_checker.taxonomy import (
+    CrosswalkRepository,
+    ESCOIndex,
+    SkillNormalizer,
+    TaxonomyLoader,
+    UKSOCIndex,
+)
 
 T = TypeVar("T")
+logger = logging.getLogger(__name__)
 
 
 class PipelineOrchestrator:
@@ -39,16 +54,37 @@ class PipelineOrchestrator:
         job_manager: JobManager,
         *,
         audit_logger: AuditLogger | None = None,
+        settings: Settings | None = None,
     ) -> None:
         self.job_manager = job_manager
         self.audit_logger = audit_logger
+        self.settings = settings or get_settings()
+        self.esco_index, self.soc_index, self.crosswalk = self._load_taxonomies()
+        self.skill_normalizer = SkillNormalizer(self.esco_index)
         self.stage1 = FileTriageStage()
         self.stage2 = LayoutAnalysisStage()
         self.stage3 = EntityExtractionStage()
-        self.stage4 = JDMatchingStage()
+        self.stage4 = JDMatchingStage(
+            esco_index=self.esco_index,
+            skill_normalizer=self.skill_normalizer,
+        )
         self.stage5 = ScoringStage()
         self.language_detector = LanguageDetector()
         self.europass_detector = EuropassDetector()
+
+    def _load_taxonomies(
+        self,
+    ) -> tuple[ESCOIndex, UKSOCIndex, CrosswalkRepository]:
+        data_dir = self.settings.taxonomy_data_dir
+        if data_dir is None:
+            return ESCOIndex(), UKSOCIndex(), CrosswalkRepository()
+
+        loader = TaxonomyLoader()
+        try:
+            return loader.load_all(Path(data_dir))
+        except Exception:
+            logger.exception("Failed to load external taxonomy data from %s", data_dir)
+            raise
 
     def simulate(
         self,
@@ -70,9 +106,13 @@ class PipelineOrchestrator:
         )
         stage_timings: dict[str, int] = {}
         current_stage = JobStage.TRIAGE
-        
+
         try:
-            self.job_manager.update_status(job_id, status=JobStatus.PROCESSING, stage=current_stage)
+            self.job_manager.update_status(
+                job_id,
+                status=JobStatus.PROCESSING,
+                stage=current_stage,
+            )
             parse_result = self._run_stage(
                 stage_timings,
                 current_stage,
@@ -100,9 +140,14 @@ class PipelineOrchestrator:
                 current_stage,
                 lambda: self.stage3.run(layout_report),
             )
+            candidate = self._normalize_skills(candidate)
 
             current_stage = JobStage.MATCHING
-            self.job_manager.update_status(job_id, status=JobStatus.PROCESSING, stage=current_stage)
+            self.job_manager.update_status(
+                job_id,
+                status=JobStatus.PROCESSING,
+                stage=current_stage,
+            )
             match_result = self._run_stage(
                 stage_timings,
                 current_stage,
@@ -115,14 +160,10 @@ class PipelineOrchestrator:
                 match_result=match_result,
                 market_context=file_input.market_context,
             )
-            
-            from ats_checker.scoring.ats_simulator import ATSSimulator
-            from ats_checker.scoring.ats_profiles import ATSProfileRegistry
-            from ats_checker.scoring.engine import ScoringEngine
-            
+
             simulator = ATSSimulator(ScoringEngine(), ATSProfileRegistry())
             report = simulator.simulate(scoring_input, vendor_ids=vendor_ids)
-            
+
             self.job_manager.update_status(
                 job_id,
                 status=JobStatus.COMPLETED,
@@ -135,7 +176,7 @@ class PipelineOrchestrator:
                 market_profile=file_input.market_context.profile,
             )
             return report
-            
+
         except ATSCheckerError as exc:
             self.job_manager.update_status(
                 job_id,
@@ -190,7 +231,11 @@ class PipelineOrchestrator:
                     uid, "system", f"CV data received: {filename}"
                 )
 
-            self.job_manager.update_status(job_id, status=JobStatus.PROCESSING, stage=current_stage)
+            self.job_manager.update_status(
+                job_id,
+                status=JobStatus.PROCESSING,
+                stage=current_stage,
+            )
             parse_result = self._run_stage(
                 stage_timings,
                 current_stage,
@@ -211,7 +256,11 @@ class PipelineOrchestrator:
             )
 
             current_stage = JobStage.LAYOUT
-            self.job_manager.update_status(job_id, status=JobStatus.PROCESSING, stage=current_stage)
+            self.job_manager.update_status(
+                job_id,
+                status=JobStatus.PROCESSING,
+                stage=current_stage,
+            )
             layout_report = self._run_stage(
                 stage_timings,
                 current_stage,
@@ -219,12 +268,17 @@ class PipelineOrchestrator:
             )
 
             current_stage = JobStage.EXTRACTION
-            self.job_manager.update_status(job_id, status=JobStatus.PROCESSING, stage=current_stage)
+            self.job_manager.update_status(
+                job_id,
+                status=JobStatus.PROCESSING,
+                stage=current_stage,
+            )
             candidate = self._run_stage(
                 stage_timings,
                 current_stage,
                 lambda: self.stage3.run(layout_report),
             )
+            candidate = self._normalize_skills(candidate)
 
             if self.audit_logger is not None:
                 text = (
@@ -241,7 +295,11 @@ class PipelineOrchestrator:
                 )
 
             current_stage = JobStage.MATCHING
-            self.job_manager.update_status(job_id, status=JobStatus.PROCESSING, stage=current_stage)
+            self.job_manager.update_status(
+                job_id,
+                status=JobStatus.PROCESSING,
+                stage=current_stage,
+            )
             match_result = self._run_stage(
                 stage_timings,
                 current_stage,
@@ -262,12 +320,6 @@ class PipelineOrchestrator:
                 current_stage,
                 lambda: self.stage5.run(scoring_input),
             )
-
-            # Store the scoring_input on the job temporarily to allow simulation 
-            # if needed, or we can just mock it out.
-            # But the orchestrator shouldn't be altered unless needed.
-            # Actually, I can just add method `simulate` to orchestrator that duplicates `run` but returns `ATSSimulationReport`.
-
 
             self.job_manager.update_status(
                 job_id,
@@ -292,8 +344,6 @@ class PipelineOrchestrator:
             return score_report
         except ATSCheckerError as exc:
             self.job_manager.update_status(
-
-
                 job_id,
                 status=JobStatus.FAILED,
                 error=JobError(
@@ -368,3 +418,16 @@ class PipelineOrchestrator:
             return operation()
         finally:
             stage_timings[stage.value] = max(1, int((perf_counter() - start) * 1000))
+
+    def _normalize_skills(self, candidate: CandidateRecord) -> CandidateRecord:
+        if not candidate.skills:
+            return candidate
+
+        normalized = self.skill_normalizer.normalize_batch(
+            [skill.name for skill in candidate.skills]
+        )
+        candidate.skills = [
+            normalized_skill.model_copy(update={"proficiency": original.proficiency})
+            for original, normalized_skill in zip(candidate.skills, normalized, strict=False)
+        ]
+        return candidate

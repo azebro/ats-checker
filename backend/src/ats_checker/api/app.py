@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from time import perf_counter
-from collections.abc import Awaitable, Callable
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -25,16 +25,16 @@ from fastapi.responses import JSONResponse
 
 from ats_checker.api.middleware import RateLimitMiddleware, RequestTimingMiddleware
 from ats_checker.api.versioning import API_VERSION, get_api_info
+from ats_checker.core.audit import AuditLogger
 from ats_checker.core.cache import default_llm_response_cache
 from ats_checker.core.config import get_settings
+from ats_checker.core.data_manager import DataManager
 from ats_checker.core.errors import (
     ATSCheckerError,
     FileValidationError,
     JobNotFoundError,
     ParsingError,
 )
-from ats_checker.core.audit import AuditLogger
-from ats_checker.core.data_manager import DataManager
 from ats_checker.core.market_profiles import MarketProfileRegistry
 from ats_checker.core.models import (
     FileFormat,
@@ -43,6 +43,7 @@ from ats_checker.core.models import (
     ValidationJob,
 )
 from ats_checker.parsers.base import check_docx_safety, detect_file_format
+from ats_checker.persistence.sql_job_manager import SQLJobManager
 from ats_checker.pipeline.jobs import JobManager
 from ats_checker.pipeline.orchestrator import PipelineOrchestrator
 from ats_checker.pipeline.stage1_triage import MAX_FILE_SIZE_BYTES, FileTriageStage
@@ -70,7 +71,17 @@ app.add_middleware(
 app.add_middleware(RequestTimingMiddleware)
 app.add_middleware(RateLimitMiddleware, requests_per_minute=600, burst_limit=50)
 
-job_manager = JobManager()
+
+def _create_job_manager() -> JobManager:
+    if settings.sql_server_fqdn:
+        logger.info("Using Azure SQL-backed job manager")
+        return SQLJobManager()
+
+    logger.info("Using in-memory job manager")
+    return JobManager()
+
+
+job_manager = _create_job_manager()
 audit_logger = AuditLogger()
 data_manager = DataManager(job_manager, audit_logger)
 orchestrator = PipelineOrchestrator(job_manager, audit_logger=audit_logger)
@@ -321,7 +332,9 @@ async def ready() -> dict[str, object]:
 
 @app.get("/api/v1/profiles")
 async def list_market_profiles() -> dict[str, object]:
-    profiles = [profile.model_dump(mode="json") for profile in MarketProfileRegistry.list_profiles()]
+    profiles = [
+        profile.model_dump(mode="json") for profile in MarketProfileRegistry.list_profiles()
+    ]
     return {"profiles": profiles}
 
 
@@ -479,7 +492,6 @@ async def validate_cover_letter(
             # Candidate is not persisted on ScoreReport; skip consistency for API
             pass
 
-    from dataclasses import asdict
 
     result = validator.validate(cl_text, candidate=candidate, parsed_jd=parsed_jd)
     return {

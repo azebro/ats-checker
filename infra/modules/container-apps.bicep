@@ -253,6 +253,10 @@ resource workerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
               value: environment
             }
             {
+              name: 'WORKER_MODE'
+              value: 'true'
+            }
+            {
               name: 'APP_INSIGHTS_CONNECTION_STRING'
               value: appInsightsConnectionString
             }

@@ -21,8 +21,19 @@ class ApiError extends Error {
   }
 }
 
+function resolveUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) {
+    return path;
+  }
+
+  const base =
+    API_BASE || (typeof window !== "undefined" ? window.location.origin : "http://localhost");
+
+  return new URL(path, base).toString();
+}
+
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(resolveUrl(path), {
     ...init,
     headers: {
       Accept: "application/json",

@@ -6,12 +6,13 @@ from ats_checker.core.models import (
     CandidateRecord,
     ContactInfo,
     ParsedJD,
-    Preferences,
     Requirements,
     Skill,
     WorkEntry,
 )
-from ats_checker.scoring.cover_letter import CoverLetterCheck, CoverLetterScore, CoverLetterValidator
+from ats_checker.scoring.cover_letter import (
+    CoverLetterValidator,
+)
 
 pytestmark = pytest.mark.unit
 

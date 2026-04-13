@@ -18,7 +18,10 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.13"
-  IMAGE_NAME: ats-checker
+  API_IMAGE_NAME: ats-api
+  WORKER_IMAGE_NAME: ats-worker
+  API_CONTAINER_APP_NAME: ats-api-test
+  WORKER_CONTAINER_APP_NAME: ats-worker-test
 
 jobs:
   deploy:
@@ -34,11 +37,19 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: Log in to ACR
         run: az acr login --name ${{ vars.ACR_NAME }}
-      - name: Deploy to Container Apps
+      - name: Deploy API Container App
         uses: azure/container-apps-deploy-action@v1
         with:
-          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.event.inputs.image_tag || 'latest' }}
-          containerAppName: ${{ vars.CONTAINER_APP_NAME }}
+          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.API_IMAGE_NAME }}:${{ github.event.inputs.image_tag || 'latest' }}
+          containerAppName: ${{ env.API_CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
+          resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+          disableTelemetry: true
+      - name: Deploy Worker Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          imageToDeploy: ${{ vars.ACR_LOGIN_SERVER }}/${{ env.WORKER_IMAGE_NAME }}:${{ github.event.inputs.image_tag || 'latest' }}
+          containerAppName: ${{ env.WORKER_CONTAINER_APP_NAME }}
           containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
           resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
           disableTelemetry: true

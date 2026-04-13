@@ -22,6 +22,8 @@ from ats_checker.matchers.combined_matcher import CombinedMatcher
 from ats_checker.matchers.fuzzy_matcher import FuzzyMatcher
 from ats_checker.matchers.keyword_matcher import KeywordMatcher
 from ats_checker.matchers.semantic_matcher import SemanticMatcher
+from ats_checker.pipeline.jobs import JobManager
+from ats_checker.pipeline.orchestrator import PipelineOrchestrator
 from ats_checker.pipeline.stage4_matching import JDMatchingStage
 from ats_checker.taxonomy import ESCOIndex
 
@@ -124,6 +126,84 @@ def test_fuzzy_matcher_respects_threshold_boundaries() -> None:
 
     assert permissive.missing_required == []
     assert strict.missing_required == ["JavaScript"]
+
+
+def test_orchestrator_normalizes_candidate_skills() -> None:
+    orchestrator = PipelineOrchestrator(JobManager())
+    candidate = make_candidate(skills=[])
+    candidate.skills = [
+        Skill(name="K8s", proficiency="advanced"),
+        Skill(name="Python"),
+    ]
+
+    normalized = orchestrator._normalize_skills(candidate)
+
+    assert normalized.skills[0].canonical_name == "Kubernetes"
+    assert normalized.skills[0].esco_uri == "http://data.europa.eu/esco/skill/kubernetes"
+    assert normalized.skills[0].category == "IT"
+    assert normalized.skills[0].proficiency == "advanced"
+    assert normalized.skills[1].canonical_name == "Python"
+
+
+def test_jd_matching_stage_normalizes_jd_skills_before_matching() -> None:
+    stage = JDMatchingStage()
+    candidate = make_candidate(skills=["Kubernetes", "JavaScript"])
+
+    result = stage.process(candidate, "Required: K8s\nPreferred: JS")
+
+    assert result is not None
+    assert result.missing_required == []
+    assert result.missing_preferred == []
+    assert {match.skill for match in result.skill_matches} == {"Kubernetes", "JavaScript"}
+
+
+def test_keyword_matcher_prefers_canonical_name_for_esco_mapped_skills() -> None:
+    candidate = make_candidate(skills=[])
+    candidate.skills = [
+        Skill(
+            name="K8s",
+            canonical_name="Kubernetes",
+            esco_uri="http://data.europa.eu/esco/skill/kubernetes",
+        )
+    ]
+
+    result = KeywordMatcher().match(candidate, make_jd(required=["Kubernetes"]))
+
+    assert result.missing_required == []
+    assert result.skill_matches[0].match_type == "exact"
+    assert result.skill_matches[0].cv_location == "skills"
+
+
+def test_fuzzy_matcher_prefers_canonical_name_for_esco_mapped_skills() -> None:
+    matcher = FuzzyMatcher(threshold=0.8, esco_index=ESCOIndex())
+    candidate = make_candidate(skills=[])
+    candidate.skills = [
+        Skill(
+            name="K8s",
+            canonical_name="Kubernetes",
+            esco_uri="http://data.europa.eu/esco/skill/kubernetes",
+        )
+    ]
+
+    location, score, matched_term = matcher._search_cv(candidate, {"Kubernetes"})
+
+    assert location == "skills"
+    assert score == 1.0
+    assert matched_term == "Kubernetes"
+
+
+def test_semantic_matcher_prefers_canonical_name_for_esco_mapped_skills() -> None:
+    candidate = make_candidate(skills=[])
+    candidate.skills = [
+        Skill(
+            name="K8s",
+            canonical_name="Kubernetes",
+            esco_uri="http://data.europa.eu/esco/skill/kubernetes",
+        )
+    ]
+
+    assert ("skills", "Kubernetes") in SemanticMatcher._build_cv_segments(candidate)
+    assert ("skills", "K8s") not in SemanticMatcher._build_cv_segments(candidate)
 
 
 def test_semantic_matcher_returns_related_concept_matches() -> None:

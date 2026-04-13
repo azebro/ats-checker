@@ -135,22 +135,28 @@ _SEED_MAPPINGS: list[dict[str, object]] = [
 class CrosswalkRepository:
     """Bidirectional ESCO ↔ UK SOC mapping repository."""
 
-    def __init__(self) -> None:
+    def __init__(self, mappings: list[CrosswalkMapping] | None = None) -> None:
         self._mappings: list[CrosswalkMapping] = []
         self._by_soc: dict[str, list[CrosswalkMapping]] = {}
         self._by_esco: dict[str, list[CrosswalkMapping]] = {}
-        self._load_seed()
+        self._load(mappings)
 
-    def _load_seed(self) -> None:
-        for entry in _SEED_MAPPINGS:
-            mapping = CrosswalkMapping(
-                soc_code=str(entry["soc"]),
-                esco_uri=str(entry["esco"]),
-                relation_type=str(entry["rel"]),
-                confidence=float(entry["conf"]),  # type: ignore[arg-type]
-                provenance=str(entry["prov"]),
-                reviewer_status=str(entry["status"]),
-            )
+    def _load(self, mappings: list[CrosswalkMapping] | None) -> None:
+        if mappings is None:
+            source = [
+                CrosswalkMapping(
+                    soc_code=str(entry["soc"]),
+                    esco_uri=str(entry["esco"]),
+                    relation_type=str(entry["rel"]),
+                    confidence=float(entry["conf"]),  # type: ignore[arg-type]
+                    provenance=str(entry["prov"]),
+                    reviewer_status=str(entry["status"]),
+                )
+                for entry in _SEED_MAPPINGS
+            ]
+        else:
+            source = mappings
+        for mapping in source:
             self._mappings.append(mapping)
             if mapping.soc_code not in self._by_soc:
                 self._by_soc[mapping.soc_code] = []
@@ -169,3 +175,7 @@ class CrosswalkRepository:
         self, min_confidence: float,
     ) -> list[CrosswalkMapping]:
         return [m for m in self._mappings if m.confidence >= min_confidence]
+
+    @property
+    def mappings(self) -> list[CrosswalkMapping]:
+        return list(self._mappings)

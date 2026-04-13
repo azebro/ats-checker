@@ -1,0 +1,564 @@
+uri,preferred_label,alt_labels,category,description
+http://data.europa.eu/esco/skill/account-management,Account management,,Business,Apply Account management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/accounts-payable,Accounts payable,,Business,Apply Accounts payable to manage business performance and delivery.
+http://data.europa.eu/esco/skill/accounts-receivable,Accounts receivable,,Business,Apply Accounts receivable to manage business performance and delivery.
+http://data.europa.eu/esco/skill/bid-writing,Bid writing,,Business,Apply Bid writing to manage business performance and delivery.
+http://data.europa.eu/esco/skill/board-reporting,Board reporting,,Business,Apply Board reporting to manage business performance and delivery.
+http://data.europa.eu/esco/skill/bookkeeping,Bookkeeping,,Business,Apply Bookkeeping to manage business performance and delivery.
+http://data.europa.eu/esco/skill/brand-management,Brand management,,Business,Apply Brand management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/budget-management,Budget management,,Business,Apply Budget management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/budgeting,budgeting,budget management|financial planning,Business,Plan and manage budgets.
+http://data.europa.eu/esco/skill/business-analysis,business analysis,BA|requirements gathering|business requirements,Business,Analyse business requirements.
+http://data.europa.eu/esco/skill/business-development,Business development,,Business,Apply Business development to manage business performance and delivery.
+http://data.europa.eu/esco/skill/cash-flow-management,Cash flow management,,Business,Apply Cash flow management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/change-management,change management,organisational change|transformation management,Business,Manage organisational change.
+http://data.europa.eu/esco/skill/client-onboarding,Client onboarding,,Business,Apply Client onboarding to manage business performance and delivery.
+http://data.europa.eu/esco/skill/commercial-awareness,Commercial awareness,,Business,Apply Commercial awareness to manage business performance and delivery.
+http://data.europa.eu/esco/skill/communication,communication skills,presentation skills|verbal communication|written communication,Business,Communicate effectively.
+http://data.europa.eu/esco/skill/compensation-and-benefits,Compensation and benefits,,Business,Apply Compensation and benefits to manage business performance and delivery.
+http://data.europa.eu/esco/skill/competitive-analysis,Competitive analysis,,Business,Apply Competitive analysis to manage business performance and delivery.
+http://data.europa.eu/esco/skill/contract-negotiation,Contract negotiation,,Business,Apply Contract negotiation to manage business performance and delivery.
+http://data.europa.eu/esco/skill/cost-control,Cost control,,Business,Apply Cost control to manage business performance and delivery.
+http://data.europa.eu/esco/skill/crm,CRM systems,customer relationship management|Salesforce|CRM software,Business,Use CRM systems for customer management.
+http://data.europa.eu/esco/skill/customer-relationship-management,Customer relationship management,,Business,Apply Customer relationship management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/customer-service,customer service,client relations|customer support,Business,Provide customer service.
+http://data.europa.eu/esco/skill/customer-success,Customer success,,Business,Apply Customer success to manage business performance and delivery.
+http://data.europa.eu/esco/skill/data-storytelling,Data storytelling,,Business,Apply Data storytelling to manage business performance and delivery.
+http://data.europa.eu/esco/skill/demand-planning,Demand planning,,Business,Apply Demand planning to manage business performance and delivery.
+http://data.europa.eu/esco/skill/digital-marketing,Digital marketing,,Business,Apply Digital marketing to manage business performance and delivery.
+http://data.europa.eu/esco/skill/email-marketing,Email marketing,,Business,Apply Email marketing to manage business performance and delivery.
+http://data.europa.eu/esco/skill/employee-relations,Employee relations,,Business,Apply Employee relations to manage business performance and delivery.
+http://data.europa.eu/esco/skill/erp,ERP systems,SAP|enterprise resource planning|Oracle ERP,Business,Use ERP systems.
+http://data.europa.eu/esco/skill/external-audit,External audit,,Business,Apply External audit to manage business performance and delivery.
+http://data.europa.eu/esco/skill/financial-accounting,financial accounting,accounting|bookkeeping|financial reporting,Business,Prepare and analyse financial accounts.
+http://data.europa.eu/esco/skill/financial-analysis,Financial analysis,,Business,Apply Financial analysis to manage business performance and delivery.
+http://data.europa.eu/esco/skill/forecasting,Forecasting,,Business,Apply Forecasting to manage business performance and delivery.
+http://data.europa.eu/esco/skill/gdpr,GDPR compliance,data protection|privacy regulation,Business,Ensure GDPR and data protection compliance.
+http://data.europa.eu/esco/skill/go-to-market-strategy,Go-to-market strategy,,Business,Apply Go-to-market strategy to manage business performance and delivery.
+http://data.europa.eu/esco/skill/governance,Governance,,Business,Apply Governance to manage business performance and delivery.
+http://data.europa.eu/esco/skill/human-resources,Human resources,HR,Business,Apply Human resources to manage business performance and delivery.
+http://data.europa.eu/esco/skill/internal-audit,Internal audit,,Business,Apply Internal audit to manage business performance and delivery.
+http://data.europa.eu/esco/skill/inventory-management,Inventory management,,Business,Apply Inventory management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/kpi-reporting,KPI reporting,,Business,Apply KPI reporting to manage business performance and delivery.
+http://data.europa.eu/esco/skill/leadership,leadership,team leadership|people management,Business,Lead and motivate teams.
+http://data.europa.eu/esco/skill/lean-management,Lean management,,Business,Apply Lean management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/learning-and-development,Learning and development,,Business,Apply Learning and development to manage business performance and delivery.
+http://data.europa.eu/esco/skill/logistics-planning,Logistics planning,,Business,Apply Logistics planning to manage business performance and delivery.
+http://data.europa.eu/esco/skill/management-accounting,Management accounting,,Business,Apply Management accounting to manage business performance and delivery.
+http://data.europa.eu/esco/skill/market-research,Market research,,Business,Apply Market research to manage business performance and delivery.
+http://data.europa.eu/esco/skill/marketing,marketing,digital marketing|marketing strategy,Business,Plan and execute marketing activities.
+http://data.europa.eu/esco/skill/marketing-strategy,Marketing strategy,,Business,Apply Marketing strategy to manage business performance and delivery.
+http://data.europa.eu/esco/skill/excel,Microsoft Excel,Excel|spreadsheets|advanced Excel,Business,Use Microsoft Excel for analysis.
+http://data.europa.eu/esco/skill/negotiation,negotiation,negotiate contracts|deal negotiation,Business,Negotiate agreements and contracts.
+http://data.europa.eu/esco/skill/operations-management,Operations management,,Business,Apply Operations management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/payroll-administration,Payroll administration,,Business,Apply Payroll administration to manage business performance and delivery.
+http://data.europa.eu/esco/skill/performance-management,Performance management,,Business,Apply Performance management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/pmo-governance,PMO governance,,Business,Apply PMO governance to manage business performance and delivery.
+http://data.europa.eu/esco/skill/portfolio-management,Portfolio management,,Business,Apply Portfolio management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/presentation,presentation skills,PowerPoint|public speaking|presenting,Business,Deliver effective presentations.
+http://data.europa.eu/esco/skill/prince2,PRINCE2,PRINCE2 methodology|PRINCE2 practitioner,Business,Apply PRINCE2 project management methodology.
+http://data.europa.eu/esco/skill/problem-solving,problem solving,analytical thinking|critical thinking,Business,Solve complex problems.
+http://data.europa.eu/esco/skill/process-improvement,Process improvement,,Business,Apply Process improvement to manage business performance and delivery.
+http://data.europa.eu/esco/skill/process-mapping,Process mapping,,Business,Apply Process mapping to manage business performance and delivery.
+http://data.europa.eu/esco/skill/procurement,procurement,purchasing|supply chain management,Business,Manage procurement processes.
+http://data.europa.eu/esco/skill/product-marketing,Product marketing,,Business,Apply Product marketing to manage business performance and delivery.
+http://data.europa.eu/esco/skill/programme-management,Programme management,,Business,Apply Programme management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/project-management,project management,PM|project coordination,Business,Manage projects to deliver outcomes.
+http://data.europa.eu/esco/skill/proposal-management,Proposal management,,Business,Apply Proposal management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/public-speaking,Public speaking,,Business,Apply Public speaking to manage business performance and delivery.
+http://data.europa.eu/esco/skill/recruitment,recruitment,talent acquisition|hiring,Business,Recruit and select candidates.
+http://data.europa.eu/esco/skill/compliance,regulatory compliance,compliance|regulatory affairs,Business,Apply Compliance to manage business performance and delivery.
+http://data.europa.eu/esco/skill/requirements-gathering,Requirements gathering,,Business,Apply Requirements gathering to manage business performance and delivery.
+http://data.europa.eu/esco/skill/risk-management,risk management,risk assessment|risk analysis,Business,Identify and mitigate risks.
+http://data.europa.eu/esco/skill/sales,sales,selling|business development|B2B sales,Business,Sell products or services.
+http://data.europa.eu/esco/skill/sales-forecasting,Sales forecasting,,Business,Apply Sales forecasting to manage business performance and delivery.
+http://data.europa.eu/esco/skill/sales-operations,Sales operations,,Business,Apply Sales operations to manage business performance and delivery.
+http://data.europa.eu/esco/skill/six-sigma,Six Sigma,Lean Six Sigma|process improvement,Business,Apply Six Sigma quality methodology.
+http://data.europa.eu/esco/skill/social-media-marketing,Social media marketing,,Business,Apply Social media marketing to manage business performance and delivery.
+http://data.europa.eu/esco/skill/stakeholder-engagement,Stakeholder engagement,,Business,Apply Stakeholder engagement to manage business performance and delivery.
+http://data.europa.eu/esco/skill/stakeholder-management,stakeholder management,stakeholder engagement|stakeholder relations,Business,Manage relationships with stakeholders.
+http://data.europa.eu/esco/skill/strategic-planning,strategic planning,strategy development|business strategy,Business,Develop strategic plans for organisations.
+http://data.europa.eu/esco/skill/supplier-management,Supplier management,,Business,Apply Supplier management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/supply-chain,supply chain management,logistics|supply chain,Business,Manage supply chains and logistics.
+http://data.europa.eu/esco/skill/talent-acquisition,Talent acquisition,,Business,Apply Talent acquisition to manage business performance and delivery.
+http://data.europa.eu/esco/skill/tax-compliance,Tax compliance,,Business,Apply Tax compliance to manage business performance and delivery.
+http://data.europa.eu/esco/skill/teamwork,teamwork,collaboration|team working|cooperative work,Business,Work effectively in teams.
+http://data.europa.eu/esco/skill/time-management,time management,prioritisation|task management,Business,Manage time effectively.
+http://data.europa.eu/esco/skill/vendor-management,Vendor management,,Business,Apply Vendor management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/warehouse-management,Warehouse management,,Business,Apply Warehouse management to manage business performance and delivery.
+http://data.europa.eu/esco/skill/workforce-planning,Workforce planning,,Business,Apply Workforce planning to manage business performance and delivery.
+http://data.europa.eu/esco/skill/air-conditioning-maintenance,Air conditioning maintenance,,Construction,"Apply Air conditioning maintenance in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/auto-electrics,Auto electrics,,Construction,"Apply Auto electrics in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/bricklaying,Bricklaying,,Construction,"Apply Bricklaying in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/building-inspection,Building inspection,,Construction,"Apply Building inspection in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/building-services-maintenance,Building services maintenance,,Construction,"Apply Building services maintenance in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/carpentry,Carpentry,,Construction,"Apply Carpentry in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/cnc-machining,CNC machining,,Construction,"Apply CNC machining in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/coshh-compliance,COSHH compliance,,Construction,"Apply COSHH compliance in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/drainage-systems,Drainage systems,,Construction,"Apply Drainage systems in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/electrical-installation,Electrical installation,,Construction,"Apply Electrical installation in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/fabrication,Fabrication,,Construction,"Apply Fabrication in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/facilities-maintenance,Facilities maintenance,,Construction,"Apply Facilities maintenance in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/fire-safety-systems,Fire safety systems,,Construction,"Apply Fire safety systems in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/forklift-operation,Forklift operation,,Construction,"Apply Forklift operation in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/grounds-maintenance,Grounds maintenance,,Construction,"Apply Grounds maintenance in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/groundworks,Groundworks,,Construction,"Apply Groundworks in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/heating-and-ventilation,Heating and ventilation,HVAC,Construction,"Apply Heating and ventilation in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/joinery,Joinery,,Construction,"Apply Joinery in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/landscaping,Landscaping,,Construction,"Apply Landscaping in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/machining,Machining,,Construction,"Apply Machining in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/manual-handling,Manual handling,,Construction,"Apply Manual handling in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/masonry,Masonry,,Construction,"Apply Masonry in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/painting-and-decorating,Painting and decorating,,Construction,"Apply Painting and decorating in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/pat-testing,PAT testing,,Construction,"Apply PAT testing in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/pipefitting,Pipefitting,,Construction,"Apply Pipefitting in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/plastering,Plastering,,Construction,"Apply Plastering in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/plumbing,Plumbing,,Construction,"Apply Plumbing in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/quantity-take-offs,Quantity take-offs,,Construction,"Apply Quantity take-offs in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/refrigeration-systems,Refrigeration systems,,Construction,"Apply Refrigeration systems in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/risk-assessments,Risk assessments,,Construction,"Apply Risk assessments in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/roofing,Roofing,,Construction,"Apply Roofing in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/scaffolding,Scaffolding,,Construction,"Apply Scaffolding in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/site-management,Site management,,Construction,"Apply Site management in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/site-supervision,Site supervision,,Construction,"Apply Site supervision in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/stock-control,Stock control,,Construction,"Apply Stock control in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/stores-management,Stores management,,Construction,"Apply Stores management in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/tiling,Tiling,,Construction,"Apply Tiling in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/vehicle-maintenance,Vehicle maintenance,,Construction,"Apply Vehicle maintenance in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/welding,Welding,,Construction,"Apply Welding in construction, surveying or skilled trades."
+http://data.europa.eu/esco/skill/3d-modelling,3D modelling,,Creative,"Apply 3D modelling in design, media or content production."
+http://data.europa.eu/esco/skill/adobe-illustrator,Adobe Illustrator,,Creative,"Apply Adobe Illustrator in design, media or content production."
+http://data.europa.eu/esco/skill/adobe-indesign,Adobe InDesign,,Creative,"Apply Adobe InDesign in design, media or content production."
+http://data.europa.eu/esco/skill/adobe-photoshop,Adobe Photoshop,,Creative,"Apply Adobe Photoshop in design, media or content production."
+http://data.europa.eu/esco/skill/adobe-premiere-pro,Adobe Premiere Pro,,Creative,"Apply Adobe Premiere Pro in design, media or content production."
+http://data.europa.eu/esco/skill/after-effects,After Effects,,Creative,"Apply After Effects in design, media or content production."
+http://data.europa.eu/esco/skill/animation,Animation,,Creative,"Apply Animation in design, media or content production."
+http://data.europa.eu/esco/skill/art-direction,Art direction,,Creative,"Apply Art direction in design, media or content production."
+http://data.europa.eu/esco/skill/audio-editing,Audio editing,,Creative,"Apply Audio editing in design, media or content production."
+http://data.europa.eu/esco/skill/brand-identity-design,Brand identity design,,Creative,"Apply Brand identity design in design, media or content production."
+http://data.europa.eu/esco/skill/content-creation,Content creation,,Creative,"Apply Content creation in design, media or content production."
+http://data.europa.eu/esco/skill/content-strategy,Content strategy,,Creative,"Apply Content strategy in design, media or content production."
+http://data.europa.eu/esco/skill/copywriting,Copywriting,,Creative,"Apply Copywriting in design, media or content production."
+http://data.europa.eu/esco/skill/creative-direction,Creative direction,,Creative,"Apply Creative direction in design, media or content production."
+http://data.europa.eu/esco/skill/design-systems,Design systems,,Creative,"Apply Design systems in design, media or content production."
+http://data.europa.eu/esco/skill/editorial-planning,Editorial planning,,Creative,"Apply Editorial planning in design, media or content production."
+http://data.europa.eu/esco/skill/figma,Figma,,Creative,"Apply Figma in design, media or content production."
+http://data.europa.eu/esco/skill/graphic-design,Graphic design,,Creative,"Apply Graphic design in design, media or content production."
+http://data.europa.eu/esco/skill/illustration,Illustration,,Creative,"Apply Illustration in design, media or content production."
+http://data.europa.eu/esco/skill/motion-graphics,Motion graphics,,Creative,"Apply Motion graphics in design, media or content production."
+http://data.europa.eu/esco/skill/photo-retouching,Photo retouching,,Creative,"Apply Photo retouching in design, media or content production."
+http://data.europa.eu/esco/skill/photography,Photography,,Creative,"Apply Photography in design, media or content production."
+http://data.europa.eu/esco/skill/podcast-production,Podcast production,,Creative,"Apply Podcast production in design, media or content production."
+http://data.europa.eu/esco/skill/presentation-design,Presentation design,,Creative,"Apply Presentation design in design, media or content production."
+http://data.europa.eu/esco/skill/proofreading,Proofreading,,Creative,"Apply Proofreading in design, media or content production."
+http://data.europa.eu/esco/skill/prototyping,Prototyping,,Creative,"Apply Prototyping in design, media or content production."
+http://data.europa.eu/esco/skill/seo-copywriting,SEO copywriting,,Creative,"Apply SEO copywriting in design, media or content production."
+http://data.europa.eu/esco/skill/sketch,Sketch,,Creative,"Apply Sketch in design, media or content production."
+http://data.europa.eu/esco/skill/social-media-content,Social media content,,Creative,"Apply Social media content in design, media or content production."
+http://data.europa.eu/esco/skill/storyboarding,Storyboarding,,Creative,"Apply Storyboarding in design, media or content production."
+http://data.europa.eu/esco/skill/typography,Typography,,Creative,"Apply Typography in design, media or content production."
+http://data.europa.eu/esco/skill/user-research,User research,,Creative,"Apply User research in design, media or content production."
+http://data.europa.eu/esco/skill/video-editing,Video editing,,Creative,"Apply Video editing in design, media or content production."
+http://data.europa.eu/esco/skill/web-content-management,Web content management,,Creative,"Apply Web content management in design, media or content production."
+http://data.europa.eu/esco/skill/wireframing,Wireframing,,Creative,"Apply Wireframing in design, media or content production."
+http://data.europa.eu/esco/skill/research,academic research,research methodology|scientific research,Cross-domain,Demonstrate Research across workplace settings.
+http://data.europa.eu/esco/skill/adaptability,adaptability,flexibility|resilience,Cross-domain,Adapt to changing circumstances.
+http://data.europa.eu/esco/skill/arabic-language-proficiency,Arabic language proficiency,,Cross-domain,Demonstrate Arabic language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/attention-to-detail,Attention to detail,,Cross-domain,Demonstrate Attention to detail across workplace settings.
+http://data.europa.eu/esco/skill/cefr-language-assessment,CEFR language assessment,,Cross-domain,Demonstrate CEFR language assessment across workplace settings.
+http://data.europa.eu/esco/skill/coaching,Coaching,,Cross-domain,Demonstrate Coaching across workplace settings.
+http://data.europa.eu/esco/skill/collaboration,Collaboration,,Cross-domain,Demonstrate Collaboration across workplace settings.
+http://data.europa.eu/esco/skill/conflict-resolution,conflict resolution,mediation|dispute resolution,Cross-domain,Resolve conflicts and disputes.
+http://data.europa.eu/esco/skill/creativity,creativity,creative thinking|innovation,Cross-domain,Apply creative thinking.
+http://data.europa.eu/esco/skill/critical-thinking,Critical thinking,,Cross-domain,Demonstrate Critical thinking across workplace settings.
+http://data.europa.eu/esco/skill/customer-empathy,Customer empathy,,Cross-domain,Demonstrate Customer empathy across workplace settings.
+http://data.europa.eu/esco/skill/data-entry,data entry,data input|typing,Cross-domain,Enter data accurately into systems.
+http://data.europa.eu/esco/skill/decision-making,decision making,judgement|decision-making skills,Cross-domain,Make effective decisions.
+http://data.europa.eu/esco/skill/documentation,Documentation,,Cross-domain,Demonstrate Documentation across workplace settings.
+http://data.europa.eu/esco/skill/dutch-language-proficiency,Dutch language proficiency,,Cross-domain,Demonstrate Dutch language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/english-language-proficiency,English language proficiency,,Cross-domain,Demonstrate English language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/event-management,event management,event planning|event organisation,Cross-domain,Plan and organise events.
+http://data.europa.eu/esco/skill/facilitation,Facilitation,,Cross-domain,Demonstrate Facilitation across workplace settings.
+http://data.europa.eu/esco/skill/foreign-languages,foreign languages,multilingual|language proficiency,Cross-domain,Use foreign languages professionally.
+http://data.europa.eu/esco/skill/french-language-proficiency,French language proficiency,,Cross-domain,Demonstrate French language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/german-language-proficiency,German language proficiency,,Cross-domain,Demonstrate German language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/interpersonal-skills,Interpersonal skills,,Cross-domain,Demonstrate Interpersonal skills across workplace settings.
+http://data.europa.eu/esco/skill/italian-language-proficiency,Italian language proficiency,,Cross-domain,Demonstrate Italian language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/mandarin-language-proficiency,Mandarin language proficiency,,Cross-domain,Demonstrate Mandarin language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/office-administration,office administration,admin|administration|office management,Cross-domain,Manage office operations.
+http://data.europa.eu/esco/skill/polish-language-proficiency,Polish language proficiency,,Cross-domain,Demonstrate Polish language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/presentation-delivery,Presentation delivery,,Cross-domain,Demonstrate Presentation delivery across workplace settings.
+http://data.europa.eu/esco/skill/prioritisation,Prioritisation,,Cross-domain,Demonstrate Prioritisation across workplace settings.
+http://data.europa.eu/esco/skill/report-writing,report writing,business writing|writing reports,Cross-domain,Write professional reports.
+http://data.europa.eu/esco/skill/resilience,Resilience,,Cross-domain,Demonstrate Resilience across workplace settings.
+http://data.europa.eu/esco/skill/spanish-language-proficiency,Spanish language proficiency,,Cross-domain,Demonstrate Spanish language proficiency across workplace settings.
+http://data.europa.eu/esco/skill/technical-writing,technical writing,documentation|technical documentation,Cross-domain,Write technical documents.
+http://data.europa.eu/esco/skill/verbal-communication,Verbal communication,,Cross-domain,Demonstrate Verbal communication across workplace settings.
+http://data.europa.eu/esco/skill/written-communication,Written communication,,Cross-domain,Demonstrate Written communication across workplace settings.
+http://data.europa.eu/esco/skill/a-level-teaching,A-level teaching,,Education,Apply A-level teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/academic-advising,Academic advising,,Education,Apply Academic advising in teaching and learning environments.
+http://data.europa.eu/esco/skill/assessment,assessment and evaluation,student assessment|grading|evaluation,Education,Assess and evaluate learner progress.
+http://data.europa.eu/esco/skill/assessment-design,Assessment design,,Education,Apply Assessment design in teaching and learning environments.
+http://data.europa.eu/esco/skill/behaviour-management,Behaviour management,,Education,Apply Behaviour management in teaching and learning environments.
+http://data.europa.eu/esco/skill/blackboard-lms,Blackboard LMS,,Education,Apply Blackboard LMS in teaching and learning environments.
+http://data.europa.eu/esco/skill/blended-learning,Blended learning,,Education,Apply Blended learning in teaching and learning environments.
+http://data.europa.eu/esco/skill/classroom-management,Classroom management,,Education,Apply Classroom management in teaching and learning environments.
+http://data.europa.eu/esco/skill/curriculum-development,curriculum development,course design|syllabus development,Education,Develop educational curricula.
+http://data.europa.eu/esco/skill/curriculum-planning,Curriculum planning,,Education,Apply Curriculum planning in teaching and learning environments.
+http://data.europa.eu/esco/skill/differentiated-instruction,Differentiated instruction,,Education,Apply Differentiated instruction in teaching and learning environments.
+http://data.europa.eu/esco/skill/elearning,e-learning,online learning|digital learning|LMS,Education,Develop and deliver e-learning content.
+http://data.europa.eu/esco/skill/eal-support,EAL support,,Education,Apply EAL support in teaching and learning environments.
+http://data.europa.eu/esco/skill/early-years-education,Early years education,,Education,Apply Early years education in teaching and learning environments.
+http://data.europa.eu/esco/skill/educational-leadership,Educational leadership,,Education,Apply Educational leadership in teaching and learning environments.
+http://data.europa.eu/esco/skill/educational-technology,Educational technology,,Education,Apply Educational technology in teaching and learning environments.
+http://data.europa.eu/esco/skill/english-as-a-second-language,English as a second language,ESL,Education,Apply English as a second language in teaching and learning environments.
+http://data.europa.eu/esco/skill/exam-preparation,Exam preparation,,Education,Apply Exam preparation in teaching and learning environments.
+http://data.europa.eu/esco/skill/formative-assessment,Formative assessment,,Education,Apply Formative assessment in teaching and learning environments.
+http://data.europa.eu/esco/skill/further-education-teaching,Further education teaching,,Education,Apply Further education teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/gcse-teaching,GCSE teaching,,Education,Apply GCSE teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/google-classroom,Google Classroom,,Education,Apply Google Classroom in teaching and learning environments.
+http://data.europa.eu/esco/skill/higher-education-teaching,Higher education teaching,,Education,Apply Higher education teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/inclusive-education,Inclusive education,,Education,Apply Inclusive education in teaching and learning environments.
+http://data.europa.eu/esco/skill/learning-management-systems,Learning management systems,LMS,Education,Apply Learning management systems in teaching and learning environments.
+http://data.europa.eu/esco/skill/lesson-planning,Lesson planning,,Education,Apply Lesson planning in teaching and learning environments.
+http://data.europa.eu/esco/skill/literacy-teaching,Literacy teaching,,Education,Apply Literacy teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/mentoring,mentoring,coaching|professional mentoring,Education,Mentor and coach individuals.
+http://data.europa.eu/esco/skill/moodle,Moodle,,Education,Apply Moodle in teaching and learning environments.
+http://data.europa.eu/esco/skill/numeracy-teaching,Numeracy teaching,,Education,Apply Numeracy teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/online-teaching,Online teaching,,Education,Apply Online teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/parent-communication,Parent communication,,Education,Apply Parent communication in teaching and learning environments.
+http://data.europa.eu/esco/skill/pastoral-care,Pastoral care,,Education,Apply Pastoral care in teaching and learning environments.
+http://data.europa.eu/esco/skill/phonics-instruction,Phonics instruction,,Education,Apply Phonics instruction in teaching and learning environments.
+http://data.europa.eu/esco/skill/primary-teaching,Primary teaching,,Education,Apply Primary teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/safeguarding-in-education,Safeguarding in education,,Education,Apply Safeguarding in education in teaching and learning environments.
+http://data.europa.eu/esco/skill/secondary-teaching,Secondary teaching,,Education,Apply Secondary teaching in teaching and learning environments.
+http://data.europa.eu/esco/skill/send-support,SEND support,,Education,Apply SEND support in teaching and learning environments.
+http://data.europa.eu/esco/skill/special-needs,special educational needs,SEN|SEND|inclusive education,Education,Support learners with special educational needs.
+http://data.europa.eu/esco/skill/student-assessment,Student assessment,,Education,Apply Student assessment in teaching and learning environments.
+http://data.europa.eu/esco/skill/student-mentoring,Student mentoring,,Education,Apply Student mentoring in teaching and learning environments.
+http://data.europa.eu/esco/skill/subject-knowledge-in-english,Subject knowledge in English,,Education,Apply Subject knowledge in English in teaching and learning environments.
+http://data.europa.eu/esco/skill/subject-knowledge-in-mathematics,Subject knowledge in mathematics,,Education,Apply Subject knowledge in mathematics in teaching and learning environments.
+http://data.europa.eu/esco/skill/subject-knowledge-in-science,Subject knowledge in science,,Education,Apply Subject knowledge in science in teaching and learning environments.
+http://data.europa.eu/esco/skill/summative-assessment,Summative assessment,,Education,Apply Summative assessment in teaching and learning environments.
+http://data.europa.eu/esco/skill/teacher-training,Teacher training,,Education,Apply Teacher training in teaching and learning environments.
+http://data.europa.eu/esco/skill/teaching,teaching,instruction|pedagogy|lecturing,Education,Teach and instruct learners.
+http://data.europa.eu/esco/skill/training-delivery,training delivery,workshop facilitation|corporate training,Education,Deliver training programmes.
+http://data.europa.eu/esco/skill/tutoring,Tutoring,,Education,Apply Tutoring in teaching and learning environments.
+http://data.europa.eu/esco/skill/asset-management,Asset management,,Engineering,"Apply Asset management to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/autocad,AutoCAD,,Engineering,"Apply AutoCAD to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/battery-systems,Battery systems,,Engineering,"Apply Battery systems to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/bim,building information modelling,BIM|Revit,Engineering,Use BIM for construction projects.
+http://data.europa.eu/esco/skill/cad,CAD design,computer-aided design|AutoCAD|SolidWorks|CAD,Engineering,Use CAD software for design.
+http://data.europa.eu/esco/skill/chemical-engineering,Chemical engineering,,Engineering,"Apply Chemical engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/circuit-design,Circuit design,,Engineering,"Apply Circuit design to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/civil-engineering,Civil engineering,,Engineering,"Apply Civil engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/cnc-programming,CNC programming,,Engineering,"Apply CNC programming to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/control-systems,Control systems,,Engineering,"Apply Control systems to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/electrical-engineering,electrical engineering,electronics|circuit design,Engineering,Apply electrical engineering principles.
+http://data.europa.eu/esco/skill/electronics-engineering,Electronics engineering,,Engineering,"Apply Electronics engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/embedded-systems,Embedded systems,,Engineering,"Apply Embedded systems to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/environmental-engineering,environmental engineering,environmental impact assessment|sustainability,Engineering,Apply environmental engineering.
+http://data.europa.eu/esco/skill/environmental-impact-assessment,Environmental impact assessment,,Engineering,"Apply Environmental impact assessment to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/failure-mode-analysis,Failure mode analysis,,Engineering,"Apply Failure mode analysis to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/finite-element-analysis,Finite element analysis,,Engineering,"Apply Finite element analysis to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/geotechnical-engineering,Geotechnical engineering,,Engineering,"Apply Geotechnical engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/gis,GIS,geographic information systems|spatial analysis|ArcGIS,Engineering,Use geographic information systems.
+http://data.europa.eu/esco/skill/hazop,HAZOP,,Engineering,"Apply HAZOP to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/highway-design,Highway design,,Engineering,"Apply Highway design to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/hvac-design,HVAC design,,Engineering,"Apply HVAC design to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/hydraulic-modelling,Hydraulic modelling,,Engineering,"Apply Hydraulic modelling to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/instrumentation,Instrumentation,,Engineering,"Apply Instrumentation to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/land-surveying,Land surveying,,Engineering,"Apply Land surveying to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/lean-manufacturing,Lean manufacturing,,Engineering,"Apply Lean manufacturing to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/maintenance-planning,Maintenance planning,,Engineering,"Apply Maintenance planning to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/manufacturing-engineering,Manufacturing engineering,,Engineering,"Apply Manufacturing engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/materials-science,Materials science,,Engineering,"Apply Materials science to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/mechanical-design,Mechanical design,,Engineering,"Apply Mechanical design to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/mechanical-engineering,mechanical engineering,mechanics|mechanical design,Engineering,Apply mechanical engineering principles.
+http://data.europa.eu/esco/skill/mechatronics,Mechatronics,,Engineering,"Apply Mechatronics to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/plc-programming,PLC programming,programmable logic controller|industrial automation,Engineering,Program PLCs for automation.
+http://data.europa.eu/esco/skill/power-systems,Power systems,,Engineering,"Apply Power systems to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/process-engineering,Process engineering,,Engineering,"Apply Process engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/process-safety,Process safety,,Engineering,"Apply Process safety to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/product-design,Product design,,Engineering,"Apply Product design to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/project-engineering,project engineering,engineering project management,Engineering,Manage engineering projects.
+http://data.europa.eu/esco/skill/quality-control,Quality control,,Engineering,Apply Quality control in professional practice.
+http://data.europa.eu/esco/skill/quality-engineering,Quality engineering,,Engineering,"Apply Quality engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/quality-management,quality management,ISO 9001|quality control|QMS,Engineering,Manage quality standards.
+http://data.europa.eu/esco/skill/quantity-surveying,Quantity surveying,,Engineering,"Apply Quantity surveying to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/reliability-engineering,Reliability engineering,,Engineering,"Apply Reliability engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/renewable-energy-systems,Renewable energy systems,,Engineering,"Apply Renewable energy systems to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/revit,Revit,,Engineering,"Apply Revit to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/robotics-engineering,Robotics engineering,,Engineering,"Apply Robotics engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/root-cause-analysis,Root cause analysis,,Engineering,"Apply Root cause analysis to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/signal-processing,Signal processing,,Engineering,"Apply Signal processing to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/solar-pv-design,Solar PV design,,Engineering,"Apply Solar PV design to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/solidworks,SolidWorks,,Engineering,"Apply SolidWorks to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/structural-analysis,structural analysis,structural engineering|FEA,Engineering,Perform structural analysis.
+http://data.europa.eu/esco/skill/structural-engineering,Structural engineering,,Engineering,"Apply Structural engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/surveying,Surveying,,Engineering,"Apply Surveying to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/sustainability-engineering,Sustainability engineering,,Engineering,"Apply Sustainability engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/testing-and-commissioning,Testing and commissioning,,Engineering,"Apply Testing and commissioning to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/thermodynamics,Thermodynamics,,Engineering,"Apply Thermodynamics to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/transport-planning,Transport planning,,Engineering,"Apply Transport planning to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/wastewater-treatment,Wastewater treatment,,Engineering,"Apply Wastewater treatment to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/water-engineering,Water engineering,,Engineering,"Apply Water engineering to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/water-treatment,Water treatment,,Engineering,"Apply Water treatment to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/wind-energy,Wind energy,,Engineering,"Apply Wind energy to plan, design or maintain engineering systems."
+http://data.europa.eu/esco/skill/advanced-life-support,Advanced life support,,Healthcare,Use Advanced life support in clinical and care settings.
+http://data.europa.eu/esco/skill/anaesthetics-support,Anaesthetics support,,Healthcare,Use Anaesthetics support in clinical and care settings.
+http://data.europa.eu/esco/skill/basic-life-support,Basic life support,,Healthcare,Use Basic life support in clinical and care settings.
+http://data.europa.eu/esco/skill/biomedical-analysis,Biomedical analysis,,Healthcare,Use Biomedical analysis in clinical and care settings.
+http://data.europa.eu/esco/skill/care-coordination,Care coordination,,Healthcare,Use Care coordination in clinical and care settings.
+http://data.europa.eu/esco/skill/care-planning,Care planning,,Healthcare,Use Care planning in clinical and care settings.
+http://data.europa.eu/esco/skill/case-management,Case management,,Healthcare,Use Case management in clinical and care settings.
+http://data.europa.eu/esco/skill/clinical-assessment,Clinical assessment,,Healthcare,Use Clinical assessment in clinical and care settings.
+http://data.europa.eu/esco/skill/clinical-coding,Clinical coding,,Healthcare,Use Clinical coding in clinical and care settings.
+http://data.europa.eu/esco/skill/clinical-documentation,Clinical documentation,,Healthcare,Use Clinical documentation in clinical and care settings.
+http://data.europa.eu/esco/skill/clinical-governance,Clinical governance,,Healthcare,Use Clinical governance in clinical and care settings.
+http://data.europa.eu/esco/skill/clinical-research,clinical research,clinical trials|medical research,Healthcare,Conduct clinical research.
+http://data.europa.eu/esco/skill/cognitive-behavioural-therapy,Cognitive behavioural therapy,,Healthcare,Use Cognitive behavioural therapy in clinical and care settings.
+http://data.europa.eu/esco/skill/community-nursing,Community nursing,,Healthcare,Use Community nursing in clinical and care settings.
+http://data.europa.eu/esco/skill/counselling,Counselling,,Healthcare,Use Counselling in clinical and care settings.
+http://data.europa.eu/esco/skill/critical-care-nursing,Critical care nursing,,Healthcare,Use Critical care nursing in clinical and care settings.
+http://data.europa.eu/esco/skill/dementia-care,Dementia care,,Healthcare,Use Dementia care in clinical and care settings.
+http://data.europa.eu/esco/skill/dietetic-assessment,Dietetic assessment,,Healthcare,Use Dietetic assessment in clinical and care settings.
+http://data.europa.eu/esco/skill/discharge-planning,Discharge planning,,Healthcare,Use Discharge planning in clinical and care settings.
+http://data.europa.eu/esco/skill/elderly-care,Elderly care,,Healthcare,Use Elderly care in clinical and care settings.
+http://data.europa.eu/esco/skill/electronic-health-records,Electronic health records,EHR|EMR,Healthcare,Use Electronic health records in clinical and care settings.
+http://data.europa.eu/esco/skill/emergency-care,Emergency care,,Healthcare,Use Emergency care in clinical and care settings.
+http://data.europa.eu/esco/skill/first-aid,first aid,emergency first aid|BLS,Healthcare,Administer first aid.
+http://data.europa.eu/esco/skill/health-safety,health and safety,occupational health|H&S|workplace safety,Healthcare,Manage health and safety standards.
+http://data.europa.eu/esco/skill/health-promotion,Health promotion,,Healthcare,Use Health promotion in clinical and care settings.
+http://data.europa.eu/esco/skill/infection-control,infection control,infection prevention|hospital hygiene,Healthcare,Manage infection prevention.
+http://data.europa.eu/esco/skill/infection-prevention,Infection prevention,,Healthcare,Use Infection prevention in clinical and care settings.
+http://data.europa.eu/esco/skill/laboratory-testing,Laboratory testing,,Healthcare,Use Laboratory testing in clinical and care settings.
+http://data.europa.eu/esco/skill/maternity-care,Maternity care,,Healthcare,Use Maternity care in clinical and care settings.
+http://data.europa.eu/esco/skill/medical-imaging,medical imaging,radiology|diagnostic imaging|X-ray,Healthcare,Operate medical imaging equipment.
+http://data.europa.eu/esco/skill/medication-administration,Medication administration,,Healthcare,Use Medication administration in clinical and care settings.
+http://data.europa.eu/esco/skill/medication-reconciliation,Medication reconciliation,,Healthcare,Use Medication reconciliation in clinical and care settings.
+http://data.europa.eu/esco/skill/mental-health-nursing,Mental health nursing,,Healthcare,Use Mental health nursing in clinical and care settings.
+http://data.europa.eu/esco/skill/mental-health,mental health support,counselling|psychotherapy|mental health care,Healthcare,Provide mental health support.
+http://data.europa.eu/esco/skill/midwifery,Midwifery,,Healthcare,Use Midwifery in clinical and care settings.
+http://data.europa.eu/esco/skill/nhs-administration,NHS administration,,Healthcare,Use NHS administration in clinical and care settings.
+http://data.europa.eu/esco/skill/nursing,nursing,registered nursing|clinical nursing,Healthcare,Provide professional nursing care.
+http://data.europa.eu/esco/skill/occupational-therapy,Occupational therapy,,Healthcare,Use Occupational therapy in clinical and care settings.
+http://data.europa.eu/esco/skill/oncology-nursing,Oncology nursing,,Healthcare,Use Oncology nursing in clinical and care settings.
+http://data.europa.eu/esco/skill/paediatric-nursing,Paediatric nursing,,Healthcare,Use Paediatric nursing in clinical and care settings.
+http://data.europa.eu/esco/skill/palliative-care,Palliative care,,Healthcare,Use Palliative care in clinical and care settings.
+http://data.europa.eu/esco/skill/patient-advocacy,Patient advocacy,,Healthcare,Use Patient advocacy in clinical and care settings.
+http://data.europa.eu/esco/skill/patient-care,patient care,clinical care|patient management,Healthcare,Provide direct patient care.
+http://data.europa.eu/esco/skill/patient-counselling,Patient counselling,,Healthcare,Use Patient counselling in clinical and care settings.
+http://data.europa.eu/esco/skill/patient-triage,Patient triage,,Healthcare,Use Patient triage in clinical and care settings.
+http://data.europa.eu/esco/skill/pharmacology,pharmacology,pharmaceuticals|drug management,Healthcare,Apply pharmacological knowledge.
+http://data.europa.eu/esco/skill/pharmacy-dispensing,Pharmacy dispensing,,Healthcare,Use Pharmacy dispensing in clinical and care settings.
+http://data.europa.eu/esco/skill/phlebotomy,Phlebotomy,,Healthcare,Use Phlebotomy in clinical and care settings.
+http://data.europa.eu/esco/skill/physiotherapy,physiotherapy,physical therapy|rehabilitation,Healthcare,Provide physiotherapy treatment.
+http://data.europa.eu/esco/skill/psychological-assessment,Psychological assessment,,Healthcare,Use Psychological assessment in clinical and care settings.
+http://data.europa.eu/esco/skill/public-health,Public health,,Healthcare,Use Public health in clinical and care settings.
+http://data.europa.eu/esco/skill/quality-improvement-in-healthcare,Quality improvement in healthcare,,Healthcare,Use Quality improvement in healthcare in clinical and care settings.
+http://data.europa.eu/esco/skill/radiography,Radiography,,Healthcare,Use Radiography in clinical and care settings.
+http://data.europa.eu/esco/skill/rehabilitation-support,Rehabilitation support,,Healthcare,Use Rehabilitation support in clinical and care settings.
+http://data.europa.eu/esco/skill/safeguarding,Safeguarding,,Healthcare,Use Safeguarding in clinical and care settings.
+http://data.europa.eu/esco/skill/scrub-practice,Scrub practice,,Healthcare,Use Scrub practice in clinical and care settings.
+http://data.europa.eu/esco/skill/speech-and-language-therapy,Speech and language therapy,,Healthcare,Use Speech and language therapy in clinical and care settings.
+http://data.europa.eu/esco/skill/substance-misuse-support,Substance misuse support,,Healthcare,Use Substance misuse support in clinical and care settings.
+http://data.europa.eu/esco/skill/theatre-nursing,Theatre nursing,,Healthcare,Use Theatre nursing in clinical and care settings.
+http://data.europa.eu/esco/skill/ultrasound-imaging,Ultrasound imaging,,Healthcare,Use Ultrasound imaging in clinical and care settings.
+http://data.europa.eu/esco/skill/venepuncture,Venepuncture,,Healthcare,Use Venepuncture in clinical and care settings.
+http://data.europa.eu/esco/skill/vital-signs-monitoring,Vital signs monitoring,,Healthcare,Use Vital signs monitoring in clinical and care settings.
+http://data.europa.eu/esco/skill/wound-care,Wound care,,Healthcare,Use Wound care in clinical and care settings.
+http://data.europa.eu/esco/skill/active-directory,Active Directory,,IT,"Use Active Directory to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/agile,Agile methodology,Agile|Scrum|Kanban|Agile development,IT,Apply Agile software development methods.
+http://data.europa.eu/esco/skill/aws,Amazon Web Services,AWS|AWS cloud,IT,Use AWS cloud platform.
+http://data.europa.eu/esco/skill/android-development,Android development,,IT,"Use Android development to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/angular,Angular,Angular framework|AngularJS,IT,Build applications with Angular.
+http://data.europa.eu/esco/skill/ansible,Ansible,,IT,"Use Ansible to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/apache-kafka,Apache Kafka,,IT,"Use Apache Kafka to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/apache-spark,Apache Spark,,IT,"Use Apache Spark to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/api-integration,API integration,,IT,"Use API integration to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/artificial-intelligence,Artificial intelligence,,IT,"Use Artificial intelligence to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/aspdotnet-core,ASP.NET Core,,IT,"Use ASP.NET Core to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/azure-devops,Azure DevOps,,IT,"Use Azure DevOps to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/bash-scripting,Bash scripting,Bash|Bourne Again Shell,IT,"Use Bash scripting to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/bootstrap,Bootstrap,,IT,"Use Bootstrap to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/business-intelligence,Business intelligence,,IT,"Use Business intelligence to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/csharp,C#,C Sharp|CSharp|.NET C#,IT,Use C# programming language.
+http://data.europa.eu/esco/skill/cpp,C++,CPP|C plus plus,IT,Use C++ programming language.
+http://data.europa.eu/esco/skill/ci-cd,CI/CD,continuous integration|continuous delivery|DevOps pipelines,IT,Implement CI/CD pipelines.
+http://data.europa.eu/esco/skill/citrix,Citrix,,IT,"Use Citrix to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/cloud-computing,cloud computing,cloud infrastructure|cloud services,IT,Manage cloud computing environments.
+http://data.europa.eu/esco/skill/cloud-security,Cloud security,,IT,"Use Cloud security to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/computer-networking,Computer networking,,IT,"Use Computer networking to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/computer-vision,Computer vision,,IT,"Use Computer vision to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/confluence,Confluence,,IT,"Use Confluence to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/cybersecurity,cybersecurity,information security|cyber security|IT security,IT,Protect systems from cyber threats.
+http://data.europa.eu/esco/skill/cypress,Cypress,,IT,"Use Cypress to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/data-analysis,data analysis,data analytics|statistical analysis,IT,Analyse data to extract insights.
+http://data.europa.eu/esco/skill/data-engineering,Data engineering,,IT,"Use Data engineering to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/data-governance,Data governance,,IT,"Use Data governance to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/data-modelling,Data modelling,,IT,"Use Data modelling to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/data-quality-management,Data quality management,,IT,"Use Data quality management to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/data-visualisation,data visualisation,data visualization|dashboards|reporting,IT,Visualise data for stakeholders.
+http://data.europa.eu/esco/skill/data-warehousing,Data warehousing,,IT,"Use Data warehousing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/database-design,Database design,,IT,"Use Database design to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/databases,database management,databases|RDBMS|database administration,IT,Manage and administer databases.
+http://data.europa.eu/esco/skill/database-optimisation,Database optimisation,,IT,"Use Database optimisation to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/databricks,Databricks,,IT,"Use Databricks to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/dbt,dbt,,IT,"Use dbt to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/deep-learning,deep learning,neural networks|DL,IT,Apply deep learning techniques.
+http://data.europa.eu/esco/skill/devops,DevOps,,IT,"Use DevOps to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/django,Django,,IT,"Use Django to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/dns,DNS,,IT,"Use DNS to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/docker,Docker,Docker containers|containerisation,IT,Use Docker for containerisation.
+http://data.europa.eu/esco/skill/elastic-stack,Elastic Stack,,IT,"Use Elastic Stack to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/elasticsearch,Elasticsearch,Elastic|ELK stack,IT,Use Elasticsearch for search and analytics.
+http://data.europa.eu/esco/skill/end-to-end-testing,End-to-end testing,,IT,"Use End-to-end testing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/etl-development,ETL development,,IT,"Use ETL development to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/event-driven-architecture,Event-driven architecture,,IT,"Use Event-driven architecture to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/express-js,Express.js,,IT,"Use Express.js to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/fastapi,FastAPI,,IT,"Use FastAPI to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/firewall-administration,Firewall administration,,IT,"Use Firewall administration to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/flask,Flask,,IT,"Use Flask to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/flutter,Flutter,,IT,"Use Flutter to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/functional-programming,Functional programming,,IT,"Use Functional programming to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/git,Git,Git version control|GitHub|GitLab,IT,Use Git for version control.
+http://data.europa.eu/esco/skill/github-actions,GitHub Actions,,IT,"Use GitHub Actions to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/go,Go,Golang|Go programming,IT,Use Go programming language.
+http://data.europa.eu/esco/skill/gcp,Google Cloud Platform,GCP|Google Cloud,IT,Use Google Cloud Platform.
+http://data.europa.eu/esco/skill/grafana,Grafana,,IT,"Use Grafana to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/graphql,GraphQL,GraphQL API,IT,Build APIs with GraphQL.
+http://data.europa.eu/esco/skill/hadoop,Hadoop,,IT,"Use Hadoop to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/html-css,HTML and CSS,HTML|CSS|HTML5|CSS3,IT,Create and style web pages.
+http://data.europa.eu/esco/skill/identity-and-access-management,Identity and access management,,IT,"Use Identity and access management to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/incident-response,Incident response,,IT,"Use Incident response to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/infrastructure-as-code,Infrastructure as Code,,IT,"Use Infrastructure as Code to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/integration-testing,Integration testing,,IT,"Use Integration testing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/ios-development,iOS development,,IT,"Use iOS development to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/java,Java,Java programming|Java SE,IT,Use Java programming language.
+http://data.europa.eu/esco/skill/javascript,JavaScript,JS|ECMAScript,IT,Use JavaScript programming language.
+http://data.europa.eu/esco/skill/jenkins,Jenkins,,IT,"Use Jenkins to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/jira,Jira,,IT,"Use Jira to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/jquery,jQuery,,IT,"Use jQuery to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/junit,JUnit,,IT,"Use JUnit to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/kibana,Kibana,,IT,"Use Kibana to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/kotlin,Kotlin,,IT,"Use Kotlin to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/kubernetes,Kubernetes,K8s|container orchestration,IT,Orchestrate containers with Kubernetes.
+http://data.europa.eu/esco/skill/laravel,Laravel,,IT,"Use Laravel to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/linux,Linux,Linux administration|Unix|Linux OS,IT,Administer Linux systems.
+http://data.europa.eu/esco/skill/linux-administration,Linux administration,,IT,"Use Linux administration to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/llm-application-development,LLM application development,,IT,"Use LLM application development to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/load-balancing,Load balancing,,IT,"Use Load balancing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/looker,Looker,,IT,"Use Looker to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/machine-learning,machine learning,ML|machine learning algorithms,IT,Apply machine learning techniques.
+http://data.europa.eu/esco/skill/matlab,MATLAB,,IT,"Use MATLAB to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/microservices,microservices architecture,microservices|service-oriented architecture,IT,"Use Microservices to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/azure,Microsoft Azure,Azure|Azure cloud,IT,Use Microsoft Azure cloud platform.
+http://data.europa.eu/esco/skill/microsoft-sql-server,Microsoft SQL Server,,IT,"Use Microsoft SQL Server to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/mlops,MLOps,,IT,"Use MLOps to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/mobile-dev,mobile application development,mobile development|iOS development|Android development,IT,Develop mobile applications.
+http://data.europa.eu/esco/skill/model-deployment,Model deployment,,IT,"Use Model deployment to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/mongodb,MongoDB,Mongo|NoSQL,IT,Use MongoDB NoSQL database.
+http://data.europa.eu/esco/skill/mysql,MySQL,,IT,"Use MySQL to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/nlp,natural language processing,NLP|text analytics,IT,Process and analyse natural language.
+http://data.europa.eu/esco/skill/network-security,Network security,,IT,"Use Network security to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/next-js,Next.js,,IT,"Use Next.js to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/nodejs,Node.js,Node|NodeJS,IT,Server-side JavaScript runtime.
+http://data.europa.eu/esco/skill/nosql-databases,NoSQL databases,,IT,"Use NoSQL databases to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/nuxt-js,Nuxt.js,,IT,"Use Nuxt.js to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/oauth-2-0,OAuth 2.0,,IT,"Use OAuth 2.0 to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/object-oriented-programming,Object-oriented programming,,IT,"Use Object-oriented programming to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/observability,Observability,,IT,"Use Observability to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/openapi,OpenAPI,,IT,"Use OpenAPI to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/oracle-database,Oracle Database,,IT,"Use Oracle Database to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/penetration-testing,Penetration testing,,IT,"Use Penetration testing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/performance-tuning,Performance tuning,,IT,"Use Performance tuning to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/perl,Perl,,IT,"Use Perl to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/php,PHP,,IT,"Use PHP to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/playwright,Playwright,,IT,"Use Playwright to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/postgresql,PostgreSQL,Postgres,IT,Use PostgreSQL relational database.
+http://data.europa.eu/esco/skill/power-bi,Power BI,Microsoft Power BI|PowerBI,IT,Create reports and dashboards with Power BI.
+http://data.europa.eu/esco/skill/powershell,PowerShell,,IT,"Use PowerShell to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/prometheus,Prometheus,,IT,"Use Prometheus to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/prompt-engineering,Prompt engineering,,IT,"Use Prompt engineering to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/pytest,Pytest,,IT,"Use Pytest to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/python,Python,Python programming|Python 3,IT,Use Python programming language.
+http://data.europa.eu/esco/skill/qlik-sense,Qlik Sense,,IT,"Use Qlik Sense to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/quality-assurance,Quality assurance,,IT,"Use Quality assurance to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/r-programming,R programming,,IT,"Use R programming to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/rabbitmq,RabbitMQ,,IT,"Use RabbitMQ to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/react,React,React.js|ReactJS,IT,Build user interfaces with React.
+http://data.europa.eu/esco/skill/react-native,React Native,,IT,"Use React Native to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/redis,Redis,Redis cache,IT,Use Redis in-memory data store.
+http://data.europa.eu/esco/skill/redux,Redux,,IT,"Use Redux to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/rest-api,RESTful API design,REST API|RESTful services|API development,IT,Design and implement RESTful APIs.
+http://data.europa.eu/esco/skill/ruby,Ruby,,IT,"Use Ruby to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/ruby-on-rails,Ruby on Rails,,IT,"Use Ruby on Rails to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/rust,Rust,Rust programming,IT,Use Rust programming language.
+http://data.europa.eu/esco/skill/scala,Scala,,IT,"Use Scala to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/search-engine-optimisation,Search engine optimisation,SEO,IT,"Use Search engine optimisation to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/selenium,Selenium,,IT,"Use Selenium to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/serverless-computing,Serverless computing,,IT,"Use Serverless computing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/servicenow,ServiceNow,,IT,"Use ServiceNow to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/shell-scripting,Shell scripting,,IT,"Use Shell scripting to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/single-sign-on,Single sign-on,,IT,"Use Single sign-on to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/site-reliability-engineering,Site reliability engineering,,IT,"Use Site reliability engineering to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/snowflake,Snowflake,,IT,"Use Snowflake to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/software-architecture,Software architecture,,IT,"Use Software architecture to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/testing,software testing,test automation|unit testing|QA|quality assurance,IT,Test software quality.
+http://data.europa.eu/esco/skill/splunk,Splunk,,IT,"Use Splunk to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/spring-boot,Spring Boot,,IT,"Use Spring Boot to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/sql,SQL,Structured Query Language|SQL querying,IT,Use SQL for database management.
+http://data.europa.eu/esco/skill/svelte,Svelte,,IT,"Use Svelte to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/swift,Swift,,IT,"Use Swift to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/system-design,System design,,IT,"Use System design to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/tableau,Tableau,Tableau Desktop|Tableau Server,IT,Create visualisations with Tableau.
+http://data.europa.eu/esco/skill/tailwind-css,Tailwind CSS,,IT,"Use Tailwind CSS to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/tcp-ip,TCP/IP,,IT,"Use TCP/IP to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/technical-support,Technical support,,IT,Apply Technical support in professional practice.
+http://data.europa.eu/esco/skill/terraform,Terraform,infrastructure as code|IaC|HashiCorp Terraform,IT,Manage infrastructure as code with Terraform.
+http://data.europa.eu/esco/skill/test-automation,Test automation,,IT,"Use Test automation to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/threat-modelling,Threat modelling,,IT,"Use Threat modelling to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/typescript,TypeScript,TS,IT,Use TypeScript programming language.
+http://data.europa.eu/esco/skill/ui-design,UI design,user interface design|UI,IT,Design user interfaces.
+http://data.europa.eu/esco/skill/unit-testing,Unit testing,,IT,"Use Unit testing to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/ux-design,UX design,user experience design|UX|user experience,IT,Design user experiences.
+http://data.europa.eu/esco/skill/virtualisation,Virtualisation,,IT,"Use Virtualisation to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/vmware,VMware,,IT,"Use VMware to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/vpn-configuration,VPN configuration,,IT,"Use VPN configuration to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/vue,Vue.js,Vue|VueJS,IT,Build user interfaces with Vue.js.
+http://data.europa.eu/esco/skill/vulnerability-management,Vulnerability management,,IT,"Use Vulnerability management to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/windows-server,Windows Server,,IT,"Use Windows Server to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/zero-trust-security,Zero trust security,,IT,"Use Zero trust security to build, operate or secure digital systems."
+http://data.europa.eu/esco/skill/anti-money-laundering,Anti-money laundering,AML,Legal,Use Anti-money laundering to support legal or regulatory work.
+http://data.europa.eu/esco/skill/commercial-law,Commercial law,,Legal,Use Commercial law to support legal or regulatory work.
+http://data.europa.eu/esco/skill/company-secretarial-practice,Company secretarial practice,,Legal,Use Company secretarial practice to support legal or regulatory work.
+http://data.europa.eu/esco/skill/compliance-monitoring,Compliance monitoring,,Legal,Use Compliance monitoring to support legal or regulatory work.
+http://data.europa.eu/esco/skill/contract-drafting,Contract drafting,,Legal,Use Contract drafting to support legal or regulatory work.
+http://data.europa.eu/esco/skill/contract-review,Contract review,,Legal,Use Contract review to support legal or regulatory work.
+http://data.europa.eu/esco/skill/conveyancing,Conveyancing,,Legal,Use Conveyancing to support legal or regulatory work.
+http://data.europa.eu/esco/skill/corporate-law,Corporate law,,Legal,Use Corporate law to support legal or regulatory work.
+http://data.europa.eu/esco/skill/court-procedure,Court procedure,,Legal,Use Court procedure to support legal or regulatory work.
+http://data.europa.eu/esco/skill/criminal-law,Criminal law,,Legal,Use Criminal law to support legal or regulatory work.
+http://data.europa.eu/esco/skill/data-protection,Data protection,,Legal,Use Data protection to support legal or regulatory work.
+http://data.europa.eu/esco/skill/dispute-resolution,Dispute resolution,,Legal,Use Dispute resolution to support legal or regulatory work.
+http://data.europa.eu/esco/skill/due-diligence,Due diligence,,Legal,Use Due diligence to support legal or regulatory work.
+http://data.europa.eu/esco/skill/employment-law,Employment law,,Legal,Use Employment law to support legal or regulatory work.
+http://data.europa.eu/esco/skill/employment-tribunal-preparation,Employment tribunal preparation,,Legal,Use Employment tribunal preparation to support legal or regulatory work.
+http://data.europa.eu/esco/skill/ethics-and-compliance,Ethics and compliance,,Legal,Use Ethics and compliance to support legal or regulatory work.
+http://data.europa.eu/esco/skill/family-law,Family law,,Legal,Use Family law to support legal or regulatory work.
+http://data.europa.eu/esco/skill/governance-compliance,Governance compliance,,Legal,Use Governance compliance to support legal or regulatory work.
+http://data.europa.eu/esco/skill/intellectual-property-law,Intellectual property law,,Legal,Use Intellectual property law to support legal or regulatory work.
+http://data.europa.eu/esco/skill/internal-investigations,Internal investigations,,Legal,Use Internal investigations to support legal or regulatory work.
+http://data.europa.eu/esco/skill/know-your-customer-checks,Know your customer checks,KYC,Legal,Use Know your customer checks to support legal or regulatory work.
+http://data.europa.eu/esco/skill/legal-document-review,Legal document review,,Legal,Use Legal document review to support legal or regulatory work.
+http://data.europa.eu/esco/skill/legal-drafting,Legal drafting,,Legal,Use Legal drafting to support legal or regulatory work.
+http://data.europa.eu/esco/skill/legal-research,Legal research,,Legal,Use Legal research to support legal or regulatory work.
+http://data.europa.eu/esco/skill/litigation-support,Litigation support,,Legal,Use Litigation support to support legal or regulatory work.
+http://data.europa.eu/esco/skill/mediation,Mediation,,Legal,Use Mediation to support legal or regulatory work.
+http://data.europa.eu/esco/skill/patent-administration,Patent administration,,Legal,Use Patent administration to support legal or regulatory work.
+http://data.europa.eu/esco/skill/policy-drafting,Policy drafting,,Legal,Use Policy drafting to support legal or regulatory work.
+http://data.europa.eu/esco/skill/privacy-impact-assessments,Privacy impact assessments,,Legal,Use Privacy impact assessments to support legal or regulatory work.
+http://data.europa.eu/esco/skill/risk-assessment,Risk assessment,,Legal,Use Risk assessment to support legal or regulatory work.
+http://data.europa.eu/esco/skill/sanctions-screening,Sanctions screening,,Legal,Use Sanctions screening to support legal or regulatory work.
+http://data.europa.eu/esco/skill/trademark-management,Trademark management,,Legal,Use Trademark management to support legal or regulatory work.

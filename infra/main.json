@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.42.1.51946",
-      "templateHash": "8450597681398031647"
+      "templateHash": "17056894440617230601"
     }
   },
   "parameters": {
@@ -2826,7 +2826,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.42.1.51946",
-              "templateHash": "16196616411290411686"
+              "templateHash": "3146101799597674749"
             }
           },
           "parameters": {
@@ -3155,6 +3155,10 @@
                         {
                           "name": "ENVIRONMENT",
                           "value": "[parameters('environment')]"
+                        },
+                        {
+                          "name": "WORKER_MODE",
+                          "value": "true"
                         },
                         {
                           "name": "APP_INSIGHTS_CONNECTION_STRING",
