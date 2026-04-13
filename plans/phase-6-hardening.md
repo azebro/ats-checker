@@ -1,6 +1,6 @@
 # Phase 6: Hardening + Scale
 
-[← Phase 5: Production Readiness](phase-5-production-readiness.md) | [Overview](00-overview.md)
+[← Phase 5: Production Readiness](phase-5-production-readiness.md) | [Overview](00-overview.md) | [Phase 7: Deployment Streamlining →](phase-7-deployment-streamlining.md)
 
 ---
 

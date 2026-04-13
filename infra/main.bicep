@@ -96,6 +96,18 @@ param serviceBusQueueName string = 'cv-validation-jobs'
 @description('Deploy private endpoints where the chosen SKU supports them.')
 param enablePrivateEndpoints bool = true
 
+@description('OpenAI model name to deploy in AI Foundry (e.g. gpt-4o, gpt-5.3-chat).')
+param aiModelName string = 'gpt-4o'
+
+@description('Model version. Leave empty for the latest default.')
+param aiModelVersion string = ''
+
+@description('Logical deployment name the app uses to call the model.')
+param aiDeploymentName string = 'gpt-4o'
+
+@description('Provisioned throughput capacity (thousands of tokens per minute).')
+param aiModelCapacity int = 10
+
 @description('Private RFC1918 address space for the project VNet.')
 param vnetAddressSpace string = '10.42.0.0/16'
 
@@ -277,6 +289,17 @@ module aiFoundry './modules/ai-foundry.bicep' = {
   }
 }
 
+module aiModelDeployment './modules/ai-model-deployment.bicep' = {
+  name: 'ai-model-deployment-${environment}'
+  params: {
+    accountName: aiFoundry.outputs.name
+    modelName: aiModelName
+    modelVersion: aiModelVersion
+    deploymentName: aiDeploymentName
+    modelCapacity: aiModelCapacity
+  }
+}
+
 module serviceBus './modules/service-bus.bicep' = {
   name: 'service-bus-${environment}'
   dependsOn: [
@@ -368,6 +391,7 @@ module containerApps './modules/container-apps.bicep' = {
     aiSearchEndpoint: aiSearch.outputs.endpoint
     aiFoundryName: aiFoundry.outputs.name
     aiFoundryEndpoint: aiFoundry.outputs.endpoint
+    aiFoundryDeploymentName: aiModelDeployment.outputs.deploymentName
     serviceBusNamespaceName: serviceBus.outputs.namespaceName
     serviceBusQueueName: serviceBus.outputs.queueName
     bootstrapIdentityResourceId: managedIdentity.outputs.resourceId

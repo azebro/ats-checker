@@ -54,11 +54,50 @@ from ats_checker.pipeline.stage5_scoring import ScoringStage
 
 settings = get_settings()
 
+# ── Azure Monitor / Application Insights ─────────────────────────────
+# Must be configured BEFORE logging.basicConfig so the SDK attaches its
+# handlers to the root logger and exports logs, traces, and metrics.
+if settings.app_insights_connection_string:
+    try:
+        from azure.monitor.opentelemetry import configure_azure_monitor
+
+        configure_azure_monitor(
+            connection_string=settings.app_insights_connection_string,
+            enable_live_metrics=True,
+        )
+        _ai_enabled = True
+    except Exception as _ai_err:  # noqa: BLE001
+        _ai_enabled = False
+        import sys as _sys
+
+        print(
+            f"ERROR: Failed to configure Azure Monitor: {_ai_err}",
+            file=_sys.stderr,
+        )
+else:
+    _ai_enabled = False
+
+import sys
+
+_log_level = getattr(logging, settings.log_level.upper(), logging.INFO)
 logging.basicConfig(
-    level=getattr(logging, settings.log_level.upper(), logging.INFO),
+    level=_log_level,
     format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    stream=sys.stderr,
+    force=True,
 )
 logger = logging.getLogger("ats_checker.api")
+
+if settings.app_insights_connection_string:
+    if _ai_enabled:
+        logger.info("Application Insights telemetry ENABLED")
+    else:
+        logger.error(
+            "Application Insights connection string is set but SDK "
+            "failed to initialise — telemetry is NOT being exported"
+        )
+else:
+    logger.info("Application Insights not configured (no connection string)")
 
 app = FastAPI(title=settings.app_name, version=API_VERSION)
 app.add_middleware(
@@ -74,8 +113,24 @@ app.add_middleware(RateLimitMiddleware, requests_per_minute=600, burst_limit=50)
 
 def _create_job_manager() -> JobManager:
     if settings.sql_server_fqdn:
-        logger.info("Using Azure SQL-backed job manager")
-        return SQLJobManager()
+        try:
+            from sqlalchemy import text
+
+            mgr = SQLJobManager()
+            with mgr._engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            logger.info("Using Azure SQL-backed job manager")
+            return mgr
+        except Exception:
+            logger.error(
+                "DEGRADED: SQL connection to %s/%s FAILED — falling back to "
+                "in-memory job manager. Jobs will NOT survive restarts. "
+                "Fix: grant managed identity access to the SQL database "
+                "and ensure firewall allows Container Apps subnet.",
+                settings.sql_server_fqdn,
+                settings.sql_database_name,
+                exc_info=True,
+            )
 
     logger.info("Using in-memory job manager")
     return JobManager()

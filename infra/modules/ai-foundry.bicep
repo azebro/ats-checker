@@ -20,9 +20,7 @@ var commonTags = union(tags, {
 var uniqueSuffix = substring(uniqueString(resourceGroup().id, environment, 'foundry'), 0, 6)
 var foundryName = toLower('${namePrefix}-foundry-${environment}-${uniqueSuffix}')
 
-// This creates the Azure AI Services/Foundry account shell. Model deployments and project-level
-// configuration are intentionally handled separately after infra bootstrap.
-resource foundry 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
+resource foundry 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
   name: foundryName
   location: location
   tags: commonTags

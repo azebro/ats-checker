@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.42.1.51946",
-      "templateHash": "17056894440617230601"
+      "version": "0.41.2.15936",
+      "templateHash": "17976312485246436481"
     }
   },
   "parameters": {
@@ -188,6 +188,34 @@
         "description": "Deploy private endpoints where the chosen SKU supports them."
       }
     },
+    "aiModelName": {
+      "type": "string",
+      "defaultValue": "gpt-4o",
+      "metadata": {
+        "description": "OpenAI model name to deploy in AI Foundry (e.g. gpt-4o, gpt-5.3-chat)."
+      }
+    },
+    "aiModelVersion": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Model version. Leave empty for the latest default."
+      }
+    },
+    "aiDeploymentName": {
+      "type": "string",
+      "defaultValue": "gpt-4o",
+      "metadata": {
+        "description": "Logical deployment name the app uses to call the model."
+      }
+    },
+    "aiModelCapacity": {
+      "type": "int",
+      "defaultValue": 10,
+      "metadata": {
+        "description": "Provisioned throughput capacity (thousands of tokens per minute)."
+      }
+    },
     "vnetAddressSpace": {
       "type": "string",
       "defaultValue": "10.42.0.0/16",
@@ -304,8 +332,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "3970404474860570405"
+              "version": "0.41.2.15936",
+              "templateHash": "9448470803715106035"
             }
           },
           "parameters": {
@@ -626,8 +654,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "3346748728205531354"
+              "version": "0.41.2.15936",
+              "templateHash": "13108151537386997324"
             }
           },
           "parameters": {
@@ -726,8 +754,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "14014057461829852269"
+              "version": "0.41.2.15936",
+              "templateHash": "8707549194344299595"
             }
           },
           "parameters": {
@@ -885,8 +913,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "16794560147684491969"
+              "version": "0.41.2.15936",
+              "templateHash": "7705073457053043229"
             }
           },
           "parameters": {
@@ -987,8 +1015,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "8290630083396960944"
+              "version": "0.41.2.15936",
+              "templateHash": "2951660164465913140"
             }
           },
           "parameters": {
@@ -1096,8 +1124,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "8721399826057937359"
+              "version": "0.41.2.15936",
+              "templateHash": "395288407561006408"
             }
           },
           "parameters": {
@@ -1281,8 +1309,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "7224039804713006447"
+              "version": "0.41.2.15936",
+              "templateHash": "11122298119947148234"
             }
           },
           "parameters": {
@@ -1499,8 +1527,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "17494529506260004292"
+              "version": "0.41.2.15936",
+              "templateHash": "8413691841236075616"
             }
           },
           "parameters": {
@@ -1753,8 +1781,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "3954725428015975980"
+              "version": "0.41.2.15936",
+              "templateHash": "6089096467838385165"
             }
           },
           "parameters": {
@@ -1923,6 +1951,18 @@
           },
           "enablePrivateEndpoint": {
             "value": "[parameters('enablePrivateEndpoints')]"
+          },
+          "modelName": {
+            "value": "[parameters('aiModelName')]"
+          },
+          "modelVersion": {
+            "value": "[parameters('aiModelVersion')]"
+          },
+          "deploymentName": {
+            "value": "[parameters('aiDeploymentName')]"
+          },
+          "modelCapacity": {
+            "value": "[parameters('aiModelCapacity')]"
           }
         },
         "template": {
@@ -1931,8 +1971,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "7650483358477731155"
+              "version": "0.41.2.15936",
+              "templateHash": "7088962589164402041"
             }
           },
           "parameters": {
@@ -1964,6 +2004,32 @@
             "enablePrivateEndpoint": {
               "type": "bool",
               "defaultValue": true
+            },
+            "modelName": {
+              "type": "string",
+              "metadata": {
+                "description": "OpenAI model to deploy (e.g. gpt-4o, gpt-5.3-chat)."
+              }
+            },
+            "modelVersion": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Model version. Leave empty for the latest default version."
+              }
+            },
+            "deploymentName": {
+              "type": "string",
+              "metadata": {
+                "description": "Logical deployment name used by the application to reference this model."
+              }
+            },
+            "modelCapacity": {
+              "type": "int",
+              "defaultValue": 10,
+              "metadata": {
+                "description": "Provisioned throughput capacity in thousands of tokens per minute."
+              }
             }
           },
           "variables": {
@@ -1974,7 +2040,7 @@
           "resources": [
             {
               "type": "Microsoft.CognitiveServices/accounts",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2024-10-01",
               "name": "[variables('foundryName')]",
               "location": "[parameters('location')]",
               "tags": "[variables('commonTags')]",
@@ -2039,6 +2105,26 @@
               "dependsOn": [
                 "[resourceId('Microsoft.Network/privateEndpoints', format('pe-{0}', variables('foundryName')))]"
               ]
+            },
+            {
+              "type": "Microsoft.CognitiveServices/accounts/deployments",
+              "apiVersion": "2024-10-01",
+              "name": "[format('{0}/{1}', variables('foundryName'), parameters('deploymentName'))]",
+              "sku": {
+                "name": "Standard",
+                "capacity": "[parameters('modelCapacity')]"
+              },
+              "properties": {
+                "model": {
+                  "format": "OpenAI",
+                  "name": "[parameters('modelName')]",
+                  "version": "[if(not(empty(parameters('modelVersion'))), parameters('modelVersion'), null())]"
+                },
+                "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName'))]"
+              ]
             }
           ],
           "outputs": {
@@ -2052,7 +2138,14 @@
             },
             "endpoint": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName')), '2023-05-01').endpoint]"
+              "value": "[reference(resourceId('Microsoft.CognitiveServices/accounts', variables('foundryName')), '2024-10-01').endpoint]"
+            },
+            "deploymentName": {
+              "type": "string",
+              "metadata": {
+                "description": "The logical deployment name for use in AZURE_OPENAI_DEPLOYMENT."
+              },
+              "value": "[parameters('deploymentName')]"
             }
           }
         }
@@ -2106,8 +2199,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "11761031703777194798"
+              "version": "0.41.2.15936",
+              "templateHash": "2539750412778275978"
             }
           },
           "parameters": {
@@ -2308,8 +2401,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "17646240100131942908"
+              "version": "0.41.2.15936",
+              "templateHash": "13817630006742458302"
             }
           },
           "parameters": {
@@ -2478,8 +2571,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "8358396193178926276"
+              "version": "0.41.2.15936",
+              "templateHash": "5456380868592799099"
             }
           },
           "parameters": {
@@ -2603,8 +2696,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "8358396193178926276"
+              "version": "0.41.2.15936",
+              "templateHash": "5456380868592799099"
             }
           },
           "parameters": {
@@ -2770,6 +2863,9 @@
           "aiFoundryEndpoint": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment'))), '2025-04-01').outputs.endpoint.value]"
           },
+          "aiFoundryDeploymentName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-foundry-{0}', parameters('environment'))), '2025-04-01').outputs.deploymentName.value]"
+          },
           "serviceBusNamespaceName": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('service-bus-{0}', parameters('environment'))), '2025-04-01').outputs.namespaceName.value]"
           },
@@ -2825,8 +2921,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.42.1.51946",
-              "templateHash": "3146101799597674749"
+              "version": "0.41.2.15936",
+              "templateHash": "10727716171113986272"
             }
           },
           "parameters": {
@@ -2902,6 +2998,12 @@
             },
             "aiFoundryEndpoint": {
               "type": "string"
+            },
+            "aiFoundryDeploymentName": {
+              "type": "string",
+              "metadata": {
+                "description": "Logical model deployment name within AI Foundry."
+              }
             },
             "serviceBusNamespaceName": {
               "type": "string"
@@ -3199,6 +3301,10 @@
                         {
                           "name": "AZURE_OPENAI_ENDPOINT",
                           "value": "[parameters('aiFoundryEndpoint')]"
+                        },
+                        {
+                          "name": "AZURE_OPENAI_DEPLOYMENT",
+                          "value": "[parameters('aiFoundryDeploymentName')]"
                         },
                         {
                           "name": "AI_SEARCH_ENDPOINT",

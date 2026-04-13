@@ -126,22 +126,17 @@ echo ""
 echo "[Step 2] Deploying infrastructure..."
 echo "  This may take 10-15 minutes..."
 
-az deployment group create \
+DEPLOY_OUTPUT=$(az deployment group create \
   --resource-group "$RESOURCE_GROUP" \
   --template-file "$TEMPLATE_FILE" \
   --parameters "$PARAM_FILE" \
   --name "${DEPLOYMENT_NAME}-infra" \
-  -o none 2>&1 || {
+  -o none 2>&1) || {
     # Check if the only failure is container apps (expected on first deploy with no images)
-    ERROR_OUTPUT=$(az deployment group show \
-      --resource-group "$RESOURCE_GROUP" \
-      --name "${DEPLOYMENT_NAME}-infra" \
-      --query "properties.error.details[].code" \
-      -o tsv 2>/dev/null || echo "unknown")
-
-    if echo "$ERROR_OUTPUT" | grep -q "ContainerAppOperationError"; then
+    if echo "$DEPLOY_OUTPUT" | grep -q "ContainerAppOperationError"; then
       echo "  Infrastructure deployed. Container Apps failed (expected — images not yet in ACR)."
     else
+      echo "$DEPLOY_OUTPUT"
       echo "  Deployment failed with unexpected error. Check Azure portal for details."
       echo "  Deployment name: ${DEPLOYMENT_NAME}-infra"
       exit 1

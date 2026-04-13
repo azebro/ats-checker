@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import re
 from datetime import date
 
@@ -26,6 +27,7 @@ _NOTICE_PERIOD_RE = re.compile(r"(?im)\bnotice period\s*[:\-]?\s*([^\n]+)")
 _DRIVING_RE = re.compile(r"(?im)\bdriving licen[cs]e\s*[:\-]?\s*([^\n]+)")
 _CLEARANCE_RE = re.compile(r"(?im)\b(SC|DV|CTC|BPSS)\b(?:\s+clearance)?")
 
+logger = logging.getLogger(__name__)
 
 class EntityExtractor:
     """Stage 3 entity extraction pipeline with Azure-first and deterministic fallback paths."""
@@ -39,7 +41,9 @@ class EntityExtractor:
     def process(self, layout_report: LayoutReport) -> CandidateRecord:
         full_text = self._get_full_text(layout_report)
         redacted_text = redact_for_llm(full_text)
-        contact_window = self._get_contact_window(layout_report, redacted_text)
+        # Contact extraction uses UN-REDACTED text — it runs locally (never
+        # sent to LLM), and redaction strips the very data it needs to find.
+        contact_window = self._get_contact_window(layout_report, full_text)
         experience_text = self._get_section_text(layout_report, {"experience"}) or redacted_text
         education_text = self._get_section_text(layout_report, {"education", "certifications"})
 
@@ -77,12 +81,27 @@ class EntityExtractor:
 
         try:
             llm_result = self.llm_extractor.extract(redacted_text, CandidateRecord)
-        except ProviderError:
+        except ProviderError as exc:
+            logger.error(
+                "LLM extraction FAILED — using deterministic fallback only. "
+                "Endpoint=%s Deployment=%s Error: %s",
+                getattr(self.llm_extractor, "endpoint", "N/A"),
+                getattr(self.llm_extractor, "deployment", "N/A"),
+                exc,
+            )
             return deterministic_record
 
         if llm_result.validated_output is None:
+            logger.warning("LLM returned no structured output — using deterministic fallback")
             return deterministic_record
 
+        logger.info(
+            "LLM extraction succeeded: model=%s tokens=%d cost=$%.4f confidence=%.2f",
+            llm_result.model_id,
+            llm_result.token_usage,
+            llm_result.cost_usd,
+            llm_result.confidence,
+        )
         merged = self._merge_records(deterministic_record, llm_result.validated_output)
         merged.extraction_meta = ExtractionMetadata(
             provider_id=llm_result.provider_id,

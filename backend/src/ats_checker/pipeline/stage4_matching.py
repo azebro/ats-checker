@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+import logging
+
+from ats_checker.core.errors import ProviderError
 from ats_checker.core.models import CandidateRecord, MatchResult, ParsedJD
+from ats_checker.llm.azure_foundry import AzureFoundryExtractor
 from ats_checker.matchers.combined_matcher import CombinedMatcher
 from ats_checker.matchers.fuzzy_matcher import FuzzyMatcher
 from ats_checker.matchers.jd_parser import BasicJDParser
 from ats_checker.matchers.keyword_matcher import KeywordMatcher
 from ats_checker.matchers.semantic_matcher import SemanticMatcher
 from ats_checker.taxonomy import ESCOIndex, SkillNormalizer
+
+logger = logging.getLogger(__name__)
 
 
 class JDMatchingStage:
@@ -17,10 +23,12 @@ class JDMatchingStage:
         *,
         esco_index: ESCOIndex | None = None,
         skill_normalizer: SkillNormalizer | None = None,
+        llm_jd_parser: AzureFoundryExtractor | None = None,
     ) -> None:
         self.esco_index = esco_index or ESCOIndex()
         self.skill_normalizer = skill_normalizer or SkillNormalizer(self.esco_index)
         self.parser = BasicJDParser()
+        self.llm_jd_parser = llm_jd_parser or AzureFoundryExtractor()
         self.matcher = self._build_matcher(self.esco_index)
 
     @staticmethod
@@ -38,8 +46,48 @@ class JDMatchingStage:
     def process(self, candidate: CandidateRecord, jd_text: str | None) -> MatchResult | None:
         if jd_text is None or not jd_text.strip():
             return None
-        parsed_jd = self._normalize_parsed_jd(self.parser.parse(jd_text))
+
+        # Try LLM first — it handles unstructured JDs far better than
+        # the deterministic parser which only recognises rigid heading patterns.
+        parsed_jd = self._try_llm_parse(jd_text)
+        parser_used = "llm"
+
+        if parsed_jd is None:
+            parsed_jd = self.parser.parse(jd_text)
+            parser_used = "deterministic"
+
+        total_skills = len(parsed_jd.required.skills) + len(parsed_jd.preferred.skills)
+        logger.info(
+            "JD parsed (%s): %d required skills, %d preferred skills, experience=%s",
+            parser_used,
+            len(parsed_jd.required.skills),
+            len(parsed_jd.preferred.skills),
+            parsed_jd.required.experience_years,
+        )
+        if total_skills == 0:
+            logger.warning("JD parser (%s) extracted 0 skills from JD text", parser_used)
+
+        parsed_jd = self._normalize_parsed_jd(parsed_jd)
         return self.matcher.match(candidate, parsed_jd)
+
+    def _try_llm_parse(self, jd_text: str) -> ParsedJD | None:
+        try:
+            result = self.llm_jd_parser.parse(jd_text)
+            if result.validated_output is not None:
+                total = len(result.validated_output.required.skills) + len(
+                    result.validated_output.preferred.skills
+                )
+                logger.info(
+                    "LLM JD parsing succeeded: %d total skills, tokens=%d, cost=$%.4f",
+                    total,
+                    result.token_usage,
+                    result.cost_usd,
+                )
+                return result.validated_output
+            logger.warning("LLM JD parsing returned no structured output")
+        except ProviderError as exc:
+            logger.error("LLM JD parsing FAILED: %s", exc)
+        return None
 
     def run(
         self, candidate: CandidateRecord, jd_input: ParsedJD | str | None

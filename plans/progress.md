@@ -1,7 +1,7 @@
 # Development Progress — ATS CV Validator
 
-> **Last updated:** 12 April 2026
-> **Backend tests:** 330 passed, 1 skipped | **Source files:** 65+ Python modules, 22+ test modules | **Frontend:** 17 TypeScript source files, 10 test files (52 tests)
+> **Last updated:** 13 April 2026
+> **Backend tests:** 320 passed, 0 skipped | **Source files:** 65+ Python modules, 22+ test modules | **Frontend:** 17 TypeScript source files, 10 test files (52 tests)
 
 ---
 
@@ -16,6 +16,7 @@
 | **4** | Advanced Features | ✅ Complete | ATS simulation, cover letter validation, CLI |
 | **5** | Production Readiness | ✅ Complete | SkillNormalizer wiring, CD/IaC fix, frontend tests, SQL persistence, taxonomy expansion |
 | **6** | Hardening + Scale | 📋 Planned | Auth, async queue, IaC security, E2E tests, multilingual, Redis cache |
+| **7** | Deployment Streamlining | 📋 Planned | Independent container deploys, change-aware CD, build acceleration, dev hot-reload |
 
 ---
 
@@ -27,8 +28,8 @@
 - [x] Private networking (VNet + 4 subnets + private endpoints)
 - [x] Managed Identity for inter-service auth
 - [x] Key Vault, Log Analytics, App Insights, Service Bus
-- [x] GPU compute module (ACI shared / VM dedicated)
-- [x] Container Apps (API + Worker) with autoscaling
+- [ ] GPU compute module (ACI shared / VM dedicated) — placeholder only: CPU-only ACI, no GPU SKU, VM path is a stub
+- [x] Container Apps (API + Worker) with autoscaling — Worker is a queue-listener skeleton; processing not wired
 
 ### 0.2 Project Scaffold
 - [x] Python 3.13 + uv + pyproject.toml
@@ -48,8 +49,8 @@
 - [x] OIDC auth with Azure (client-id, tenant-id, subscription-id)
 
 ### 0.4 Deployment Scripts
-- [x] `deploy.sh` — backend infrastructure (7-step: validate → deploy → build → activate → health check)
-- [x] `deploy-frontend.sh` — frontend Container App (5-step: discover → build → deploy → health check)
+- [x] `deploy.sh` — backend infrastructure (8-step: prerequisites → validate → deploy → discover ACR → build → re-deploy with images → get outputs → health check)
+- [x] `deploy-frontend.sh` — frontend Container App (6-step: prerequisites → discover infra → build → deploy → retrieve URL → health check)
 
 ---
 
@@ -85,8 +86,8 @@
 - [x] Education extraction (UK qualifications: GCSEs, A-Levels, BSc/BA Hons, etc.)
 - [x] Skills, certifications, languages extraction
 - [x] UK-specific fields (right-to-work, notice period, driving licence, security clearance)
-- [x] Azure Foundry LLM integration with privacy redaction before sending
-- [x] Cost tracking (tokens + USD per call)
+- [x] Azure Foundry LLM integration with privacy redaction before sending — code implemented but requires `AZURE_OPENAI_ENDPOINT` to be configured; falls back to deterministic extraction without it
+- [x] Cost tracking (tokens + USD per call) — code implemented, activates only when LLM path is used
 - [x] Fallback merging (LLM preferred, deterministic fills gaps)
 
 ### Sprint 1.4 — Scoring Engine (Stage 5)
@@ -158,7 +159,7 @@
 - [x] Responsive design (mobile-first)
 - [x] Error boundaries + loading skeletons
 - [x] Exponential backoff polling (800ms → 9s)
-- [ ] Frontend tests + CI job (⬜ deferred #23)
+- [x] Frontend tests (10 test files, 52 tests) + CI job
 - [ ] AbortController timeouts on API calls (⬜ deferred #26)
 
 ---
@@ -185,7 +186,7 @@
 - [x] Rate limiting
 - [x] Docker multi-stage build (slim runtime)
 - [ ] Redis cache backend (optional, not wired)
-- [ ] Azure SQL job persistence (configured, not wired — in-memory only)
+- [ ] Azure SQL job persistence — `SQLJobManager` is fully implemented with SQLAlchemy queries, Alembic migrations exist, but not wired into FastAPI startup; runtime uses in-memory `JobManager`
 - [ ] Load testing at scale
 - [ ] Database connection pooling
 
@@ -195,18 +196,17 @@
 
 | Category | Count | Status |
 |----------|-------|--------|
-| Unit tests | ~290 | ✅ Passing |
-| Regression tests | ~10 | ✅ Passing |
-| Bake-off tests | ~8 | ✅ Passing (1 skipped — needs Azure endpoint) |
+| Unit tests | 320 | ✅ Passing |
+| Bake-off tests | ~8 | ✅ Passing (needs Azure endpoint for full run) |
 | Integration tests | Framework ready | 🟡 Needs Azure services |
-| Frontend tests | 0 | ❌ Not started |
+| Frontend tests | 52 (10 files) | ✅ Passing |
 | E2E tests (Playwright) | 0 | ❌ Not started |
 
-**Backend: 308 passed, 1 skipped** (as of 12 April 2026)
+**Backend: 320 passed, 0 skipped** | **Frontend: 52 passed** (as of 13 April 2026)
 
 ---
 
-## Open Deferred Findings (24 items)
+## Open Deferred Findings (23 items — 1 resolved)
 
 Tracked from rubber-duck review on 12 April 2026 — see [`deferred.md`](deferred.md) for full details.
 
@@ -229,7 +229,7 @@ Tracked from rubber-duck review on 12 April 2026 — see [`deferred.md`](deferre
 | # | Finding | Priority |
 |---|---------|----------|
 | 18 | Cover letter endpoint treats binary PDF as UTF-8 | 🟡 |
-| 23 | Frontend has no tests, no CI job | 🟡 |
+| ~~23~~ | ~~Frontend has no tests, no CI job~~ | ✅ Resolved — 10 test files, 52 tests, CI job exists |
 | 24 | Storage lifecycle doesn't guarantee 24h deletion | 🟡 |
 | 25 | Frontend renders loading + error simultaneously | 🟡 |
 | 26 | Frontend API calls have no timeout/abort | 🟡 |
@@ -243,7 +243,7 @@ Tracked from rubber-duck review on 12 April 2026 — see [`deferred.md`](deferre
 
 1. **Wire SkillNormalizer into pipeline** — Phase 5, Sprint 5.1
 2. **Reconcile CD/IaC deployment topology** — Phase 5, Sprint 5.2
-3. **Frontend CI + tests** — Phase 5, Sprint 5.3
+3. ~~**Frontend CI + tests**~~ — ✅ Resolved (10 test files, 52 tests, CI job exists)
 4. **Azure SQL job persistence** — Phase 5, Sprint 5.4
 5. **UK SOC 2020 + ESCO taxonomy expansion** — Phase 5, Sprint 5.5
 6. **Auth layer for GDPR endpoints** (#4) — Phase 6, Sprint 6.1

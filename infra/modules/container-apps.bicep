@@ -28,6 +28,10 @@ param aiSearchName string
 param aiSearchEndpoint string
 param aiFoundryName string
 param aiFoundryEndpoint string
+
+@description('Logical model deployment name within AI Foundry.')
+param aiFoundryDeploymentName string
+
 param serviceBusNamespaceName string
 param serviceBusQueueName string
 param bootstrapIdentityResourceId string
@@ -199,6 +203,10 @@ resource apiApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
               value: aiFoundryEndpoint
             }
             {
+              name: 'AZURE_OPENAI_DEPLOYMENT'
+              value: aiFoundryDeploymentName
+            }
+            {
               name: 'AI_SEARCH_ENDPOINT'
               value: aiSearchEndpoint
             }
@@ -295,6 +303,10 @@ resource workerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
             {
               name: 'AZURE_OPENAI_ENDPOINT'
               value: aiFoundryEndpoint
+            }
+            {
+              name: 'AZURE_OPENAI_DEPLOYMENT'
+              value: aiFoundryDeploymentName
             }
             {
               name: 'AI_SEARCH_ENDPOINT'
