@@ -215,6 +215,8 @@ class WorkEntry(ModelBase):
     skills: list[str] = Field(
         default_factory=list, validation_alias=AliasChoices("skills", "extracted_skills")
     )
+    soc_code: str | None = None
+    soc_title: str | None = None
 
 
 class EducationEntry(ModelBase):

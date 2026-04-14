@@ -67,6 +67,7 @@ class PipelineOrchestrator:
         self.stage4 = JDMatchingStage(
             esco_index=self.esco_index,
             skill_normalizer=self.skill_normalizer,
+            crosswalk=self.crosswalk,
         )
         self.stage5 = ScoringStage()
         self.language_detector = LanguageDetector()
@@ -141,6 +142,7 @@ class PipelineOrchestrator:
                 lambda: self.stage3.run(layout_report),
             )
             candidate = self._normalize_skills(candidate)
+            candidate = self._classify_occupations(candidate)
 
             current_stage = JobStage.MATCHING
             self.job_manager.update_status(
@@ -275,6 +277,7 @@ class PipelineOrchestrator:
                 lambda: self.stage3.run(layout_report),
             )
             candidate = self._normalize_skills(candidate)
+            candidate = self._classify_occupations(candidate)
 
             if self.audit_logger is not None:
                 text = (
@@ -424,4 +427,18 @@ class PipelineOrchestrator:
             normalized_skill.model_copy(update={"proficiency": original.proficiency})
             for original, normalized_skill in zip(candidate.skills, normalized, strict=False)
         ]
+        return candidate
+
+    def _classify_occupations(self, candidate: CandidateRecord) -> CandidateRecord:
+        """Classify job titles in work entries to UK SOC 2020 codes."""
+        if not candidate.experience:
+            return candidate
+
+        for entry in candidate.experience:
+            if not entry.title or entry.soc_code is not None:
+                continue
+            matches = self.soc_index.search(entry.title, limit=1)
+            if matches:
+                entry.soc_code = matches[0].code
+                entry.soc_title = matches[0].title
         return candidate

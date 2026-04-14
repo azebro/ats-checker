@@ -10,7 +10,7 @@ from ats_checker.matchers.fuzzy_matcher import FuzzyMatcher
 from ats_checker.matchers.jd_parser import BasicJDParser
 from ats_checker.matchers.keyword_matcher import KeywordMatcher
 from ats_checker.matchers.semantic_matcher import SemanticMatcher
-from ats_checker.taxonomy import ESCOIndex, SkillNormalizer
+from ats_checker.taxonomy import CrosswalkRepository, ESCOIndex, SkillNormalizer
 
 logger = logging.getLogger(__name__)
 
@@ -23,10 +23,12 @@ class JDMatchingStage:
         *,
         esco_index: ESCOIndex | None = None,
         skill_normalizer: SkillNormalizer | None = None,
+        crosswalk: CrosswalkRepository | None = None,
         llm_jd_parser: AzureFoundryExtractor | None = None,
     ) -> None:
         self.esco_index = esco_index or ESCOIndex()
         self.skill_normalizer = skill_normalizer or SkillNormalizer(self.esco_index)
+        self.crosswalk = crosswalk
         self.parser = BasicJDParser()
         self.llm_jd_parser = llm_jd_parser or AzureFoundryExtractor()
         self.matcher = self._build_matcher(self.esco_index)
@@ -67,6 +69,7 @@ class JDMatchingStage:
             logger.warning("JD parser (%s) extracted 0 skills from JD text", parser_used)
 
         parsed_jd = self._normalize_parsed_jd(parsed_jd)
+        parsed_jd = self._enrich_from_crosswalk(candidate, parsed_jd)
         return self.matcher.match(candidate, parsed_jd)
 
     def _try_llm_parse(self, jd_text: str) -> ParsedJD | None:
@@ -126,3 +129,58 @@ class JDMatchingStage:
             seen.add(normalized_name)
             normalized_skills.append(normalized_name)
         return normalized_skills
+
+    def _enrich_from_crosswalk(self, candidate: CandidateRecord, parsed_jd: ParsedJD) -> ParsedJD:
+        """Add occupation-typical skills from the crosswalk as preferred skills.
+
+        For each SOC-classified work entry, look up related ESCO skills via
+        the crosswalk and add high-confidence matches as preferred ("nice to
+        have") skills on the JD.  This improves gap analysis by surfacing
+        occupation-relevant skills the candidate may be missing.
+        """
+        if self.crosswalk is None:
+            return parsed_jd
+
+        soc_codes: set[str] = set()
+        for entry in candidate.experience:
+            if entry.soc_code:
+                soc_codes.add(entry.soc_code)
+
+        if not soc_codes:
+            return parsed_jd
+
+        existing: set[str] = {s.lower() for s in parsed_jd.required.skills}
+        existing |= {s.lower() for s in parsed_jd.preferred.skills}
+        existing |= {s.lower() for s in parsed_jd.preferred.nice_to_have}
+
+        extra_skills: list[str] = []
+        for soc_code in soc_codes:
+            mappings = self.crosswalk.map_soc_to_esco(soc_code)
+            for mapping in mappings:
+                if mapping.confidence < 0.70 or mapping.reviewer_status == "rejected":
+                    continue
+                skill = self.esco_index.lookup_uri(mapping.esco_uri)
+                if skill is None:
+                    continue
+                label = skill.preferred_label
+                if label.lower() not in existing:
+                    existing.add(label.lower())
+                    extra_skills.append(label)
+
+        if not extra_skills:
+            return parsed_jd
+
+        logger.info(
+            "Crosswalk enrichment: added %d occupation-relevant preferred skills from %d SOC codes",
+            len(extra_skills),
+            len(soc_codes),
+        )
+        return parsed_jd.model_copy(
+            update={
+                "preferred": parsed_jd.preferred.model_copy(
+                    update={
+                        "nice_to_have": parsed_jd.preferred.nice_to_have + extra_skills,
+                    }
+                ),
+            }
+        )
