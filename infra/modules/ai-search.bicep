@@ -39,7 +39,7 @@ resource search 'Microsoft.Search/searchServices@2023-11-01' = {
     publicNetworkAccess: privateEndpointEnabled ? 'disabled' : 'enabled'
     replicaCount: 1
     partitionCount: 1
-    disableLocalAuth: false
+    disableLocalAuth: true
     semanticSearch: sku == 'free' ? 'disabled' : 'standard'
   }
 }

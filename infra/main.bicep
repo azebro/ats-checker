@@ -96,6 +96,9 @@ param serviceBusQueueName string = 'cv-validation-jobs'
 @description('Deploy private endpoints where the chosen SKU supports them.')
 param enablePrivateEndpoints bool = true
 
+@description('Deploy the GPU ACI placeholder for OCR workloads. Disable in dev/test to save costs.')
+param enableGpuCompute bool = false
+
 @description('OpenAI model name to deploy in AI Foundry (e.g. gpt-4o, gpt-5.3-chat).')
 param aiModelName string = 'gpt-4o'
 
@@ -158,9 +161,6 @@ module networking './modules/networking.bicep' = {
 
 module managedIdentity './modules/managed-identity.bicep' = {
   name: 'managed-identity-${environment}'
-  dependsOn: [
-    networking
-  ]
   params: {
     environment: environment
     location: location
@@ -179,6 +179,8 @@ module keyVault './modules/key-vault.bicep' = {
     privateEndpointSubnetId: networking.outputs.privateEndpointSubnetId
     privateDnsZoneId: networking.outputs.privateDnsZoneIds.keyVault
     enablePrivateEndpoint: enablePrivateEndpoints
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    enableLock: environment == 'prod'
   }
 }
 
@@ -205,9 +207,6 @@ module appInsights './modules/app-insights.bicep' = {
 
 module containerRegistry './modules/container-registry.bicep' = {
   name: 'container-registry-${environment}'
-  dependsOn: [
-    appInsights
-  ]
   params: {
     environment: environment
     location: location
@@ -222,9 +221,6 @@ module containerRegistry './modules/container-registry.bicep' = {
 
 module sqlDatabase './modules/sql-database.bicep' = {
   name: 'sql-database-${environment}'
-  dependsOn: [
-    containerRegistry
-  ]
   params: {
     environment: environment
     location: location
@@ -235,14 +231,14 @@ module sqlDatabase './modules/sql-database.bicep' = {
     databaseSku: sqlDatabaseSku
     privateEndpointSubnetId: networking.outputs.privateEndpointSubnetId
     privateDnsZoneId: networking.outputs.privateDnsZoneIds.sql
+    enablePrivateEndpoint: enablePrivateEndpoints
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    enableLock: environment == 'prod'
   }
 }
 
 module storageAccount './modules/storage-account.bicep' = {
   name: 'storage-account-${environment}'
-  dependsOn: [
-    sqlDatabase
-  ]
   params: {
     environment: environment
     location: location
@@ -253,14 +249,13 @@ module storageAccount './modules/storage-account.bicep' = {
     privateEndpointSubnetId: networking.outputs.privateEndpointSubnetId
     privateDnsZoneId: networking.outputs.privateDnsZoneIds.blob
     enablePrivateEndpoint: enablePrivateEndpoints
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    enableLock: environment == 'prod'
   }
 }
 
 module aiSearch './modules/ai-search.bicep' = {
   name: 'ai-search-${environment}'
-  dependsOn: [
-    storageAccount
-  ]
   params: {
     environment: environment
     location: location
@@ -275,9 +270,6 @@ module aiSearch './modules/ai-search.bicep' = {
 
 module aiFoundry './modules/ai-foundry.bicep' = {
   name: 'ai-foundry-${environment}'
-  dependsOn: [
-    aiSearch
-  ]
   params: {
     environment: environment
     location: location
@@ -302,9 +294,6 @@ module aiModelDeployment './modules/ai-model-deployment.bicep' = {
 
 module serviceBus './modules/service-bus.bicep' = {
   name: 'service-bus-${environment}'
-  dependsOn: [
-    aiFoundry
-  ]
   params: {
     environment: environment
     location: location
@@ -318,11 +307,8 @@ module serviceBus './modules/service-bus.bicep' = {
   }
 }
 
-module gpuCompute './modules/gpu-compute.bicep' = {
+module gpuCompute './modules/gpu-compute.bicep' = if (enableGpuCompute) {
   name: 'gpu-compute-${environment}'
-  dependsOn: [
-    serviceBus
-  ]
   params: {
     environment: environment
     location: location
@@ -364,7 +350,6 @@ module acrBuildWorker './modules/acr-build.bicep' = {
 module containerApps './modules/container-apps.bicep' = {
   name: 'container-apps-${environment}'
   dependsOn: [
-    gpuCompute
     acrBuildApi
     acrBuildWorker
   ]
@@ -375,8 +360,6 @@ module containerApps './modules/container-apps.bicep' = {
     tags: commonTags
     containerAppsSubnetId: networking.outputs.containerAppsSubnetId
     logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
-    logAnalyticsCustomerId: logAnalytics.outputs.customerId
-    logAnalyticsSharedKey: logAnalytics.outputs.sharedKey
     appInsightsConnectionString: appInsights.outputs.connectionString
     acrName: containerRegistry.outputs.name
     acrLoginServer: containerRegistry.outputs.loginServer
@@ -411,6 +394,24 @@ module containerApps './modules/container-apps.bicep' = {
   }
 }
 
+module frontendApp './modules/frontend-app.bicep' = {
+  name: 'frontend-app-${environment}'
+  dependsOn: [
+    acrBuildApi
+  ]
+  params: {
+    environment: environment
+    location: location
+    namePrefix: namePrefix
+    tags: commonTags
+    managedEnvironmentId: containerApps.outputs.environmentId
+    acrLoginServer: containerRegistry.outputs.loginServer
+    bootstrapIdentityResourceId: managedIdentity.outputs.resourceId
+    apiUrl: containerApps.outputs.apiUrl
+    imageTag: imageTag
+  }
+}
+
 output resourceIds object = {
   network: networking.outputs.vnetId
   managedIdentity: managedIdentity.outputs.resourceId
@@ -424,10 +425,11 @@ output resourceIds object = {
   aiSearch: aiSearch.outputs.resourceId
   aiFoundry: aiFoundry.outputs.resourceId
   serviceBus: serviceBus.outputs.resourceId
-  gpuCompute: gpuCompute.outputs.gpuComputeId
+  gpuCompute: enableGpuCompute ? gpuCompute!.outputs.gpuComputeId : 'disabled'
   containerAppsEnvironment: containerApps.outputs.environmentId
   apiApp: containerApps.outputs.apiAppId
   workerApp: containerApps.outputs.workerAppId
+  frontendApp: frontendApp.outputs.frontendAppId
 }
 
 output connectionDetails object = {
@@ -441,6 +443,7 @@ output connectionDetails object = {
   keyVaultUri: keyVault.outputs.vaultUri
   serviceBusNamespace: serviceBus.outputs.fullyQualifiedNamespace
   serviceBusQueue: serviceBus.outputs.queueName
-  gpuEndpoint: gpuCompute.outputs.endpoint
+  gpuEndpoint: enableGpuCompute ? gpuCompute!.outputs.endpoint : 'disabled'
+  frontendUrl: frontendApp.outputs.frontendUrl
 }
 

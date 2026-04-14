@@ -41,7 +41,7 @@ resource namespace 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
   properties: {
     publicNetworkAccess: privateEndpointEnabled ? 'Disabled' : 'Enabled'
     minimumTlsVersion: '1.2'
-    disableLocalAuth: false
+    disableLocalAuth: true
   }
 }
 

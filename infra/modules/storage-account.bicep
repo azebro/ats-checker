@@ -19,6 +19,8 @@ param blobContainerName string = 'uploads'
 param privateEndpointSubnetId string
 param privateDnsZoneId string
 param enablePrivateEndpoint bool = true
+param logAnalyticsWorkspaceId string = ''
+param enableLock bool = false
 
 var commonTags = union(tags, {
   project: 'ats-checker'
@@ -139,6 +141,35 @@ resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneG
         }
       }
     ]
+  }
+}
+
+resource storageDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (logAnalyticsWorkspaceId != '') {
+  name: 'diag-${storage.name}-blob'
+  scope: blobService
+  properties: {
+    workspaceId: logAnalyticsWorkspaceId
+    logs: [
+      {
+        categoryGroup: 'allLogs'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'Transaction'
+        enabled: true
+      }
+    ]
+  }
+}
+
+resource storageLock 'Microsoft.Authorization/locks@2020-05-01' = if (enableLock) {
+  name: 'lock-${storage.name}'
+  scope: storage
+  properties: {
+    level: 'CanNotDelete'
+    notes: 'Prevent accidental deletion of production Storage Account.'
   }
 }
 

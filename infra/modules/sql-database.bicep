@@ -24,6 +24,9 @@ param databaseSku string = 'S0'
 
 param privateEndpointSubnetId string
 param privateDnsZoneId string
+param enablePrivateEndpoint bool = true
+param logAnalyticsWorkspaceId string = ''
+param enableLock bool = false
 
 var commonTags = union(tags, {
   project: 'ats-checker'
@@ -40,7 +43,7 @@ resource sqlServer 'Microsoft.Sql/servers@2023-08-01-preview' = {
   tags: commonTags
   properties: {
     version: '12.0'
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: enablePrivateEndpoint ? 'Disabled' : 'Enabled'
     minimalTlsVersion: '1.2'
     administrators: {
       administratorType: 'ActiveDirectory'
@@ -69,7 +72,7 @@ resource database 'Microsoft.Sql/servers/databases@2022-05-01-preview' = {
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = if (enablePrivateEndpoint) {
   name: 'pe-${sqlServer.name}'
   location: location
   tags: commonTags
@@ -91,7 +94,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
   }
 }
 
-resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = if (enablePrivateEndpoint) {
   parent: privateEndpoint
   name: 'default'
   properties: {
@@ -103,6 +106,35 @@ resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneG
         }
       }
     ]
+  }
+}
+
+resource sqlDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (logAnalyticsWorkspaceId != '') {
+  name: 'diag-${databaseName}'
+  scope: database
+  properties: {
+    workspaceId: logAnalyticsWorkspaceId
+    logs: [
+      {
+        categoryGroup: 'allLogs'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'Basic'
+        enabled: true
+      }
+    ]
+  }
+}
+
+resource sqlLock 'Microsoft.Authorization/locks@2020-05-01' = if (enableLock) {
+  name: 'lock-${sqlServer.name}'
+  scope: sqlServer
+  properties: {
+    level: 'CanNotDelete'
+    notes: 'Prevent accidental deletion of production SQL Server.'
   }
 }
 

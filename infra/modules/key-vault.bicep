@@ -11,6 +11,8 @@ param tags object = {}
 param privateEndpointSubnetId string
 param privateDnsZoneId string
 param enablePrivateEndpoint bool = true
+param logAnalyticsWorkspaceId string = ''
+param enableLock bool = false
 
 var commonTags = union(tags, {
   project: 'ats-checker'
@@ -74,6 +76,35 @@ resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneG
         }
       }
     ]
+  }
+}
+
+resource kvDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (logAnalyticsWorkspaceId != '') {
+  name: 'diag-${vault.name}'
+  scope: vault
+  properties: {
+    workspaceId: logAnalyticsWorkspaceId
+    logs: [
+      {
+        categoryGroup: 'allLogs'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+resource kvLock 'Microsoft.Authorization/locks@2020-05-01' = if (enableLock) {
+  name: 'lock-${vault.name}'
+  scope: vault
+  properties: {
+    level: 'CanNotDelete'
+    notes: 'Prevent accidental deletion of production Key Vault.'
   }
 }
 

@@ -211,10 +211,10 @@ resource dnsLinks 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06
 }]
 
 output vnetId string = vnet.id
-output containerAppsSubnetId string = vnet.properties.subnets[0].id
-output gpuSubnetId string = vnet.properties.subnets[1].id
-output dataSubnetId string = vnet.properties.subnets[2].id
-output privateEndpointSubnetId string = vnet.properties.subnets[3].id
+output containerAppsSubnetId string = '${vnet.id}/subnets/container-apps'
+output gpuSubnetId string = '${vnet.id}/subnets/gpu'
+output dataSubnetId string = '${vnet.id}/subnets/data'
+output privateEndpointSubnetId string = '${vnet.id}/subnets/private-endpoints'
 output privateDnsZoneIds object = {
   sql: dnsZones[0].id
   acr: dnsZones[1].id

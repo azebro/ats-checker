@@ -11,9 +11,6 @@ param tags object = {}
 
 param containerAppsSubnetId string
 param logAnalyticsWorkspaceId string
-param logAnalyticsCustomerId string
-@secure()
-param logAnalyticsSharedKey string
 param appInsightsConnectionString string
 param acrName string
 param acrLoginServer string
@@ -64,6 +61,65 @@ var serviceBusReceiverRoleId = subscriptionResourceId('Microsoft.Authorization/r
 var cognitiveServicesUserRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a97b65f3-24c7-4388-baec-2e87135dc908')
 var searchDataContributorRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
 
+var sharedEnvVars = [
+  {
+    name: 'ENVIRONMENT'
+    value: environment
+  }
+  {
+    name: 'APP_INSIGHTS_CONNECTION_STRING'
+    value: appInsightsConnectionString
+  }
+  {
+    name: 'KEY_VAULT_URL'
+    value: keyVaultUri
+  }
+  {
+    name: 'SQL_SERVER_NAME'
+    value: sqlServerName
+  }
+  {
+    name: 'SQL_SERVER_FQDN'
+    value: sqlServerFqdn
+  }
+  {
+    name: 'SQL_DATABASE_NAME'
+    value: sqlDatabaseName
+  }
+  {
+    name: 'STORAGE_ACCOUNT_NAME'
+    value: storageAccountName
+  }
+  {
+    name: 'BLOB_CONTAINER_NAME'
+    value: blobContainerName
+  }
+  {
+    name: 'SERVICE_BUS_NAMESPACE'
+    value: serviceBusNamespaceName
+  }
+  {
+    name: 'SERVICE_BUS_QUEUE'
+    value: serviceBusQueueName
+  }
+  {
+    name: 'AZURE_OPENAI_ENDPOINT'
+    value: aiFoundryEndpoint
+  }
+  {
+    name: 'AZURE_OPENAI_DEPLOYMENT'
+    value: aiFoundryDeploymentName
+  }
+  {
+    name: 'AI_SEARCH_ENDPOINT'
+    value: aiSearchEndpoint
+  }
+  {
+    name: 'BOOTSTRAP_IDENTITY_CLIENT_ID'
+    value: bootstrapIdentityClientId
+  }
+]
+
 resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
   name: acrName
 }
@@ -94,11 +150,7 @@ resource managedEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
   tags: commonTags
   properties: {
     appLogsConfiguration: {
-      destination: 'log-analytics'
-      logAnalyticsConfiguration: {
-        customerId: logAnalyticsCustomerId
-        sharedKey: logAnalyticsSharedKey
-      }
+      destination: 'azure-monitor'
     }
     vnetConfiguration: {
       infrastructureSubnetId: containerAppsSubnetId
@@ -157,62 +209,35 @@ resource apiApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
             cpu: json(apiCpu)
             memory: apiMemory
           }
-          env: [
+          env: sharedEnvVars
+          probes: [
             {
-              name: 'ENVIRONMENT'
-              value: environment
+              type: 'Startup'
+              httpGet: {
+                path: '/api/v1/health'
+                port: 8000
+              }
+              initialDelaySeconds: 3
+              periodSeconds: 5
+              failureThreshold: 10
             }
             {
-              name: 'APP_INSIGHTS_CONNECTION_STRING'
-              value: appInsightsConnectionString
+              type: 'Liveness'
+              httpGet: {
+                path: '/api/v1/health'
+                port: 8000
+              }
+              initialDelaySeconds: 10
+              periodSeconds: 30
             }
             {
-              name: 'KEY_VAULT_URL'
-              value: keyVaultUri
-            }
-            {
-              name: 'SQL_SERVER_NAME'
-              value: sqlServerName
-            }
-            {
-              name: 'SQL_SERVER_FQDN'
-              value: sqlServerFqdn
-            }
-            {
-              name: 'SQL_DATABASE_NAME'
-              value: sqlDatabaseName
-            }
-            {
-              name: 'STORAGE_ACCOUNT_NAME'
-              value: storageAccountName
-            }
-            {
-              name: 'BLOB_CONTAINER_NAME'
-              value: blobContainerName
-            }
-            {
-              name: 'SERVICE_BUS_NAMESPACE'
-              value: serviceBusNamespaceName
-            }
-            {
-              name: 'SERVICE_BUS_QUEUE'
-              value: serviceBusQueueName
-            }
-            {
-              name: 'AZURE_OPENAI_ENDPOINT'
-              value: aiFoundryEndpoint
-            }
-            {
-              name: 'AZURE_OPENAI_DEPLOYMENT'
-              value: aiFoundryDeploymentName
-            }
-            {
-              name: 'AI_SEARCH_ENDPOINT'
-              value: aiSearchEndpoint
-            }
-            {
-              name: 'BOOTSTRAP_IDENTITY_CLIENT_ID'
-              value: bootstrapIdentityClientId
+              type: 'Readiness'
+              httpGet: {
+                path: '/api/v1/health'
+                port: 8000
+              }
+              initialDelaySeconds: 5
+              periodSeconds: 10
             }
           ]
         }
@@ -255,68 +280,12 @@ resource workerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
             cpu: json(workerCpu)
             memory: workerMemory
           }
-          env: [
-            {
-              name: 'ENVIRONMENT'
-              value: environment
-            }
+          env: concat(sharedEnvVars, [
             {
               name: 'WORKER_MODE'
               value: 'true'
             }
-            {
-              name: 'APP_INSIGHTS_CONNECTION_STRING'
-              value: appInsightsConnectionString
-            }
-            {
-              name: 'KEY_VAULT_URL'
-              value: keyVaultUri
-            }
-            {
-              name: 'SQL_SERVER_NAME'
-              value: sqlServerName
-            }
-            {
-              name: 'SQL_SERVER_FQDN'
-              value: sqlServerFqdn
-            }
-            {
-              name: 'SQL_DATABASE_NAME'
-              value: sqlDatabaseName
-            }
-            {
-              name: 'STORAGE_ACCOUNT_NAME'
-              value: storageAccountName
-            }
-            {
-              name: 'BLOB_CONTAINER_NAME'
-              value: blobContainerName
-            }
-            {
-              name: 'SERVICE_BUS_NAMESPACE'
-              value: serviceBusNamespaceName
-            }
-            {
-              name: 'SERVICE_BUS_QUEUE'
-              value: serviceBusQueueName
-            }
-            {
-              name: 'AZURE_OPENAI_ENDPOINT'
-              value: aiFoundryEndpoint
-            }
-            {
-              name: 'AZURE_OPENAI_DEPLOYMENT'
-              value: aiFoundryDeploymentName
-            }
-            {
-              name: 'AI_SEARCH_ENDPOINT'
-              value: aiSearchEndpoint
-            }
-            {
-              name: 'BOOTSTRAP_IDENTITY_CLIENT_ID'
-              value: bootstrapIdentityClientId
-            }
-          ]
+          ])
         }
       ]
       scale: {
