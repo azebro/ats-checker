@@ -6,7 +6,10 @@ from alembic import context
 from sqlalchemy import pool
 
 from ats_checker.core.config import get_settings
-from ats_checker.persistence.database import build_database_url_from_config, create_engine_from_config
+from ats_checker.persistence.database import (
+    build_database_url_from_config,
+    create_engine_from_config,
+)
 from ats_checker.persistence.tables import metadata
 
 config = context.config
