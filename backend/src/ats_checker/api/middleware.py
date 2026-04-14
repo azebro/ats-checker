@@ -21,10 +21,12 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         app: Any,
         requests_per_minute: int = 60,
         burst_limit: int = 10,
+        trusted_proxies: set[str] | None = None,
     ) -> None:
         super().__init__(app)
         self.requests_per_minute = requests_per_minute
         self.burst_limit = burst_limit
+        self.trusted_proxies = trusted_proxies or set()
         self._lock = Lock()
         self._requests: dict[str, list[float]] = defaultdict(list)
 
@@ -47,10 +49,11 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         return response
 
     def _get_client_ip(self, request: Request) -> str:
+        client_host = request.client.host if request.client else "unknown"
         forwarded = request.headers.get("X-Forwarded-For")
-        if forwarded:
+        if forwarded and client_host in self.trusted_proxies:
             return forwarded.split(",")[0].strip()
-        return request.client.host if request.client else "unknown"
+        return client_host
 
     def _is_rate_limited(self, client_ip: str) -> bool:
         now = time.monotonic()

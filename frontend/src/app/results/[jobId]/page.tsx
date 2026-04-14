@@ -97,6 +97,7 @@ export default function ResultsPage({ params }: ResultsPageProps) {
       setActionError(
         caughtError instanceof Error ? caughtError.message : "Delete request failed."
       );
+    } finally {
       setActionState("idle");
     }
   }
@@ -144,7 +145,7 @@ export default function ResultsPage({ params }: ResultsPageProps) {
         {job ? (
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="rounded-full bg-slate-950 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
-              {job.result?.mode === "full_score" ? "Full Score" : "Standalone"}
+              {job.result ? (job.result.mode === "full_score" ? "Full Score" : "Standalone") : job.status}
             </span>
             <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700 ring-1 ring-slate-200">
               {job.market_profile.name}

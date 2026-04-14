@@ -531,7 +531,21 @@ async def validate_cover_letter(
             detail={"code": "empty_file", "message": "Uploaded file is empty."},
         )
 
-    cl_text = content.decode("utf-8", errors="replace")
+    cl_text: str
+    filename = file.filename or "cover-letter"
+    content_type = file.content_type or "application/octet-stream"
+    detected = detect_file_format(content, filename, content_type=content_type)
+    if detected.format in {FileFormat.PDF, FileFormat.DOCX}:
+        cl_input = FileInput(
+            content=content,
+            filename=filename,
+            content_type=content_type,
+            market_context=MarketContext(),
+        )
+        parse_result = FileTriageStage().run(cl_input)
+        cl_text = parse_result.reading_order_text or parse_result.raw_text
+    else:
+        cl_text = content.decode("utf-8", errors="replace")
 
     from ats_checker.scoring.cover_letter import CoverLetterValidator
 
@@ -545,10 +559,16 @@ async def validate_cover_letter(
 
     candidate = None
     if job_id.strip():
-        job = job_manager.get_job(job_id)
-        if job is not None and job.result is not None:
-            # Candidate is not persisted on ScoreReport; skip consistency for API
-            pass
+        raise HTTPException(
+            status_code=status.HTTP_501_NOT_IMPLEMENTED,
+            detail={
+                "code": "candidate_context_unavailable",
+                "message": (
+                    "Cover-letter consistency checks require persisted candidate "
+                    "extraction data, which is not currently stored with validation jobs."
+                ),
+            },
+        )
 
     result = validator.validate(cl_text, candidate=candidate, parsed_jd=parsed_jd)
     return {

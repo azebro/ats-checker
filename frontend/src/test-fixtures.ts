@@ -154,6 +154,7 @@ export const sampleReport: ScoreReport = {
 };
 
 export function createJobResponse(overrides: Partial<JobResponse> = {}): JobResponse {
+  const { result: resultOverride, error: errorOverride, ...rest } = overrides;
   const hasResultOverride = Object.prototype.hasOwnProperty.call(overrides, "result");
   const hasErrorOverride = Object.prototype.hasOwnProperty.call(overrides, "error");
 
@@ -162,13 +163,13 @@ export function createJobResponse(overrides: Partial<JobResponse> = {}): JobResp
     status: "completed",
     current_stage: "scoring",
     blob_uri: "https://example.test/cv.pdf",
-    market_profile: overrides.market_profile ?? sampleProfiles[0],
+    market_profile: rest.market_profile ?? sampleProfiles[0],
     created_at: "2026-01-01T09:00:00Z",
     updated_at: "2026-01-01T09:05:00Z",
     completed_at: "2026-01-01T09:05:00Z",
     retry_count: 0,
-    error: hasErrorOverride ? (overrides.error ?? null) : null,
-    result: hasResultOverride ? (overrides.result ?? null) : sampleReport,
+    error: hasErrorOverride ? (errorOverride ?? null) : null,
+    result: hasResultOverride ? (resultOverride ?? null) : sampleReport,
     pipeline_version: "1.0.0",
     model_id: "claude",
     prompt_hash: "hash",
@@ -178,6 +179,6 @@ export function createJobResponse(overrides: Partial<JobResponse> = {}): JobResp
     },
     fallback_used: false,
     cost_usd: 0.12,
-    ...overrides
+    ...rest
   };
 }

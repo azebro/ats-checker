@@ -28,6 +28,7 @@ export function useValidation(initialJobId?: string): UseValidationResult {
   const [error, setError] = useState<string | null>(null);
   const attemptRef = useRef(0);
   const timerRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
   const clearTimer = useCallback((): void => {
     if (timerRef.current !== null) {
@@ -39,6 +40,9 @@ export function useValidation(initialJobId?: string): UseValidationResult {
   const pollOnce = useCallback(async (activeJobId: string): Promise<void> => {
     try {
       const nextJob = await getJobStatus(activeJobId);
+
+      if (!mountedRef.current) return;
+
       setJob(nextJob);
 
       if (TERMINAL_SUCCESS.has(nextJob.status)) {
@@ -59,6 +63,7 @@ export function useValidation(initialJobId?: string): UseValidationResult {
         void pollOnce(activeJobId);
       }, delay);
     } catch (caughtError) {
+      if (!mountedRef.current) return;
       setState("failed");
       setError(caughtError instanceof Error ? caughtError.message : "Validation request failed.");
     }
@@ -115,7 +120,9 @@ export function useValidation(initialJobId?: string): UseValidationResult {
   }
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       clearTimer();
     };
   }, [clearTimer]);

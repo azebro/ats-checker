@@ -353,9 +353,9 @@ class TestDataManager:
         result = dm.delete_user_data(job.job_id)
         assert result["deleted"] is True
         assert jm.get_job(job.job_id) is None
-        # Deletion tombstone event should exist
+        # All audit events should be cleared — no tombstone
         deletion_events = al.get_events_by_type("data_deletion")
-        assert len(deletion_events) == 1
+        assert len(deletion_events) == 0
 
     @pytest.mark.unit
     def test_delete_nonexistent_job(self) -> None:

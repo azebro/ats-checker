@@ -25,7 +25,7 @@ function parseMatchedSkills(keywordAlignment?: DimensionScore): MatchedSkillCard
 
       return {
         skill: subScore.name.replace(/^skill_/, "").replaceAll("_", " "),
-        matchType: match?.[1]?.toLowerCase() ?? "exact",
+        matchType: match?.[1]?.toLowerCase() ?? "unknown",
         confidence: match?.[2] ?? `${subScore.score}`,
         placement: match?.[3] ?? "unknown"
       };

@@ -32,6 +32,8 @@ function resolveUrl(path: string): string {
   return new URL(path, base).toString();
 }
 
+const DEFAULT_TIMEOUT_MS = 30_000;
+
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(resolveUrl(path), {
     ...init,
@@ -39,6 +41,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
       Accept: "application/json",
       ...(init?.headers ?? {})
     },
+    signal: init?.signal ?? AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
     cache: "no-store"
   });
 

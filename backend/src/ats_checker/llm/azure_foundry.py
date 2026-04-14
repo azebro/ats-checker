@@ -93,6 +93,14 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
                     "status_code": getattr(exc, "status_code", None),
                 },
             ) from exc
+        except Exception as exc:
+            raise ProviderError(
+                f"Azure OpenAI request failed unexpectedly: {exc.__class__.__name__}",
+                details={
+                    "provider": "azure-foundry",
+                    "error_type": exc.__class__.__name__,
+                },
+            ) from exc
 
         raw_response = self._extract_message_content(response)
         usage = getattr(response, "usage", None)
@@ -167,11 +175,21 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
     @staticmethod
     def _build_prompt(text: str, schema: type[T]) -> str:
         schema_json = json.dumps(schema.model_json_schema(), indent=2, sort_keys=True)
+        if schema is ParsedJD:
+            instruction = (
+                "Extract a structured job description from the following job posting text."
+            )
+            label = "JOB DESCRIPTION TEXT"
+        else:
+            instruction = (
+                "Extract a complete structured candidate record from the following CV text."
+            )
+            label = "CV TEXT"
         return (
-            "Extract a complete structured candidate record from the following CV text.\n"
+            f"{instruction}\n"
             "Return valid JSON only and match this schema exactly:\n"
             f"{schema_json}\n\n"
-            "CV TEXT:\n"
+            f"{label}:\n"
             f"{text}"
         )
 

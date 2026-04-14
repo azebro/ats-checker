@@ -16,6 +16,7 @@ async function proxy(request: NextRequest) {
   const init: RequestInit = {
     method: request.method,
     headers,
+    signal: AbortSignal.timeout(30_000),
   };
 
   if (hasBody && request.body) {
@@ -24,13 +25,29 @@ async function proxy(request: NextRequest) {
     init.duplex = "half";
   }
 
-  const response = await fetch(target, init);
+  try {
+    const response = await fetch(target, init);
 
-  return new NextResponse(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers: response.headers,
-  });
+    return new NextResponse(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
+    });
+  } catch (error) {
+    const isTimeout = error instanceof DOMException && error.name === "TimeoutError";
+    return NextResponse.json(
+      {
+        error: {
+          code: isTimeout ? "gateway_timeout" : "backend_unreachable",
+          message: isTimeout
+            ? "The backend did not respond within 30 seconds."
+            : "The backend API is not reachable. Try again shortly.",
+          details: {},
+        },
+      },
+      { status: isTimeout ? 504 : 502 }
+    );
+  }
 }
 
 export const GET = proxy;

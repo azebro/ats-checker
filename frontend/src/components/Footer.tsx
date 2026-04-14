@@ -1,5 +1,3 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-
 export function Footer() {
   return (
     <footer className="panel px-6 py-5 text-sm text-slate-600 sm:px-8">
@@ -13,10 +11,10 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-700">
-          <a className="transition hover:text-slate-950" href={`${API_BASE}/api/v1/privacy/policy`} rel="noreferrer" target="_blank">
+          <a className="transition hover:text-slate-950" href="/api/v1/privacy/policy" rel="noreferrer" target="_blank">
             Privacy policy
           </a>
-          <a className="transition hover:text-slate-950" href={`${API_BASE}/api/v1/health`} rel="noreferrer" target="_blank">
+          <a className="transition hover:text-slate-950" href="/api/v1/health" rel="noreferrer" target="_blank">
             API health
           </a>
         </div>

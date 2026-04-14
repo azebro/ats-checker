@@ -23,7 +23,7 @@ LINKEDIN_RE = re.compile(LINKEDIN, re.IGNORECASE)
 GITHUB_RE = re.compile(GITHUB, re.IGNORECASE)
 
 _URL_PREFIX_RE = re.compile(r"^https?://", re.IGNORECASE)
-_SPECIAL_CHAR_RE = re.compile(r"[^A-Za-z'\-\s]")
+_SPECIAL_CHAR_RE = re.compile(r"[^\w'\-\s]", re.UNICODE)
 
 
 class ContactExtractor:

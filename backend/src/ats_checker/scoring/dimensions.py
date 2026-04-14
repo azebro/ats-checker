@@ -164,7 +164,8 @@ def build_keyword_alignment_dimension(match_result: MatchResult | None) -> Dimen
     required_score = _score_weighted_matches(required_matches, total_required, required_max)
     preferred_score = _score_weighted_matches(preferred_matches, total_preferred, preferred_max)
 
-    required_ratio = max(0.0, min(match_result.overall_match_pct / 100, 1.0))
+    matched_required_count = len(required_matches)
+    required_ratio = matched_required_count / total_required if total_required else 0.0
     coverage_score = _score_section_coverage(match_result, required_ratio)
 
     skill_sub_scores = _build_skill_sub_scores(match_result.skill_matches)

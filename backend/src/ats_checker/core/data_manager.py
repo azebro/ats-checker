@@ -64,12 +64,8 @@ class DataManager:
         if job is None:
             raise JobNotFoundError(f"Job {job_id} was not found")
 
-        audit_count = self._audit_logger.clear_events_for_job(job_id)
         deleted = self._job_manager.delete_job(job_id)
-
-        self._audit_logger.log_data_deletion(
-            job_id, "user", "GDPR right to erasure — all data deleted"
-        )
+        audit_count = self._audit_logger.clear_events_for_job(job_id)
 
         return {
             "job_id": str(job_id),

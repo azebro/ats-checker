@@ -123,10 +123,21 @@ def test_client_ip_extraction_direct() -> None:
 
 
 def test_client_ip_extraction_forwarded_for() -> None:
-    middleware = RateLimitMiddleware(app=FastAPI())
+    middleware = RateLimitMiddleware(app=FastAPI(), trusted_proxies={"203.0.113.10"})
     request = _build_request(
         headers=[(b"x-forwarded-for", b"198.51.100.1, 203.0.113.7")],
         client=("203.0.113.10", 8080),
     )
 
     assert middleware._get_client_ip(request) == "198.51.100.1"
+
+
+@pytest.mark.unit
+def test_client_ip_ignores_forwarded_for_from_untrusted_proxy() -> None:
+    middleware = RateLimitMiddleware(app=FastAPI())
+    request = _build_request(
+        headers=[(b"x-forwarded-for", b"198.51.100.1, 203.0.113.7")],
+        client=("203.0.113.10", 8080),
+    )
+
+    assert middleware._get_client_ip(request) == "203.0.113.10"
