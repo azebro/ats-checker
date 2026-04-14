@@ -1,4 +1,4 @@
-name: Deploy Dev — Frontend
+name: Deploy Dev - Frontend
 
 on:
   workflow_run:
@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       frontend_changed: ${{ steps.filter.outputs.frontend }}
+      image_tag: ${{ steps.meta.outputs.full_image }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,32 +36,74 @@ jobs:
           filters: |
             frontend:
               - 'frontend/**'
+      - name: Set image metadata
+        id: meta
+        run: |
+          SHA="${{ github.event.workflow_run.head_sha }}"
+          SHA="${SHA::7}"
+          echo "full_image=${{ vars.ACR_LOGIN_SERVER }}/ats-frontend:$SHA" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build frontend
     needs: check-changes
     if: ${{ needs.check-changes.outputs.frontend_changed == 'true' }}
-    uses: ./.github/workflows/reusable-build-push.yml
-    with:
-      component: frontend
-      context: frontend
-      dockerfile: frontend/Dockerfile
-      image_name: ats-frontend
-      acr_login_server: ${{ vars.ACR_LOGIN_SERVER }}
-      acr_name: ${{ vars.ACR_NAME }}
-      push: true
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Log in to ACR
+        run: az acr login --name ${{ vars.ACR_NAME }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          file: frontend/Dockerfile
+          push: true
+          tags: |
+            ${{ needs.check-changes.outputs.image_tag }}
+            ${{ vars.ACR_LOGIN_SERVER }}/ats-frontend:latest
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
 
   deploy:
     name: Deploy frontend
-    needs: build
+    needs: [check-changes, build]
+    runs-on: ubuntu-latest
     environment: dev
-    uses: ./.github/workflows/reusable-deploy-container-app.yml
-    with:
-      container_app_name: ats-frontend-dev
-      image: ${{ needs.build.outputs.image_tag }}
-      health_url: ${{ vars.FRONTEND_URL }}
-    secrets: inherit
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          imageToDeploy: ${{ needs.check-changes.outputs.image_tag }}
+          containerAppName: ats-frontend-dev
+          containerAppEnvironment: ${{ vars.CONTAINER_APP_ENVIRONMENT }}
+          resourceGroup: ${{ vars.AZURE_RESOURCE_GROUP }}
+          disableTelemetry: true
+
+      - name: Smoke test
+        run: |
+          curl --fail --show-error --silent \
+            --retry 5 --retry-delay 10 --retry-connrefused \
+            "${{ vars.FRONTEND_URL }}"
 
   skip:
     name: Skip (no frontend changes)
@@ -68,4 +111,4 @@ jobs:
     if: ${{ needs.check-changes.outputs.frontend_changed != 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo "No frontend changes detected — skipping deployment."
+      - run: echo "No frontend changes detected -- skipping deployment."
