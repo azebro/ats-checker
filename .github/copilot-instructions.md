@@ -2,7 +2,7 @@
 
 ## Project State
 
-This project has completed **Phase 0–4 implementation**. The backend (Python/FastAPI), frontend (React/Next.js), infrastructure (Bicep), and CI/CD (GitHub Actions) are all in place with 293+ unit tests. Both backend and frontend are deployed to Azure Container Apps.
+This project has completed **Phases 0–5 and Phase 7**. The backend (Python/FastAPI), frontend (React/Next.js), infrastructure (Bicep), and CI/CD (GitHub Actions) are all in place with 404 backend unit tests and 52 frontend tests. Both backend and frontend are deployed to Azure Container Apps. Phases 6 (hardening) and 8 (telemetry) are planned.
 
 ### Build & Test Commands
 

@@ -1,7 +1,7 @@
 # Development Progress — ATS CV Validator
 
-> **Last updated:** 13 April 2026
-> **Backend tests:** 320 passed, 0 skipped | **Source files:** 65+ Python modules, 22+ test modules | **Frontend:** 17 TypeScript source files, 10 test files (52 tests)
+> **Last updated:** 16 April 2026
+> **Backend tests:** 404 passed, 0 skipped | **Source files:** 71 Python modules, 25 test modules | **Frontend:** 29 TypeScript source files, 10 test files (52 tests)
 
 ---
 
@@ -196,13 +196,13 @@
 
 | Category | Count | Status |
 |----------|-------|--------|
-| Unit tests | 320 | ✅ Passing |
+| Unit tests | 404 | ✅ Passing |
 | Bake-off tests | ~8 | ✅ Passing (needs Azure endpoint for full run) |
 | Integration tests | Framework ready | 🟡 Needs Azure services |
 | Frontend tests | 52 (10 files) | ✅ Passing |
 | E2E tests (Playwright) | 0 | ❌ Not started |
 
-**Backend: 320 passed, 0 skipped** | **Frontend: 52 passed** (as of 13 April 2026)
+**Backend: 404 passed, 0 skipped** | **Frontend: 52 passed** (as of 16 April 2026)
 
 ---
 
@@ -327,10 +327,10 @@ Tracked from rubber-duck review on 12 April 2026 — see [`deferred.md`](deferre
 | Plans | `plans/phase-6-hardening.md` | Auth, async queue, IaC security, E2E, multilingual |
 | Plans | `plans/deferred.md` | 24 open findings from rubber-duck review |
 | Plans | `plans/testing-strategy.md` | Test pyramid, coverage targets, quality gates |
-| Backend | `backend/src/ats_checker/` | 65 Python modules |
-| Backend | `backend/tests/` | 22 test modules (308 tests) |
-| Frontend | `frontend/src/` | 17 TypeScript files (Next.js) |
+| Backend | `backend/src/ats_checker/` | 71 Python modules |
+| Backend | `backend/tests/` | 25 test modules (404 tests) |
+| Frontend | `frontend/src/` | 29 TypeScript files (Next.js) |
 | Infra | `infra/main.bicep` | Infrastructure orchestrator |
-| Infra | `infra/modules/` | 14 Bicep modules |
-| CI/CD | `.github/workflows/` | 4 workflow files (CI + 3 CD) |
-| Docs | `docs/` | 7 design/research documents |
+| Infra | `infra/modules/` | 16 Bicep modules |
+| CI/CD | `.github/workflows/` | 9 app workflow files (CI + 3 CD-dev + 2 CD-test/prod + 2 reusable + legacy `cd-dev.yml`) |
+| Docs | `docs/` | 9 design/research/process documents |

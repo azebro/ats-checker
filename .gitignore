@@ -18,3 +18,9 @@ frontend/tsconfig.tsbuildinfo
 !backend/data/**/*.tar.gz
 *.img
 *.iso
+
+# Root-level log files (e.g. ACR build logs)
+/*.log
+
+# macOS
+.DS_Store

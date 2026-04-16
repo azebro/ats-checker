@@ -52,11 +52,16 @@
 ```
 ats-checker/
 ├── .github/
-│   ├── workflows/              # GitHub Actions CI/CD
-│   │   ├── ci.yml              # Lint, test, build on PR
-│   │   ├── cd-dev.yml          # Deploy to dev on main merge
-│   │   ├── cd-test.yml         # Deploy to test (manual trigger)
-│   │   └── cd-prod.yml         # Deploy to prod (manual trigger + approval)
+│   ├── workflows/                      # GitHub Actions CI/CD
+│   │   ├── ci.yml                      # Lint, test, build on PR
+│   │   ├── cd-dev-backend.yml          # Deploy backend on `backend/**` changes
+│   │   ├── cd-dev-frontend.yml         # Deploy frontend on `frontend/**` changes
+│   │   ├── cd-dev-infra.yml            # Deploy infra on `infra/**/*.bicep` changes
+│   │   ├── cd-dev.yml                  # Legacy full-dev deploy (manual fallback)
+│   │   ├── cd-test.yml                 # Deploy to test (manual, component input)
+│   │   ├── cd-prod.yml                 # Deploy to prod (manual, component input + approval)
+│   │   ├── reusable-build-push.yml     # Shared ACR build + GHA cache
+│   │   └── reusable-deploy-container-app.yml  # Shared Container App update + smoke test
 │   └── copilot-instructions.md
 ├── docs/                       # Design documents (existing)
 ├── plans/                      # Implementation plans (this directory)
