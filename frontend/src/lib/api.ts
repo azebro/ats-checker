@@ -6,6 +6,7 @@ import {
   type ProfilesResponse,
   type ValidateResponse
 } from "@/lib/types";
+import { getJobToken, removeJobToken, saveJobToken } from "@/lib/jobTokens";
 
 const API_BASE = "";
 
@@ -34,7 +35,7 @@ function resolveUrl(path: string): string {
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+async function requestJson<T>(path: string, init?: RequestInit, onSuccess?: () => void): Promise<T> {
   const response = await fetch(resolveUrl(path), {
     ...init,
     headers: {
@@ -58,7 +59,15 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(message, response.status, payload?.request_id);
   }
 
+  onSuccess?.();
+  if (response.status === 204) {
+    return undefined as T;
+  }
   return (await response.json()) as T;
+}
+
+function jobHeaders(jobId: string): HeadersInit {
+  return { Authorization: `Bearer ${getJobToken(jobId)}` };
 }
 
 export async function validateCV(
@@ -78,14 +87,23 @@ export async function validateCV(
     formData.append("market_profile", profile);
   }
 
-  return requestJson<ValidateResponse>("/api/v1/cv/validate", {
+  const response = await requestJson<ValidateResponse>("/api/v1/cv/validate", {
     method: "POST",
     body: formData
   });
+  saveJobToken(response.job_id, response.access_token);
+  return response;
 }
 
 export async function getJobStatus(jobId: string): Promise<JobResponse> {
-  return requestJson<JobResponse>(`/api/v1/jobs/${jobId}`);
+  return requestJson<JobResponse>(`/api/v1/jobs/${jobId}`, { headers: jobHeaders(jobId) });
+}
+
+export async function deleteJob(jobId: string): Promise<void> {
+  return requestJson<void>(`/api/v1/jobs/${jobId}`, {
+    method: "DELETE",
+    headers: jobHeaders(jobId)
+  }, () => removeJobToken(jobId));
 }
 
 export async function getProfiles(): Promise<MarketProfile[]> {
@@ -94,13 +112,16 @@ export async function getProfiles(): Promise<MarketProfile[]> {
 }
 
 export async function exportUserData(jobId: string): Promise<Record<string, unknown>> {
-  return requestJson<Record<string, unknown>>(`/api/v1/user/data/${jobId}`);
+  return requestJson<Record<string, unknown>>(`/api/v1/user/data/${jobId}`, {
+    headers: jobHeaders(jobId)
+  });
 }
 
 export async function deleteUserData(jobId: string): Promise<Record<string, unknown>> {
   return requestJson<Record<string, unknown>>(`/api/v1/user/data/${jobId}`, {
-    method: "DELETE"
-  });
+    method: "DELETE",
+    headers: jobHeaders(jobId)
+  }, () => removeJobToken(jobId));
 }
 
 export async function getPrivacyPolicy(): Promise<PrivacyPolicy> {

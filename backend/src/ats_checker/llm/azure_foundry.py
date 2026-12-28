@@ -9,7 +9,7 @@ from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import APIError, APITimeoutError, AzureOpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
-from ats_checker.core.cache import LLMResponseCache, default_llm_response_cache
+from ats_checker.core.cache import LLMResponseCache
 from ats_checker.core.errors import ProviderError
 from ats_checker.core.models import ParsedJD
 from ats_checker.llm.explanation_generator import ExplanationGenerator
@@ -44,7 +44,7 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
         )
         self.api_version = os.getenv("AZURE_OPENAI_API_VERSION", api_version)
         self.timeout = timeout
-        self.cache = cache or default_llm_response_cache
+        self.cache = cache
         self._client: AzureOpenAI | None = None
 
     def extract(self, text: str, schema: type[T]) -> ExtractionResult[T]:
@@ -56,13 +56,15 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
 
         prompt = self._build_prompt(text, schema)
         prompt_hash = sha256(prompt.encode("utf-8")).hexdigest()[:16]
-        cache_key = self.cache.make_key(self.deployment, prompt_hash, text)
-        cached_result = self.cache.get(cache_key)
-        if isinstance(cached_result, ExtractionResult):
-            result = cached_result.model_copy(deep=True)
-            result.token_usage = 0
-            result.cost_usd = 0.0
-            return result
+        cache_key = None
+        if self.cache is not None:
+            cache_key = self.cache.make_key(self.deployment, prompt_hash, text)
+            cached_result = self.cache.get(cache_key)
+            if isinstance(cached_result, ExtractionResult):
+                result = cached_result.model_copy(deep=True)
+                result.token_usage = 0
+                result.cost_usd = 0.0
+                return result
 
         try:
             response = self._get_client().chat.completions.create(
@@ -146,7 +148,8 @@ class AzureFoundryExtractor(StructuredExtractor, JDParser, ExplanationGenerator)
                 confidence=0.2,
             )
 
-        self.cache.set(cache_key, result.model_copy(deep=True))
+        if self.cache is not None and cache_key is not None:
+            self.cache.set(cache_key, result.model_copy(deep=True))
         return result
 
     def parse(self, text: str) -> ExtractionResult[ParsedJD]:

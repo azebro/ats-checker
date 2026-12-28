@@ -128,6 +128,7 @@ export interface JobResponse {
 
 export interface ValidateResponse {
   job_id: string;
+  access_token: string;
   status: JobStatus;
   result?: ScoreReport;
 }

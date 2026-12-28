@@ -37,7 +37,7 @@ export function useValidation(initialJobId?: string): UseValidationResult {
     }
   }, []);
 
-  const pollOnce = useCallback(async (activeJobId: string): Promise<void> => {
+  const pollOnce = useCallback(async function poll(activeJobId: string): Promise<void> {
     try {
       const nextJob = await getJobStatus(activeJobId);
 
@@ -60,7 +60,7 @@ export function useValidation(initialJobId?: string): UseValidationResult {
       const delay = BACKOFF_MS[Math.min(attemptRef.current, BACKOFF_MS.length - 1)];
       attemptRef.current += 1;
       timerRef.current = window.setTimeout(() => {
-        void pollOnce(activeJobId);
+        void poll(activeJobId);
       }, delay);
     } catch (caughtError) {
       if (!mountedRef.current) return;

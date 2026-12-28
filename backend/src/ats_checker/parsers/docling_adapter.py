@@ -7,6 +7,8 @@ from ats_checker.core.errors import ParsingError
 from ats_checker.core.models import FileFormat, ParseResult
 from ats_checker.parsers.base import BaseParser
 
+_LAYOUT_MODEL_REVISION = "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+
 try:
     from docling.datamodel.base_models import ConversionStatus
     from docling.document_converter import DocumentConverter
@@ -28,7 +30,16 @@ class DoclingAdapter(BaseParser):
         if self._converter is None:
             if DocumentConverter is None:
                 raise ImportError("Docling is not installed. Run `cd backend && uv sync`.")
-            self._converter = DocumentConverter()
+            from docling.datamodel.base_models import InputFormat
+            from docling.datamodel.layout_model_specs import DOCLING_LAYOUT_HERON
+            from docling.datamodel.pipeline_options import LayoutOptions, PdfPipelineOptions
+            from docling.document_converter import PdfFormatOption
+
+            model = DOCLING_LAYOUT_HERON.model_copy(update={"revision": _LAYOUT_MODEL_REVISION})
+            options = PdfPipelineOptions(layout_options=LayoutOptions(model_spec=model))
+            self._converter = DocumentConverter(
+                format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)}
+            )
         return self._converter
 
     def parse(self, file: bytes, format: FileFormat) -> ParseResult:

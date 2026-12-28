@@ -2,13 +2,15 @@
 name = "ats-checker"
 version = "0.1.0"
 description = "Backend scaffolding for the ATS CV Validator."
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 readme = "README.md"
 authors = [
     { name = "Adam Zebrowski", email = "azebro@hotmail.com" }
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "alembic>=1.13",
+    "alembic>=1.14",
     "azure-identity>=1.25.3",
     "azure-keyvault-secrets>=4.10.0",
     "azure-monitor-opentelemetry>=1.8.7",

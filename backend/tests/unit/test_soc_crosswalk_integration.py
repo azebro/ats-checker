@@ -25,8 +25,8 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.fixture
-def esco_index() -> ESCOIndex:
-    return ESCOIndex()
+def esco_index(synthetic_esco_index: ESCOIndex) -> ESCOIndex:
+    return synthetic_esco_index
 
 
 @pytest.fixture
@@ -83,7 +83,7 @@ class TestUKSOCIndex:
     def test_lookup_known_code(self, soc_index: UKSOCIndex) -> None:
         occ = soc_index.lookup("2136")
         assert occ is not None
-        assert "software" in occ.title.lower() or "programmer" in occ.title.lower()
+        assert occ.title == "IT quality and testing professionals"
 
     def test_lookup_unknown_returns_none(self, soc_index: UKSOCIndex) -> None:
         assert soc_index.lookup("9999") is None
@@ -92,7 +92,7 @@ class TestUKSOCIndex:
         results = soc_index.search("Software Developer")
         assert len(results) >= 1
         codes = {r.code for r in results}
-        assert "2136" in codes
+        assert "2134" in codes
 
     def test_search_nurse(self, soc_index: UKSOCIndex) -> None:
         results = soc_index.search("Nurse")
@@ -108,7 +108,7 @@ class TestUKSOCIndex:
 
     def test_major_group_name(self) -> None:
         name = UKSOCIndex.major_group_name("2")
-        assert name == "Professional Occupations"
+        assert name == "Professional occupations"
 
     def test_major_group_name_unknown(self) -> None:
         assert UKSOCIndex.major_group_name("0") is None
@@ -146,6 +146,18 @@ class TestCrosswalkRepository:
 
 
 class TestCrosswalkEnrichment:
+    def test_legacy_crosswalk_does_not_resolve_against_official_esco(self) -> None:
+        index = ESCOIndex()
+        mappings = CrosswalkRepository().map_soc_to_esco("2136")
+        assert mappings
+        assert all(index.lookup_uri(mapping.esco_uri) is None for mapping in mappings)
+        stage = JDMatchingStage(esco_index=index, crosswalk=CrosswalkRepository())
+        parsed_jd = ParsedJD(title="Developer", required=Requirements(skills=["Python"]))
+        assert (
+            stage._enrich_from_crosswalk(_make_candidate(soc_codes=["2136"]), parsed_jd)
+            == parsed_jd
+        )
+
     def test_enrichment_adds_preferred_skills(
         self,
         esco_index: ESCOIndex,
@@ -257,7 +269,7 @@ class TestOccupationClassification:
         result = orch._classify_occupations(candidate)
 
         assert result.experience[0].soc_code is not None
-        assert result.experience[0].soc_code == "2136"
+        assert result.experience[0].soc_code == "2134"
         assert result.experience[1].soc_code is not None
 
     def test_classify_skips_already_classified(self, soc_index: UKSOCIndex) -> None:

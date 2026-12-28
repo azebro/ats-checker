@@ -1,106 +1,54 @@
 # ATS CV Validator
 
-> Candidate-side ATS compatibility checker and JD-alignment tool — focused on the **UK and European markets**.
+A candidate-side CV compatibility checker with optional job-description (JD) matching, focused on UK and European CV conventions. Results are indicative, not a prediction of a particular employer's ATS or a guarantee of interview success. Vendor simulations model selected assumptions, not vendor implementations. This project is not an employer-side screening tool; its intended use does not by itself establish regulatory classification or compliance.
 
-[![CI](https://github.com/azebro/ats-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/azebro/ats-checker/actions/workflows/ci.yml)
+## Current limitations and privacy
 
-The ATS CV Validator analyses a CV for Applicant Tracking System (ATS) compatibility and, when a job description is provided, produces a skills-gap analysis and alignment score. It is **not** an employer-side screening tool — this distinction is deliberate for EU AI Act classification.
+**Do not expose an unprotected instance to the internet or use real CVs for evaluation without assessing the risks.** Each new job has a bearer token required to access or delete it; anyone holding that token has access. There are no user accounts or recovery if a token is lost. Tokens in the web interface are kept in browser session storage, so results are unavailable in another browser session. Its in-memory, per-process rate limiter is not a substitute for network protections and abuse controls. Development CORS permits all origins. Apply appropriate operational safeguards before hosted use.
 
----
+CVs, job descriptions and results can contain sensitive personal data. When Azure OpenAI is configured, CV text is passed through pattern-based redaction before LLM extraction, but this is not complete anonymisation; the JD parser can send JD text to the provider. LLM response caching is disabled by default; repeated analyses may take longer and cost more. Review provider terms, logging, caches, data flows and retention before use. Local model dependencies may also download models. Use synthetic data for issues, tests and demos.
 
-## What it does
+Job records, artifact records and local audit events are eligible for deletion 24 hours after creation; the running API cleans them up at startup and approximately every minute. Cleanup does not delete blobs, custom caches, logs, backups or provider data, and does not run while the API is stopped. The deletion endpoint has the same limitations and does not cancel in-flight processing; export omits raw CV/JD content. Verify retention and deletion end-to-end for each deployment; these endpoints alone do not establish GDPR compliance.
 
-- **Standalone mode** — parseability, structural completeness, formatting risk, and UK/EU-convention checks without a JD (max score ~75).
-- **Full-score mode** — adds keyword matching, fuzzy + semantic alignment, and gap analysis against a provided JD (max score 100).
-- **ATS profile simulation** — replays vendor-specific parsing quirks (Workday, iCIMS, Taleo, LinkedIn, BambooHR, SmashFly, …).
-- **Cover letter validation** — optional 30-point scorer for accompanying cover letters.
-- **Market profiles** — UK, DACH, France, Europass, plus generic EU fallbacks with language detection.
-- **GDPR endpoints** — per-job data export and deletion, privacy redaction before LLM calls.
-- **CLI and REST API** — both interfaces share the same pipeline.
+The default taxonomy uses an [ESCO v1.2.1 English skills snapshot](backend/src/ats_checker/taxonomy/ESCO_PROVENANCE.md) and [ONS SOC 2020](backend/src/ats_checker/taxonomy/SOC_2020_PROVENANCE.md). ESCO's coverage and labels differ from the former sample data; fuzzy matches can be wrong and should be reviewed.
 
-See [`docs/approach.md`](docs/approach.md) for the full product scope and [`docs/architecture.md`](docs/architecture.md) for the system design.
-
----
-
-## Architecture at a glance
-
-```
-┌──────────────────────────────────────────────────────┐
-│  Frontend (Next.js 14 · React 18 · Tailwind)         │
-│  Upload → Results → Gap analysis → Recommendations   │
-└──────────────┬───────────────────────────────────────┘
-               │ Next.js API proxy (/api/[...path])
-┌──────────────▼───────────────────────────────────────┐
-│  Backend API (FastAPI · Python 3.13)                  │
-│   Pipeline:                                           │
-│    1. File Triage    → 2. Layout Analysis            │
-│    3. Entity Extract → 4. JD Matching                │
-│    5. Scoring                                         │
-│   + ATS Simulation · Cover Letter · CLI · GDPR        │
-└──────────────┬───────────────────────────────────────┘
-               │
-┌──────────────▼───────────────────────────────────────┐
-│  Azure (14 Bicep modules)                             │
-│  Container Apps · ACR · SQL · Blob · AI Foundry       │
-│  Service Bus · AI Search · Key Vault · App Insights   │
-│  VNet + Private Endpoints · GPU Compute               │
-└──────────────────────────────────────────────────────┘
-```
-
-**Scoring weights** (per [`docs/ats_process.md`](docs/ats_process.md) §5.12):
-
-| Dimension | Weight |
-|-----------|-------:|
-| Parseability | 40 |
-| Section completeness | 25 |
-| Keyword alignment (JD only) | 25 |
-| Consistency | 10 |
-| Penalties | up to −15 |
-
----
-
-## Repository layout
-
-```
-ats-checker/
-├── backend/               Python 3.13 · FastAPI · uv · pytest  (see backend/README.md)
-├── frontend/              Next.js 14 · React 18 · Tailwind · Vitest  (see frontend/README.md)
-├── infra/                 Bicep IaC + deployment scripts  (see infra/README.md)
-├── docs/                  Design, research and process docs
-├── plans/                 Phase/sprint implementation plans + progress tracker
-├── docker-compose.dev.yml Full-stack hot-reload dev environment
-└── .github/workflows/     CI + component-aware CD
-```
-
----
+The UK SOC–ESCO crosswalk is **experimental**, not an official mapping. Its legacy skill identifiers do not resolve against the bundled official ESCO records, so the bundled mappings currently add no skills. Its SOC codes have not been reconciled and can describe the wrong occupation; for example, code `2136` is an IT testing role in SOC 2020, not a software developer. Setting `TAXONOMY_DATA_DIR` loads caller-provided CSVs, including a crosswalk when present. If a custom ESCO index resolves its identifiers, generated or pending mappings can add preferred skills not explicitly present in the JD. Review results and do not treat crosswalk labels or confidence as validation.
 
 ## Quick start
 
-### Option A — local hot-reload (recommended for development)
+### Backend
 
-```bash
-docker compose -f docker-compose.dev.yml up --build
-```
-
-Brings up frontend (http://localhost:3000), backend API (http://localhost:8000), SQL Server, and Azurite. Source directories are volume-mounted for instant reload. See [`docs/dev-workflow.md`](docs/dev-workflow.md).
-
-### Option B — backend only
+Requires Python 3.13 or newer and [uv](https://docs.astral.sh/uv/). Some dependencies are large and document/model processing may need additional system resources.
 
 ```bash
 cd backend
 uv sync --dev
 uv run uvicorn ats_checker.api.app:app --reload
-# OpenAPI docs: http://localhost:8000/docs
+# API documentation: http://localhost:8000/docs
 ```
 
-### Option C — frontend only (against a deployed backend)
+Without a configured SQL server the API uses an in-memory job manager; jobs do not survive restart or coordinate across processes. If SQL connection fails, it falls back to memory. SQL deployments must apply `uv run alembic upgrade head` before starting this version. Existing jobs created before per-job tokens cannot be accessed through the API and will expire under the retention policy. CV validation runs in the API request; the Service Bus worker currently does not execute the validation pipeline.
+
+### Frontend
+
+With the backend running locally:
 
 ```bash
 cd frontend
-npm install
-echo "NEXT_PUBLIC_API_URL=https://<your-api>.azurecontainerapps.io" > .env.local
+npm ci
 npm run dev
+# http://localhost:3000
 ```
+
+The server-side proxy uses `API_URL` (default `http://localhost:8000`), not `NEXT_PUBLIC_API_URL`. For a separate backend, set `API_URL` in `frontend/.env.local`; the URL must be reachable **from the Next.js server**. The proxy has a 30-second timeout.
+
+For local development with Docker Compose:
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+
+The local configuration uses in-memory job storage; jobs do not survive an API restart. The Compose smoke test and SQL Server/Azure SQL migrations have not been validated for this release; verify them before relying on those deployment paths.
 
 ### CLI
 
@@ -111,112 +59,25 @@ uv run ats-checker list-profiles
 uv run ats-checker list-ats
 ```
 
----
-
-## Testing & quality gates
-
-| Layer | Tool | Count | Command |
-|-------|------|------:|---------|
-| Backend unit | pytest | **404** | `cd backend && uv run pytest tests/unit/ -q` |
-| Frontend | Vitest + Testing Library | **52** (10 files) | `cd frontend && npm test` |
-| Lint (backend) | Ruff | — | `cd backend && uv run ruff check .` |
-| Type check (backend) | mypy --strict | — | `cd backend && uv run mypy src` |
-| Type check (frontend) | tsc --noEmit | — | `cd frontend && npm run typecheck` |
-| Bake-off | pytest (`tests/bakeoff/`) | ~8 | `cd backend && uv run pytest tests/bakeoff/` |
-
-CI (`.github/workflows/ci.yml`) runs lint, type-check, tests, and Docker build on every push/PR. See [`plans/testing-strategy.md`](plans/testing-strategy.md) for the test pyramid and coverage targets.
-
----
-
-## Deployment
-
-Component-aware deploys — change only what you need:
+## Development
 
 ```bash
-cd infra
-
-# Full environment (infra + images)
-./deploy.sh dev
-
-# Infra only (images already in ACR)
-./deploy.sh dev --skip-build
-
-# Single container (no Bicep)
-./deploy-image.sh dev api          # or: frontend | worker
-./deploy-image.sh dev frontend --skip-build
-./deploy-image.sh dev api --tag abc1234
+cd backend && uv run pytest tests/unit/ -q && uv run ruff check src/ && uv run mypy src/
+cd ../frontend && npm test && npm run typecheck
 ```
 
-GitHub Actions deploys automatically to **dev** on push to `main`, using path-filtered workflows:
+See [backend](backend/README.md) and [frontend](frontend/README.md) for configuration and commands, [contributing](CONTRIBUTING.md) for contribution guidance, and [security](SECURITY.md) for reporting guidance.
 
-| Workflow | Trigger |
-|----------|---------|
-| `cd-dev-backend.yml` | `backend/**` changes |
-| `cd-dev-frontend.yml` | `frontend/**` changes |
-| `cd-dev-infra.yml` | `infra/**/*.bicep` changes |
+## Repository and design
 
-`cd-test.yml` and `cd-prod.yml` are manual (`workflow_dispatch`) with a `component` input (`all` / `backend` / `frontend`). Full details in [`docs/deployment-guide.md`](docs/deployment-guide.md) and [`docs/dev-workflow.md`](docs/dev-workflow.md).
+- `backend/`: Python/FastAPI API, pipeline, CLI and worker.
+- `frontend/`: Next.js interface and API proxy.
+- `infra/`: Azure infrastructure and deployment scripts; see [infra README](infra/README.md).
+- `docs/`: [architecture](docs/architecture.md), [scoring design](docs/ats_process.md), [UK/EU research](docs/uk-eu-research.md), and [deployment guide](docs/deployment-guide.md).
+- `plans/`: historical plans and [progress tracker](plans/progress.md); plans describe intent and may differ from implementation.
 
----
+Scoring combines parseability, section completeness, JD alignment when provided, consistency and penalties. Parsing, matching, market rules and simulations are imperfect; inspect recommendations rather than relying solely on a score.
 
-## Technology stack
+## Licence
 
-| Layer | Tool | Why |
-|-------|------|-----|
-| Document ingestion | Docling | Primary parser for PDF/DOCX — layout, tables, reading order |
-| OCR + layout | Surya | Best-in-class OCR for scanned CVs (GPU recommended) |
-| PDF columns | PyMuPDF4LLM | Robust multi-column extraction |
-| Entity extraction | Azure AI Foundry (GPT / Claude) | Zero-training NER via structured output; deterministic fallback |
-| Skills taxonomy | ESCO (CC BY 4.0) | 13,890 skills · 28 languages |
-| Occupation taxonomy | UK SOC 2020 | UK-specific occupation normalisation |
-| JD matching | Custom + rapidfuzz + sentence-transformers | Exact + fuzzy + semantic, priority-merged |
-| API | FastAPI | Python 3.13 |
-| Frontend | Next.js 14 + React 18 + Tailwind | Standalone Docker output |
-| Cloud | Azure Container Apps | API · Worker · Frontend |
-
-See [`docs/opensource-tools-research.md`](docs/opensource-tools-research.md) for the full tool evaluation and [`docs/build-analysis.md`](docs/build-analysis.md) for the build-vs-buy trade-off.
-
----
-
-## UK/EU conventions respected by the validator
-
-- 2-page CVs are the UK norm — **not** penalised (3 pages acceptable for senior roles).
-- "Personal Statement" / "Key Skills" treated as first-class section headings.
-- British English default; UK date format `Month YYYY` preferred.
-- No photo in UK mode (anti-discrimination alignment); country-specific norms for DACH / Southern Europe.
-- UK qualifications recognised: GCSEs, A-Levels, BSc/BA (Hons), MSc/MA, PhD/DPhil, HNC, HND, BTECs, NVQ/RQF, City & Guilds, Apprenticeship levels 2–7, chartered statuses (MRICS, ACCA, CIPD, CEng, …).
-- UK-specific extraction: right-to-work / visa, notice period, driving licence, security clearance (SC, DV, CTC, BPSS).
-- CEFR language levels (A1–C2), Europass parsing support.
-
-Details in [`docs/uk-eu-research.md`](docs/uk-eu-research.md).
-
----
-
-## Documentation
-
-| Audience | Start here |
-|----------|-----------|
-| New contributor | This README → [`backend/README.md`](backend/README.md) / [`frontend/README.md`](frontend/README.md) / [`infra/README.md`](infra/README.md) |
-| Product / scope | [`docs/approach.md`](docs/approach.md) |
-| Architecture | [`docs/architecture.md`](docs/architecture.md) |
-| Scoring mechanics | [`docs/ats_process.md`](docs/ats_process.md) |
-| ATS vendor research | [`docs/ats-technical-research.md`](docs/ats-technical-research.md) |
-| Build-vs-buy analysis | [`docs/build-analysis.md`](docs/build-analysis.md) |
-| Tool evaluation | [`docs/opensource-tools-research.md`](docs/opensource-tools-research.md) |
-| UK/EU market research | [`docs/uk-eu-research.md`](docs/uk-eu-research.md) |
-| Deployment | [`docs/deployment-guide.md`](docs/deployment-guide.md) |
-| Dev workflow | [`docs/dev-workflow.md`](docs/dev-workflow.md) |
-| Progress tracker | [`plans/progress.md`](plans/progress.md) |
-| Implementation phases | [`plans/00-overview.md`](plans/00-overview.md) |
-
----
-
-## Project status
-
-Phases 0 – 5 and Phase 7 are complete. Phase 6 (hardening, auth, async queue, IaC security, E2E, multilingual) and Phase 8 (telemetry) are planned. See [`plans/progress.md`](plans/progress.md) for the current tracker.
-
----
-
-## License
-
-No license has been published yet. All rights reserved unless a `LICENSE` file is added to the repository root.
+Project code is licensed under [AGPL-3.0-only](LICENSE). Third-party code, models and data may have different terms; see [third-party notices](THIRD_PARTY_NOTICES.md). Their provenance and redistribution review is not yet complete.

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from io import BytesIO
 from pathlib import Path
+from uuid import UUID
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -9,7 +10,8 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from ats_checker.api.app import app, job_manager
+from ats_checker.api.app import app, audit_logger, data_manager, job_manager, orchestrator
+from ats_checker.core.errors import ParsingError
 
 pytestmark = pytest.mark.unit
 
@@ -21,6 +23,7 @@ FIXTURE_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "cvs" / "uk_st
 def clear_jobs() -> None:
     job_manager._jobs.clear()
     job_manager._artifacts.clear()
+    job_manager._access_tokens.clear()
 
 
 def _fixture_text() -> str:
@@ -218,7 +221,10 @@ def test_get_job_for_completed_result_returns_200() -> None:
         _build_pdf_bytes(_fixture_text()),
         "application/pdf",
     )
-    response = client.get(f"/api/v1/jobs/{payload['job_id']}")
+    response = client.get(
+        f"/api/v1/jobs/{payload['job_id']}",
+        headers={"Authorization": f"Bearer {payload['access_token']}"},
+    )
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "completed"
@@ -237,11 +243,124 @@ def test_delete_job_returns_204() -> None:
         _build_pdf_bytes(_fixture_text()),
         "application/pdf",
     )
-    delete_response = client.delete(f"/api/v1/jobs/{payload['job_id']}")
+    headers = {"Authorization": f"Bearer {payload['access_token']}"}
+    delete_response = client.delete(f"/api/v1/jobs/{payload['job_id']}", headers=headers)
     assert delete_response.status_code == 204
 
-    get_response = client.get(f"/api/v1/jobs/{payload['job_id']}")
+    get_response = client.get(f"/api/v1/jobs/{payload['job_id']}", headers=headers)
     assert get_response.status_code == 404
+
+
+def test_job_token_protects_results_and_privacy_operations() -> None:
+    first = _upload_resume(
+        "first.docx",
+        _build_docx_bytes(_fixture_text()),
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+    second = _upload_resume(
+        "second.docx",
+        _build_docx_bytes(_fixture_text()),
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+    assert first["access_token"] != second["access_token"]
+    job_id = first["job_id"]
+    headers = {"Authorization": f"Bearer {first['access_token']}"}
+    wrong_headers = {"Authorization": f"Bearer {second['access_token']}"}
+    paths = [
+        ("GET", f"/api/v1/jobs/{job_id}"),
+        ("DELETE", f"/api/v1/jobs/{job_id}"),
+        ("GET", f"/api/v1/user/data/{job_id}"),
+        ("DELETE", f"/api/v1/user/data/{job_id}"),
+        ("GET", f"/api/v1/user/data/{job_id}/retention"),
+    ]
+    for method, path in paths:
+        assert client.request(method, path).status_code == 404
+        assert client.request(method, path, headers=wrong_headers).status_code == 404
+    assert client.get(f"/api/v1/user/data/{job_id}", headers=headers).status_code == 200
+    assert client.get(f"/api/v1/user/data/{job_id}/retention", headers=headers).status_code == 200
+    assert client.delete(f"/api/v1/user/data/{job_id}", headers=headers).status_code == 200
+    assert client.get(f"/api/v1/jobs/{job_id}", headers=headers).status_code == 404
+
+
+def test_simulation_issues_a_job_token() -> None:
+    response = client.post(
+        "/api/v1/cv/simulate-ats",
+        files={
+            "file": (
+                "candidate.docx",
+                _build_docx_bytes(_fixture_text()),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        },
+        data={"market_profile": "uk"},
+    )
+    assert response.status_code == 200
+    result = response.json()
+    url = f"/api/v1/jobs/{result['job_id']}"
+    assert client.get(url).status_code == 404
+    authorised = client.get(url, headers={"Authorization": f"Bearer {result['access_token']}"})
+    assert authorised.status_code == 200
+    assert authorised.headers["cache-control"] == "no-store"
+    assert "access_token" not in authorised.json()
+    assert "access_token_hash" not in authorised.json()
+
+
+@pytest.mark.parametrize(
+    ("path", "method"),
+    [("/api/v1/cv/validate", "run"), ("/api/v1/cv/simulate-ats", "simulate")],
+)
+def test_failed_new_job_is_removed(monkeypatch: pytest.MonkeyPatch, path: str, method: str) -> None:
+    job_ids: list[UUID] = []
+
+    def fail(job_id: UUID, *args: object, **kwargs: object) -> None:
+        job_ids.append(job_id)
+        audit_logger.log_processing(job_id, "system", "processing started")
+        raise ParsingError("Unable to process CV")
+
+    monkeypatch.setattr(orchestrator, method, fail)
+    response = client.post(
+        path,
+        files={
+            "file": (
+                "candidate.docx",
+                _build_docx_bytes(_fixture_text()),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "ParsingError"
+    assert len(job_ids) == 1
+    assert job_manager.get_job(job_ids[0]) is None
+    assert not audit_logger.get_events(job_ids[0])
+
+
+def test_failed_new_job_cleanup_error_is_logged(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    def fail(*args: object, **kwargs: object) -> None:
+        raise ParsingError("Unable to process CV")
+
+    def fail_cleanup(job_id: UUID) -> None:
+        raise RuntimeError("Storage unavailable")
+
+    monkeypatch.setattr(orchestrator, "run", fail)
+    monkeypatch.setattr(data_manager, "delete_user_data", fail_cleanup)
+    response = client.post(
+        "/api/v1/cv/validate",
+        files={
+            "file": (
+                "candidate.docx",
+                _build_docx_bytes(_fixture_text()),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "ParsingError"
+    assert "Failed to clean up inaccessible job" in caplog.text
 
 
 def test_delete_unknown_job_returns_404() -> None:

@@ -1,413 +1,413 @@
 code,title,group,description
-1111,Chief executives and senior officials,1,Chairpersons; Chief executives; Diplomats and foreign office officials; Senior public service officials
-1112,Elected officers and representatives,1,Assembly members and Members of Parliament; Councillors; Elected officers and representatives not elsewhere classified.
-1121,Production managers and directors in manufacturing,1,Occupations involved in production managers and directors in manufacturing.
-1122,Production managers and directors in construction,1,Occupations involved in production managers and directors in construction.
-1123,Production managers and directors in mining and energy,1,Managers and directors in the extraction of fossil fuels; Managers and directors in the production of energy; Production managers and directors in mining and energy not elsewhere classified.
-1131,Financial managers and directors,1,"Bank, building society and post office managers; Company secretaries and finance managers and directors; Investment bankers and directors; Financial managers and directors not elsewhere classified."
-1132,"Marketing, sales and advertising directors",1,"Advertising and marketing directors; Sales directors; Marketing, sales and advertising directors not elsewhere classified."
-1133,Public relations and communications directors,1,Occupations involved in public relations and communications directors.
-1134,Purchasing managers and directors,1,Estimating managers and directors; Procurement and purchasing managers and directors; Purchasing managers and directors not elsewhere classified.
-1135,Charitable organisation managers and directors,1,Occupations involved in charitable organisation managers and directors.
-1136,Human resource managers and directors,1,"Employee relations managers; Equality, diversity and inclusion managers; Learning and development managers and directors; Recruitment managers and directors"
-1137,Information technology directors,1,Information security directors; Information technology operations directors; Information technology programme managers and directors; Information technology technical directors
-1139,Functional managers and directors not elsewhere classified.,1,Accounts directors; Administration directors; Complaints and customer service directors; Events directors
-1140,"Directors in logistics, warehousing and transport",1,"Supply chain directors; Directors in logistics, warehousing and transport not elsewhere classified."
-1150,Managers and directors in retail and wholesale,1,Occupations involved in managers and directors in retail and wholesale.
-1161,Officers in armed forces,1,Army officers; Royal Air Force officers; Royal Marines officers; Royal Navy officers
-1162,Senior police officers,1,"Chief, deputy chief and assistant chief constables; Chief inspectors; Chief superintendents; Senior police officers not elsewhere classified."
-1163,"Senior officers in fire, ambulance, prison and related services",1,Senior officers in ambulance services; Senior officers in fire services; Senior officers in immigration services; Senior officers in prison services
-1171,Health services and public health managers and directors,1,Clinical governance and information managers; Healthcare service managers and directors; Health services and public health managers and directors not elsewhere classified.
-1172,Social services managers and directors,1,Occupations involved in social services managers and directors.
-1211,Managers and proprietors in agriculture and horticulture,1,Occupations involved in managers and proprietors in agriculture and horticulture.
-1212,"Managers and proprietors in forestry, fishing and related services",1,Cattery and kennel managers and proprietors; Fisheries managers and proprietors; Forestry managers; Livery yard and stud farm managers and proprietors
-1221,Hotel and accommodation managers and proprietors,1,Occupations involved in hotel and accommodation managers and proprietors.
-1222,Restaurant and catering establishment managers and proprietors,1,Café and restaurant managers and proprietors; Catering operations managers; Takeaway managers and proprietors; Restaurant and catering establishment managers and proprietors not elsewhere classified.
-1223,Publicans and managers of licensed premises,1,Occupations involved in publicans and managers of licensed premises.
-1224,Leisure and sports managers and proprietors,1,"Cinema managers and proprietors; Golf course managers; Gym, fitness and leisure services managers and proprietors; Marina managers"
-1225,Travel agency managers and proprietors,1,Occupations involved in travel agency managers and proprietors.
-1231,Health care practice managers,1,Dental practice managers; Medical practice managers; Opticians managers; Veterinary practice managers
-1232,"Residential, day and domiciliary care managers and proprietors",1,"Day care managers; Home care managers; Residential care managers and proprietors; Residential, day and domiciliary care managers and proprietors not elsewhere classified."
-1233,Early education and childcare services proprietors,1,Occupations involved in early education and childcare services proprietors.
-1241,Managers in transport and distribution,1,Airport managers; Depot and fleet managers; Dispatch and distribution managers; Harbour and port managers
-1242,Managers in storage and warehousing,1,Occupations involved in managers in storage and warehousing.
-1243,Managers in logistics,1,Occupations involved in managers in logistics.
-1251,"Property, housing and estate managers",1,"Facilities managers; Landlords, property and housing managers; Property investors and developers; Sales and lettings managers"
-1252,Garage managers and proprietors,1,Occupations involved in garage managers and proprietors.
-1253,Hairdressing and beauty salon managers and proprietors,1,Beauty salon managers and proprietors; Hairdressing managers and proprietors; Hairdressing and beauty salon managers and proprietors not elsewhere classified.
-1254,Waste disposal and environmental services managers,1,Landfill site managers; Recycling managers; Scrap yard managers; Sewage works and water treatment managers
-1255,Managers and directors in the creative industries,1,Art gallery managers and directors; Film and television production managers; Publishing managers and directors; Radio production managers
-1256,Betting shop and gambling establishment managers,1,Betting shop managers; Bingo hall managers; Casino managers; Betting shop and gambling establishment managers not elsewhere classified.
-1257,Hire services managers and proprietors,1,Occupations involved in hire services managers and proprietors.
-1258,Directors in consultancy services,1,Design consultancy directors; Environmental consultancy directors; Management consultancy directors; Surveying consultancy directors
-1259,Managers and proprietors in other services not elsewhere classified.,1,Cleaning and hygiene services managers and proprietors; Educational establishment managers and proprietors; Funeral services and crematorium managers and proprietors; Library managers
-2111,Chemical scientists,2,Analytical chemists; Industrial chemists; Nuclear and radiochemists; Research and development chemists
-2112,Biological scientists,2,Agricultural scientists; Biologists; Botanical and horticultural scientists; Microbiologists and bacteriologists
-2113,Biochemists and biomedical scientists,2,Biochemists; Biomedical scientists; Biotechnologists; Clinical scientists
-2114,Physical scientists,2,Geologists; Geophysicists; Hydrogeologists and hydrologists; Meteorologists
-2115,Social and humanities scientists,2,Anthropologists; Archaeologists; Behavioural scientists; Epidemiologists
-2119,Natural and social science professionals not elsewhere classified.,2,Sports scientists
-2121,Civil engineers,2,Building and building services engineers; Geotechnical engineers; Mining engineers; Structural engineers
-2122,Mechanical engineers,2,Automotive engineers (professional); Marine engineers and naval architects; Mechanical design engineers; Mechanical engineers not elsewhere classified.
-2123,Electrical engineers,2,Laser engineers; Power systems engineers; Railway signalling engineers; Electrical engineers not elsewhere classified.
-2124,Electronics engineers,2,Broadcast engineers (professional); Telecommunications engineers (professional); Electronics engineers not elsewhere classified.
-2125,Production and process engineers,2,Chemical engineers; Control and instrumentation engineers; Industrial and production engineers; Production and process engineers not elsewhere classified.
-2126,Aerospace engineers,2,Aeronautical engineers (professional); Aircraft engineers (professional); Avionics engineers; Aerospace engineers not elsewhere classified.
-2127,Engineering project managers and project engineers,2,Occupations involved in engineering project managers and project engineers.
-2129,Engineering professionals not elsewhere classified.,2,Acoustic engineers; Biomedical engineers; Brewers (qualified); Clinical Engineers
-2131,IT project managers,2,Occupations involved in it project managers.
-2132,IT managers,2,IT information managers; IT product managers; IT service delivery managers; IT systems managers
-2133,"IT business analysts, architects and systems designers",2,Computer analysts and scientists; Data architects; Data engineers; IT systems architects
-2134,Programmers and software development professionals,2,Computer games designers; Computer programmers; Software developers; Programmers and software development professionals not elsewhere classified.
-2135,Cyber security professionals,2,Cyber operational defence specialists; Cyber security management and governance specialists; Forensic computer specialists; Secure system development specialists
-2136,IT quality and testing professionals,2,Occupations involved in it quality and testing professionals.
-2137,IT network professionals,2,Occupations involved in it network professionals.
-2139,Information technology professionals not elsewhere classified.,2,DevOps engineers; IT consultants; Webmasters and website managers
-2141,Web design professionals,2,Application designers; UI and UX designers and researchers; Web designers; Web design professionals not elsewhere classified.
-2142,Graphic and multimedia designers,2,Multimedia animators; Graphic and multimedia designers not elsewhere classified.
-2151,Conservation professionals,2,Conservationists; Ecologists; Heritage officers; Conservation professionals not elsewhere classified.
-2152,Environment professionals,2,Energy managers; Environmental and geo-environmental engineers; Environmental consultants; Environmental scientists
-2161,Research and development (r&d) managers,2,Laboratory managers; Research and development (R&D) design managers; Research and development (R&D) managers not elsewhere classified.
-2162,"Other researchers, unspecified discipline",2,"Occupations involved in other researchers, unspecified discipline."
-2211,Generalist medical practitioners,2,General practitioners; Public health doctors; Generalist medical practitioners not elsewhere classified.
-2212,Specialist medical practitioners,2,Anaesthetists; Cardiologists; Dermatologists; Gastroenterologists
-2221,Physiotherapists,2,Occupations involved in physiotherapists.
-2222,Occupational therapists,2,Occupations involved in occupational therapists.
-2223,Speech and language therapists,2,Occupations involved in speech and language therapists.
-2224,Psychotherapists and cognitive behaviour therapists,2,Cognitive behavioural therapists; Psychotherapists; Psychotherapists and cognitive behaviour therapists not elsewhere classified.
-2225,Clinical psychologists,2,Occupations involved in clinical psychologists.
-2226,Other psychologists,2,Counselling psychologists; Educational psychologists; Forensic psychologists; Health psychologists
-2229,Therapy professionals not elsewhere classified.,2,Acupuncturists; Art therapists; Chiropractors and osteopaths; Drama therapists
-2231,Midwifery nurses,2,Occupations involved in midwifery nurses.
-2232,Registered community nurses,2,Learning disability community nurses; Community nurses not elsewhere classified.
-2233,Registered specialist nurses,2,Diabetes specialist nurses; Intensive care nurses; Theatre nurses; Specialist nurses not elsewhere classified.
-2234,Registered nurse practitioners,2,Mental health nurse practitioners; Nurse practitioners not elsewhere classified.
-2235,Registered mental health nurses,2,Occupations involved in registered mental health nurses.
-2236,Registered children’s nurses,2,Neonatal nurses; Paediatric nurses; School nurses
-2237,Other registered nursing professionals,2,Occupations involved in other registered nursing professionals.
-2240,Veterinarians,2,Occupations involved in veterinarians.
-2251,Pharmacists,2,Occupations involved in pharmacists.
-2252,Optometrists,2,Occupations involved in optometrists.
-2253,Dental practitioners,2,Dentists and dental surgeons; Endodontists; Orthodontists; Periodontists
-2254,Medical radiographers,2,Diagnostic radiographers and sonographers; Therapeutic radiographers; Vascular scientists; Medical radiographers not elsewhere classified.
-2255,Paramedics,2,Occupations involved in paramedics.
-2256,Podiatrists,2,Occupations involved in podiatrists.
-2259,Other health professionals not elsewhere classified.,2,Audiologists; Cardiac physiologists; Dietitians; Health promotion officers
-2311,Higher education teaching professionals,2,Occupations involved in higher education teaching professionals.
-2312,Further education teaching professionals,2,Occupations involved in further education teaching professionals.
-2313,Secondary education teaching professionals,2,Teachers of art; Teachers of biology; Teachers of chemistry; Teachers of design technology
-2314,Primary education teaching professionals,2,Occupations involved in primary education teaching professionals.
-2315,Nursery education teaching professionals,2,Occupations involved in nursery education teaching professionals.
-2316,Special and additional needs education teaching professionals,2,Special and additional educational needs teachers and coordinators; Teachers of the deaf; Teachers of the visually impaired; Special and additional needs education teaching professionals not elsewhere classified.
-2317,Teachers of english as a foreign language,2,Teachers of English as a Foreign Language
-2319,Teaching professionals not elsewhere classified.,2,Adult education tutors; Dance and drama school principals and owners; Private music and singing teachers; Private tutors
-2321,Head teachers and principals,2,Heads of further education establishments; Heads of higher education establishments; Heads of nursery schools; Heads of primary schools
-2322,Education managers,2,Occupations involved in education managers.
-2323,Education advisers and school inspectors,2,Educational advisers; School inspectors
-2324,Early education and childcare services managers,2,Occupations involved in early education and childcare services managers.
-2329,Other educational professionals not elsewhere classified,2,Bursars; Educational administrators; Examiners and markers; Other educational professionals not elsewhere classified.
-2411,Barristers and judges,2,Barristers and advocates; Judges; Barristers and judges not elsewhere classified.
-2412,Solicitors and lawyers,2,Commercial solicitors and lawyers; Criminal solicitors and lawyers; Family solicitors and lawyers; Property solicitors and lawyers
-2419,Legal professionals not elsewhere classified.,2,Conveyancers; Litigation executives; Paralegals; Patent and trademark attorneys
-2421,Chartered and certified accountants,2,Auditors (qualified accountant); Financial accountants (qualified); Forensic accountants; Fund accountants
-2422,Finance and investment analysts and advisers,2,Credit analysts; Financial advisers and planners; Financial analysts; Mortgage advisers
-2423,Taxation experts,2,Occupations involved in taxation experts.
-2431,Management consultants and business analysts,2,Business analysts and consultants; Management advisers and consultants; Risk analysts; Management consultants and business analysts not elsewhere classified.
-2432,Marketing and commercial managers,2,Commercial managers; Marketing managers; Marketing and commercial managers not elsewhere classified.
-2433,"Actuaries, economists and statisticians",2,Actuaries and actuarial analysts; Economists; Mathematicians; Statistical data scientists
-2434,Business and related research professionals,2,Intelligence analysts; Researchers in media and entertainment; Business and related research professionals not elsewhere classified.
-2435,Professional/chartered company secretaries,2,Occupations involved in professional/chartered company secretaries.
-2439,"Business, research and administrative professionals not elsewhere classified.",2,Policy officers
-2440,Business and financial project management professionals,2,Business change managers; Clinical trials coordinators; Risk managers; Business and financial project management professionals not elsewhere classified.
-2451,Architects,2,Landscape architects and designers
-2452,"Chartered architectural technologists, planning officers and consultants",2,"Chartered architectural technologists; Town planning officers; Urban designers; Chartered architectural technologists, planning officers and consultants not elsewhere classified."
-2453,Quantity surveyors,2,Occupations involved in quantity surveyors.
-2454,Chartered surveyors,2,Building control surveyors; Hydrographic surveyors; Land surveyors; Property surveyors
-2455,Construction project managers and related professionals,2,Construction project and contract managers; Transport planners; Construction project managers and related professionals not elsewhere classified.
-2461,Social workers,2,"Adult social workers; Children, family and school social workers; Criminal justice social workers; Mental health and healthcare social workers"
-2462,Probation officers,2,Occupations involved in probation officers.
-2463,Clergy,2,Occupations involved in clergy.
-2464,Youth work professionals,2,Occupations involved in youth work professionals.
-2469,Welfare professionals not elsewhere classified.,2,Adoption officers; Children and family services professionals; Mediators and restorative practice professionals
-2471,Librarians,2,Occupations involved in librarians.
-2472,"Archivists, conservators and curators",2,Archivists; Collection managers and curators; Conservators; Museum education officers
-2481,Quality control and planning engineers,2,Garment technologists; Planning engineers; Quality control engineers; Quality control and planning engineers not elsewhere classified.
-2482,Quality assurance and regulatory professionals,2,Compliance and regulatory professionals; Quality assurance professionals
-2483,Environmental health professionals,2,Occupations involved in environmental health professionals.
-2491,"Newspaper, periodical and broadcast editors",2,"Occupations involved in newspaper, periodical and broadcast editors."
-2492,Newspaper and periodical broadcast journalists and reporters,2,Broadcast journalists; Newspaper journalists and reporters; Newspaper and periodical journalists and reporters not elsewhere classified.
-2493,Public relations professionals,2,Press officers; Public relations officers; Social media managers; Public relations professionals not elsewhere classified.
-2494,Advertising accounts managers and creative directors,2,Advertising account managers; Creative directors; Fundraising managers
-3111,Laboratory technicians,3,Biological laboratory technicians; Chemical laboratory technicians; Health physics monitors; Laboratory food technicians
-3112,Electrical and electronics technicians,3,Avionics technicians; Electrical and electronics technicians not elsewhere classified.
-3113,Engineering technicians,3,Aerospace technicians; Wind turbine technicians; Engineering technicians not elsewhere classified.
-3114,Building and civil engineering technicians,3,Building technicians; Civil engineering technicians; Surveying technicians; Building and civil engineering technicians not elsewhere classified.
-3115,Quality assurance technicians,3,Occupations involved in quality assurance technicians.
-3116,"Planning, process and production technicians",3,"Occupations involved in planning, process and production technicians."
-3119,"Science, engineering and production technicians not elsewhere classified.",3,School technicians; Textile consultants
-3120,"CAD, drawing and architectural technicians",3,"Architectural technicians; BIM and CAD technicians; Cartographers; CAD, drawing and architectural technicians not elsewhere classified"
-3131,IT operations technicians,3,Games testers; Network and systems administrators; Quality assurance testers; Software technicians
-3132,IT user support technicians,3,Occupations involved in it user support technicians.
-3133,Database administrators and web content technicians,3,Database administrators; Web content technicians; Database administrators and web content technicians not elsewhere classified.
-3211,Dispensing opticians,3,Occupations involved in dispensing opticians.
-3212,Pharmaceutical technicians,3,Occupations involved in pharmaceutical technicians.
-3213,Medical and dental technicians,3,Cardiac technicians; Dental hygienists; Dental technicians; Hearing aid dispensers
-3214,Complementary health associate professionals,3,Alexander technique teachers; Aromatherapists; Homeopaths (excludes medically qualified); Hospital play specialists
-3219,Health associate professionals not elsewhere classified.,3,Antenatal teachers; Dietetic assistants; Equine dentists; Foot health practitioners (excludes podiatrists)
-3221,Youth and community workers,3,Community workers; Family support workers; Youth workers (excludes youth work professionals); Youth and community workers not elsewhere classified.
-3222,Child and early years officers,3,Child protection officers; Learning and behaviour mentors; Welfare and attendance officers; Child and early years officers not elsewhere classified.
-3223,Housing officers,3,Occupations involved in housing officers.
-3224,Counsellors,3,Bereavement counsellors; Debt advisers; Life coaches; Relationship counsellors
-3229,Welfare and housing associate professionals not elsewhere classified.,3,Advocates (excludes solicitor advocates); Celebrants; Charity workers; Day care officers
-3231,Higher level teaching assistants,3,Occupations involved in higher level teaching assistants.
-3232,Early education and childcare practitioners,3,Occupations involved in early education and childcare practitioners.
-3240,Veterinary nurses,3,Occupations involved in veterinary nurses.
-3311,Non-commissioned officers and other ranks,3,Non-commissioned Army officers and others ranks; Non-commissioned Royal Air Force officers and other ranks; Non-commissioned Royal Navy officers and other ranks; Royal Marines Commandos
-3312,Police officers (sergeant and below),3,Police constable; Police sergeant; Police officers (sergeant and below) not elsewhere classified.
-3313,Fire service officers (watch manager and below),3,Firefighters; Fire service crew managers; Watch managers; Fire service officers (watch manager and below) not elsewhere classified.
-3314,Prison service officers (below principal officer),3,Operational support grades; Prison officers; Prison service officers (below principal officer) not elsewhere classified.
-3319,Protective service associate professionals not elsewhere classified.,3,Coastguard; Customs and border control officers; Fraud investigators (excludes benefit fraud); Immigration officers
-3411,Artists,3,Art technicians (excludes education); Drawing and painting artists; Hand drawn animators; Illustrators (excludes medical and scientific)
-3412,"Authors, writers and translators",3,Authors; Bloggers; Copywriters; Literary editors
-3413,"Actors, entertainers and presenters",3,"Actors; Broadcasters, podcasters and presenters; Children’s entertainers; Comedians"
-3414,Dancers and choreographers,3,Choreographers; Dance teachers (excludes educational establishments); Dancers
-3415,Musicians,3,Composers and musical arrangers; Music conductors; Instrumentalists; Musicians not elsewhere classified.
-3416,"Arts officers, producers and directors",3,Art consultants; Broadcasting and entertainment directors; Broadcasting and entertainment editors; Broadcasting and entertainment producers
-3417,"Photographers, audio-visual and broadcasting equipment operators",3,Camera operators and videographers; Lighting designers; Photographers; Sound designers
-3421,Interior designers,3,Occupations involved in interior designers.
-3422,"Clothing, fashion and accessories designers",3,Clothing and fashion consultants; Clothing and fashion designers; Footwear designers; Jewellery designers
-3429,Design occupations not elsewhere classified.,3,Industrial and product designers; Packaging designers; Performance make-up artists; Set designers
-3431,Sports players,3,Occupations involved in sports players.
-3432,"Sports coaches, instructors and officials",3,Basketball coaches; Cricket coaches; Football coaches; Forest school practitioners
-3433,Fitness and wellbeing instructors,3,Group fitness instructors and personal trainers; Pilates teachers; Yoga teachers; Fitness and wellbeing instructors not elsewhere classified.
-3511,Aircraft pilots and air traffic controllers,3,Airline pilots; Air traffic controllers; Flying instructors; Helicopter pilots
-3512,Ship and hovercraft officers,3,Ship and hovercraft captains and deck officers (excludes armed forces and fishing); Marine engineers; Ship and hovercraft officers not elsewhere classified.
-3520,Legal associate professionals,3,Conveyancing professionals; Cost lawyers; Barrister’s and judge’s clerks; Litigation officers
-3531,Brokers,3,Commodity brokers and traders; Insurance and mortgage brokers; Shipbrokers; Stockbrokers
-3532,Insurance underwriters,3,Occupations involved in insurance underwriters.
-3533,Financial and accounting technicians,3,Accounting technicians; Financial control technicians; Financial and accounting technicians not elsewhere classified.
-3534,Financial accounts managers,3,Claims managers; Credit managers; Investment managers; Relationship managers
-3541,"Estimators, valuers and assessors",3,Energy advisers and assessors; Estimators; Loss adjusters; Valuers
-3542,Importers and exporters,3,Occupations involved in importers and exporters.
-3543,Project support officers,3,Occupations involved in project support officers.
-3544,Data analysts,3,Occupations involved in data analysts.
-3549,Business associate professionals not elsewhere classified.,3,Business support officers; Business systems analysts; Contract administrators; Clinical coders
-3551,Buyers and procurement officers,3,Occupations involved in buyers and procurement officers.
-3552,Business sales executives,3,Occupations involved in business sales executives.
-3553,Merchandisers,3,Occupations involved in merchandisers.
-3554,Advertising and marketing associate professionals,3,Advertising and marketing executives; Fundraisers; Market researchers (excludes interviewers); Marketing associate professionals not elsewhere classified.
-3555,Estate agents and auctioneers,3,Estate agents; Land and property auctioneers and valuers; Letting agents; Estate agents and auctioneers not elsewhere classified
-3556,Sales accounts and business development managers,3,Brand managers; Business development managers; Sales account managers; Sales accounts and business development managers not elsewhere classified.
-3557,Events managers and organisers,3,Conference managers and organisers; Exhibition managers and organisers; Festival managers and organisers; Hospitality managers
-3560,Public services associate professionals,3,Electoral services officers; Health service administrators; Job Centre officers; Waste management officers
-3571,Human resources and industrial relations officers,3,Equality and diversity officers; Human resources advisers; Recruitment consultants; Human resources and industrial relations officers not elsewhere classified.
-3572,Careers advisers and vocational guidance specialists,3,Careers advisers and coaches; Work placement officers; Careers advisers and vocational guidance specialists not elsewhere classified.
-3573,Information technology trainers,3,Occupations involved in information technology trainers.
-3574,Other vocational and industrial trainers,3,Business coaches; Retail and store trainers; Training assessors; Other vocational and industrial trainers not elsewhere classified.
-3581,Inspectors of standards and regulations,3,Animal health inspectors and officers; Building control officers; Driving examiners; Health and safety inspectors
-3582,Health and safety managers and officers,3,Asbestos safety officers; Fire safety managers and officers; Occupational health and safety managers and officers; Road traffic and transport safety officers
-4111,National government administrative occupations,4,National government benefits officers; National government revenue officers; Passport officers; National government administrative occupations not elsewhere classified.
-4112,Local government administrative occupations,4,Local government benefits officers; Local government housing assistants; Local government revenue officers; Parish clerks
-4113,Officers of non-governmental organisations,4,Charity administrators; Clerks to governors; Union officials; Officers of non-governmental organisations not elsewhere classified.
-4121,Credit controllers,4,Occupations involved in credit controllers.
-4122,"Book-keepers, payroll managers and wages clerks",4,"Accounting clerks and bookkeepers; Payroll officers and wages clerks; Bookkeepers, payroll managers and wage clerks not elsewhere classified."
-4123,Bank and post office clerks,4,Bank and building society clerks; Post office clerks; Bank and post office clerks not elsewhere classified.
-4124,Finance officers,4,Occupations involved in finance officers.
-4129,Financial administrative occupations not elsewhere classified.,4,Box office assistants; Grants officers; Mortgage administrators; Revenue assistants (excludes National and Local government revenue occupations)
-4131,Records clerks and assistants,4,Admissions officers; Court officers; Enumerators; Examinations officers
-4132,Pensions and insurance clerks and assistants,4,Claims handlers; Insurance administrators; Pensions administrators; Pensions and insurance clerks and assistants not elsewhere classified.
-4133,Stock control clerks and assistants,4,Occupations involved in stock control clerks and assistants.
-4134,Transport and distribution clerks and assistants,4,Occupations involved in transport and distribution clerks and assistants.
-4135,Library clerks and assistants,4,Occupations involved in library clerks and assistants.
-4136,Human resources administrative occupations,4,Recruitment administrators; Training administrators; Human resources administrative occupations not elsewhere classified.
-4141,Office managers,4,Occupations involved in office managers.
-4142,Office supervisors,4,Occupations involved in office supervisors.
-4143,Customer service managers,4,Call centre managers; Customer service managers not elsewhere classified.
-4151,Sales administrators,4,Occupations involved in sales administrators.
-4152,Data entry administrators,4,Occupations involved in data entry administrators.
-4159,Other administrative occupations not elsewhere classified.,4,Business administrators; Church administrators; Facilities coordinators; Proofreaders
-4211,Medical secretaries,4,Occupations involved in medical secretaries.
-4212,Legal secretaries,4,Occupations involved in legal secretaries.
-4213,School secretaries,4,Occupations involved in school secretaries.
-4214,Company secretaries and administrators,4,Occupations involved in company secretaries and administrators.
-4215,Personal assistants and other secretaries,4,Farm secretaries; Personal assistants (excludes care workers); Personal assistants and other secretaries not elsewhere classified.
-4216,Receptionists,4,Occupations involved in receptionists.
-4217,Typists and related keyboard occupations,4,Stenographers; Transcribers; Typists; Typists and related keyboard occupations not elsewhere classified.
-5111,Farmers,5,Agricultural contractors; Aquaculture farmers; Arable farmers; Dairy farmers
-5112,Horticultural trades,5,Occupations involved in horticultural trades.
-5113,Gardeners and landscape gardeners,5,Garden designers; Gardeners (excludes horticultural/market gardening); Green roof installers; Landscape gardeners
-5114,Groundsmen and greenkeepers,5,Occupations involved in groundsmen and greenkeepers.
-5119,Agricultural and fishing trades not elsewhere classified.,5,Arborists; Beekeepers; Countryside and park officers and rangers; Falconers
-5211,Sheet metal workers,5,Metal fabricators and finishers; Panel beaters (excludes vehicles); Whitesmiths; Sheet metal workers not elsewhere classified.
-5212,"Metal plate workers, smiths, moulders and related occupations",5,"Die casters; Farriers; Moulders, mould makers and core makers; Smiths"
-5213,Welding trades,5,Braziers and solderers; Pipe welders; Plate welders; Welding trades not elsewhere classified.
-5214,Pipe fitters,5,Occupations involved in pipe fitters.
-5221,Metal machining setters and setter-operators,5,Computer numerical control (CNC) machine setters and setter-operators; Metal machining setters and setter-operators not elsewhere classified.
-5222,"Tool makers, tool fitters and markers-out",5,"Tool fitters; Tool makers; Tool makers, tool fitters and markers-out not elsewhere classified."
-5223,Metal working production and maintenance fitters,5,Automation maintenance technicians; Bicycle mechanics; Catering equipment technicians; Door fitters and makers
-5224,Precision instrument makers and repairers,5,"Calibration and precision instrument technicians; Camera and photographic equipment technicians; Horologists, watch makers and repairers; Optical technicians"
-5225,Air-conditioning and refrigeration installers and repairers,5,Occupations involved in air-conditioning and refrigeration installers and repairers.
-5231,"Vehicle technicians, mechanics and electricians",5,Auto electricians; Car/light vehicle technicians; Heavy and large vehicle technicians; Motorcycle technicians
-5232,Vehicle body builders and repairers,5,Occupations involved in vehicle body builders and repairers.
-5233,Vehicle paint technicians,5,Occupations involved in vehicle paint technicians.
-5234,Aircraft maintenance and related trades,5,Occupations involved in aircraft maintenance and related trades.
-5235,Boat and ship builders and repairers,5,Occupations involved in boat and ship builders and repairers.
-5236,Rail and rolling stock builders and repairers,5,Occupations involved in rail and rolling stock builders and repairers.
-5241,Electricians and electrical fitters,5,Electric vehicle charging point installers; Electro-mechanical technicians; Installation and maintenance electricians; Smart energy experts
-5242,Telecoms and related network installers and repairers,5,Occupations involved in telecoms and related network installers and repairers.
-5243,"Tv, video and audio servicers and repairers",5,"TV, video and audio servicers and repairers"
-5244,Computer system and equipment installers and servicers,5,Occupations involved in computer system and equipment installers and servicers.
-5245,Security system installers and repairers,5,Occupations involved in security system installers and repairers.
-5246,Electrical service and maintenance mechanics and repairers,5,Occupations involved in electrical service and maintenance mechanics and repairers.
-5249,Electrical and electronic trades not elsewhere classified.,5,Broadcast and communications technicians; Overhead line workers; Signal workers
-5250,"Skilled metal, electrical and electronic trades supervisors",5,"Occupations involved in skilled metal, electrical and electronic trades supervisors."
-5311,Steel erectors,5,Occupations involved in steel erectors.
-5312,Stonemasons and related trades,5,Dry stone wallers; Monumental masons; Stonemasons; Stonemasons and related trades not elsewhere classified.
-5313,Bricklayers,5,Occupations involved in bricklayers.
-5314,"Roofers, roof tilers and slaters",5,Felt and flat roofers; Sheeters and cladders; Thatchers; Tilers and slaters
-5315,Plumbers and heating and ventilating installers and repairers,5,Plumbers and heating and ventilation installers and repairers
-5316,Carpenters and joiners,5,Bedroom and kitchen fitters; Carpenters; Joiners; Carpenters and joiners not elsewhere classified.
-5317,"Glaziers, window fabricators and fitters",5,"Glass cutters and glaziers; Window fabricators; Window fitters; Glaziers, window fabricators and fitters not elsewhere classified."
-5319,Construction and building trades not elsewhere classified.,5,Builders; Divers; Fence erectors; Industrial climbers
-5321,Plasterers,5,Dry liners; Plasterers (wall and decorative)
-5322,Floorers and wall tilers,5,Carpet and linoleum fitters; Floor layers; Tilers; Floorers and wall tilers not elsewhere classified.
-5323,Painters and decorators,5,Occupations involved in painters and decorators.
-5330,Construction and building trades supervisors,5,Carpenter and joinery supervisors; Demolition supervisors; Painting supervisors; Plumbing supervisors
-5411,Upholsterers,5,Curtain makers; Trimmers and upholsterers; Upholsterers not elsewhere classified.
-5412,Footwear and leather working trades,5,Footwear makers and repairers; Leather workers (excludes leather dressing); Footwear and leather working trades not elsewhere classified.
-5413,Tailors and dressmakers,5,Costume makers; Dressmakers; Fitters and alterations assistants; Kilt makers
-5419,"Textiles, garments and related trades not elsewhere classified.",5,"Embroiderers and sewers; Knitters; Sail makers; Weavers (excludes basket, wig and wire goods mfr)"
-5421,Pre-press technicians,5,Occupations involved in pre-press technicians.
-5422,Printers,5,Digital printers; Flexographic printers; Lithographic printers; Screen printers
-5423,Print finishing and binding workers,5,Occupations involved in print finishing and binding workers.
-5431,Butchers,5,Slaughterers
-5432,Bakers and flour confectioners,5,Bakers (excludes food process bakery workers and textile manufacturing); Cake decorators and designers; Bakers and flour confectioners not elsewhere classified.
-5433,Fishmongers and poultry dressers,5,Fishmongers; Poultry dressers; Fishmongers and poultry dressers not elsewhere classified.
-5434,Chefs,5,Occupations involved in chefs.
-5435,Cooks,5,Occupations involved in cooks.
-5436,Catering and bar managers,5,Occupations involved in catering and bar managers.
-5441,"Glass and ceramics makers, decorators and finishers",5,"Ceramic makers, decorators and finishers; Ceramic potters; Glass blowers; Glass makers, decorators and finishers"
-5442,Furniture makers and other craft woodworkers,5,Cabinet makers (excludes metal); Furniture makers and fitters; Furniture restorers; Furniture sprayers and finishers
-5443,Florists,5,Occupations involved in florists.
-5449,Other skilled trades not elsewhere classified.,5,"Basket makers (excludes wire goods mfr); Candle makers; Goldsmiths, silversmiths, jewellers and precious stone workers; Hairpiece and wig makers"
-6111,Early education and childcare assistants,6,Occupations involved in early education and childcare assistants.
-6112,Teaching assistants,6,Cover supervisors; School teaching assistants; Teaching assistants not elsewhere classified.
-6113,Educational support assistants,6,Behaviour support assistants; Communication support assistants; Learning support assistants; Educational support assistants not elsewhere classified.
-6114,Childminders,6,Occupations involved in childminders.
-6116,Nannies and au pairs,6,Au pairs; Nannies; Medium Skilled– extending in same occupation only
-6117,Playworkers,6,Occupations involved in playworkers.
-6121,Pest control officers,6,Fumigators; Mole catchers; Rodent control officers; Pest control officers not elsewhere classified.
-6129,Animal care services occupations not elsewhere classified,6,Animal boarding assistants; Animal breeders; Animal groomers; Animal trainers (excludes performing animals)
-6131,Nursing auxiliaries and assistants,6,Blood donor carers and phlebotomists; First aid trainers; Maternity care assistants; Occupational therapy assistants
-6132,Ambulance staff (excluding paramedics),6,Occupations involved in ambulance staff (excluding paramedics).
-6133,Dental nurses,6,Occupations involved in dental nurses.
-6134,Houseparents and residential wardens,6,Foster carers; Residential childcare practitioners; School matrons and houseparents; Residential housing wardens
-6135,Care workers and home carers,6,Community support workers; Home care workers; Residential care workers; Care workers and home carers not elsewhere classified.
-6136,Senior care workers,6,Senior community support workers; Senior home care workers; Senior residential care workers; Senior care workers not elsewhere classified.
-6137,Care escorts,6,Occupations involved in care escorts.
-6138,"Undertakers, mortuary and crematorium assistants",6,Crematorium assistants; Driver-bearers; Embalmers; Funeral directors and undertakers
-6211,Sports and leisure assistants,6,Bookmakers; Croupiers; Film and television runners; Leisure and recreation assistants
-6212,Travel agents,6,Occupations involved in travel agents.
-6213,Air travel assistants,6,Flight attendants; Passenger services assistants; Air travel assistants not elsewhere classified.
-6214,Rail travel assistants,6,Railway station assistants; Revenue protection officers; Train conductors and guards; Rail travel assistants not elsewhere classified.
-6219,Leisure and travel service occupations not elsewhere classified.,6,Holiday representatives; Ship stewards (excludes catering); Tour guides; Tourist information assistants
-6221,Hairdressers and barbers,6,Barbers; Hairdressers; Hairdressers and barbers not elsewhere classified.
-6222,Beauticians and related occupations,6,Body piercers; Make-up artists (excludes performance make-up); Nail technicians; Weight loss advisers
-6231,Housekeepers and related occupations,6,Occupations involved in housekeepers and related occupations.
-6232,Caretakers,6,Medium Skilled– extending in same occupation only
-6240,Cleaning and housekeeping managers and supervisors,6,Occupations involved in cleaning and housekeeping managers and supervisors.
-6250,Bed and breakfast and guest house owners and proprietors,6,Medium Skilled– extending in same occupation only
-6311,Police community support officers,6,Occupations involved in police community support officers.
-6312,Parking and civil enforcement occupations,6,Car park attendants; Civil enforcement officers; Neighbourhood wardens; Parking and civil enforcement occupations not elsewhere classified.
-7111,Sales and retail assistants,7,Sales and retail and assistants
-7112,Retail cashiers and check-out operators,7,Occupations involved in retail cashiers and check-out operators.
-7113,Telephone salespersons,7,Occupations involved in telephone salespersons.
-7114,Pharmacy and optical dispensing assistants,7,Optical dispensing assistants; Pharmacy dispensing assistants; Pharmacy and optical dispensing assistants not elsewhere classified.
-7115,Vehicle and parts salespersons and advisers,7,Vehicle parts advisers; Vehicle sales executives; Medium Skilled– extending in same occupation only
-7121,Collector salespersons and credit agents,7,Occupations involved in collector salespersons and credit agents.
-7122,"Debt, rent and other cash collectors",7,Bailiffs; Debt collectors; Meter readers; Pawn brokers
-7123,Roundspersons and van salespersons,7,Occupations involved in roundspersons and van salespersons.
-7124,Market and street traders and assistants,7,Occupations involved in market and street traders and assistants.
-7125,Visual merchandisers and related occupations,7,Fashion stylists; Visual merchandisers and window dressers; Visual merchandisers and related occupations not elsewhere classified.; Medium Skilled– extending in same occupation only
-7129,Sales related occupations not elsewhere classified.,7,Demonstrators and product promoters; Hire desk controllers; Sales energy consultants; Medium Skilled– extending in same occupation only
-7131,Shopkeepers and owners - retail and wholesale,7,Antique dealers; Art dealers; Car traders; Newsagents
-7132,Sales supervisors - retail and wholesale,7,Occupations involved in sales supervisors - retail and wholesale.
-7211,Call and contact centre occupations,7,Occupations involved in call and contact centre occupations.
-7212,Telephonists,7,Occupations involved in telephonists.
-7213,Communication operators,7,Air traffic control assistants; Emergency services call handlers; Taxi controllers; Communication operators not elsewhere classified.
-7214,Market research interviewers,7,Field and telephone interviewers; Mystery shoppers; Political canvassers; Traffic enumerators
-7219,Customer service occupations not elsewhere classified.,7,Student ambassadors
-7220,Customer service supervisors,7,Occupations involved in customer service supervisors.
-8111,"Food, drink and tobacco process operatives",8,Brewery and distillery workers; Dairy workers; Food process bakery workers; Tobacco workers
-8112,Textile process operatives,8,Occupations involved in textile process operatives.
-8113,Chemical and related process operatives,8,Occupations involved in chemical and related process operatives.
-8114,Plastics process operatives,8,Plastic fabricators; Plastics process operatives not elsewhere classified.
-8115,Metal making and treating process operatives,8,Galvanisers and platers; Metal sprayers and powder coaters; Metal making and treating process operatives not elsewhere classified.; Medium Skilled– extending in same occupation only
-8119,Process operatives not elsewhere classified.,8,Ceramic workers; Concrete operatives (concrete production); Glass workers (excludes agriculture); Rubber workers
-8120,Metal working machine operatives,8,Press and stamp operators; Metal working machine operatives not elsewhere classified.
-8131,Paper and wood machine operatives,8,Occupations involved in paper and wood machine operatives.
-8132,Mining and quarry workers and related operatives,8,Coal miners and quarry workers; Offshore drilling workers; Mining and quarry workers and related operatives not elsewhere classified.
-8133,Energy plant operatives,8,Boiler operatives; Compressor operatives; Nuclear decommissioning operatives; Energy plant operatives not elsewhere classified.
-8134,Water and sewerage plant operatives,8,Water and sewerage distribution operatives; Water treatment operatives; Water and sewerage plant operatives not elsewhere classified.
-8135,Printing machine assistants,8,Occupations involved in printing machine assistants.
-8139,Plant and machine operatives not elsewhere classified.,8,Aerial installers; Cable operatives; Laser operators; Spring makers
-8141,Assemblers (electrical and electronic products),8,Occupations involved in assemblers (electrical and electronic products).
-8142,Assemblers (vehicles and metal goods),8,Metal goods assemblers (excludes vehicles); Vehicle and vehicle part assemblers; Assemblers (vehicles and metal goods) not elsewhere classified.
-8143,Routine inspectors and testers,8,Occupations involved in routine inspectors and testers.
-8144,"Weighers, graders and sorters",8,"Occupations involved in weighers, graders and sorters."
-8145,"Tyre, exhaust and windscreen fitters",8,"Tyre technicians; Windscreen fitters; Tyre, exhaust and windscreen fitters not elsewhere classified."
-8146,Sewing machinists,8,Occupations involved in sewing machinists.
-8149,Assemblers and routine operatives not elsewhere classified.,8,Occupations involved in assemblers and routine operatives not elsewhere classified..
-8151,"Scaffolders, stagers and riggers",8,"Engineering construction riggers; Scaffolders and stagers; Scaffolders, stagers and riggers not elsewhere classified."
-8152,Road construction operatives,8,Occupations involved in road construction operatives.
-8153,Rail construction and maintenance operatives,8,Occupations involved in rail construction and maintenance operatives.
-8159,Construction operatives not elsewhere classified.,8,Asbestos removers; Blind fitters; Building maintenance operatives; Cable layers
-8160,"Production, factory and assembly supervisors",8,"Occupations involved in production, factory and assembly supervisors."
-8211,Heavy and large goods vehicle drivers,8,Occupations involved in heavy and large goods vehicle drivers.
-8212,Bus and coach drivers,8,Occupations involved in bus and coach drivers.
-8213,Taxi and cab drivers and chauffeurs,8,Occupations involved in taxi and cab drivers and chauffeurs.
-8214,Delivery drivers and couriers,8,Bicycle and motorcycle couriers; Delivery drivers and couriers not elsewhere classified.
-8215,Driving instructors,8,Cycling instructors; Forklift instructors; Heavy and large vehicle driving instructors; Motorcycle instructors
-8219,Road transport drivers not elsewhere classified.,8,Occupations involved in road transport drivers not elsewhere classified..
-8221,Crane drivers,8,Occupations involved in crane drivers.
-8222,Fork-lift truck drivers,8,Occupations involved in fork-lift truck drivers.
-8229,Mobile machine drivers and operatives not elsewhere classified.,8,Agricultural machinery operators
-8231,Train and tram drivers,8,Occupations involved in train and tram drivers.
-8232,Marine and waterways transport operatives,8,Occupations involved in marine and waterways transport operatives.
-8233,Air transport operatives,8,Aircraft refuellers; Baggage handlers and ramp agents; Air transport operatives not elsewhere classified.
-8234,Rail transport operatives,8,Level crossing attendants; Railway controllers and signallers; Shunters (excludes passenger road transport); Rail transport operatives not elsewhere classified.
-8239,Other drivers and transport operatives not elsewhere classified.,8,Occupations involved in other drivers and transport operatives not elsewhere classified..
-9111,Farm workers,9,Farm labourers
-9112,Forestry and related workers,9,Forest workers; Park wardens; Forestry and related workers not elsewhere classified.
-9119,Fishing and other elementary agriculture occupations not elsewhere classified.,9,Cutters and pickers; Fisheries and aquaculture labourers; Garden and park labourers; Milkers
-9121,Groundworkers,9,Occupations involved in groundworkers.
-9129,Elementary construction occupations not elsewhere classified.,9,Builder’s labourers; Carpenter and joiner assistants; Construction electrician’s assistants; Grave diggers
-9131,Industrial cleaning process occupations,9,Occupations involved in industrial cleaning process occupations.
-9132,"Packers, bottlers, canners and fillers",9,"Occupations involved in packers, bottlers, canners and fillers."
-9139,Elementary process plant occupations not elsewhere classified.,9,Occupations involved in elementary process plant occupations not elsewhere classified..
-9211,"Postal workers, mail sorters and messengers",9,"Postal delivery workers; Mail sorters; Postal workers, mail sorters and messengers not elsewhere classified."
-9219,Elementary administration occupations not elsewhere classified.,9,Reprographics assistants
-9221,Window cleaners,9,Occupations involved in window cleaners.
-9222,Street cleaners,9,Occupations involved in street cleaners.
-9223,Cleaners and domestics,9,Commercial cleaners; Private house cleaners; Cleaners and domestics not elsewhere classified.
-9224,"Launderers, dry cleaners and pressers",9,"Carpet cleaners; Dry cleaners and laundry workers; Ironers and pressers; Launderers, dry cleaners and pressers not elsewhere classified."
-9225,Refuse and salvage occupations,9,Recycling operatives; Refuse collectors; Refuse and salvage occupations not elsewhere classified.
-9226,Vehicle valeters and cleaners,9,Occupations involved in vehicle valeters and cleaners.
-9229,Elementary cleaning occupations not elsewhere classified.,9,Bin cleaners; Chimney sweepers; Drain cleaners; Toilet attendants
-9231,Security guards and related occupations,9,CCTV operators (excludes drain surveying); Court ushers; Detention officers; Door supervisors
-9232,School midday and crossing patrol occupations,9,Occupations involved in school midday and crossing patrol occupations.
-9233,Exam invigilators,9,Occupations involved in exam invigilators.
-9241,Shelf fillers,9,Occupations involved in shelf fillers.
-9249,Elementary sales occupations not elsewhere classified.,9,Retail order pickers; Trolley collectors
-9251,Elementary storage supervisors,9,Occupations involved in elementary storage supervisors.
-9252,Warehouse operatives,9,Medium Skilled– extending in same occupation only
-9253,Delivery operatives,9,Occupations involved in delivery operatives.
-9259,Elementary storage occupations not elsewhere classified.,9,"Dockers, slingers and stevedores"
-9261,Bar and catering supervisors,9,Occupations involved in bar and catering supervisors.
-9262,Hospital porters,9,Occupations involved in hospital porters.
-9263,Kitchen and catering assistants,9,Occupations involved in kitchen and catering assistants.
-9264,Waiters and waitresses,9,Occupations involved in waiters and waitresses.
-9265,Bar staff,9,Occupations involved in bar staff.
-9266,Coffee shop workers,9,Occupations involved in coffee shop workers.
-9267,Leisure and theme park attendants,9,Arcade attendants; Cinema and theatre attendants; Event stewards; Gallery and museum attendants
-9269,Other elementary services occupations not elsewhere classified.,9,"Bingo callers and assistants; Clairvoyants, mediums and astrologers; Stagehands; Turnstile operators"
+1111,Chief executives and senior officials,1,"Chief executives and senior officials head large enterprises and organisations. They plan, direct and co-ordinate, with directors and managers, the resources necessary for the various functions and specialist activities of these enterprises and organisations. The chief executives of hospitals will be classified in this unit group. Senior officials in national government direct the operations of government departments. Senior officials in local government participate in the implementation of local government policies and ensure that legal, statutory and other provisions concerning the running of a local authority are observed. Senior officials of special interest organisations ensure that legal, statutory and other regulations concerning the running of trade associations, employers’ associations, learned societies, trades unions, charitable organisations and similar bodies are observed. Chief executives and senior officials also act as representatives of the organisations concerned for the purposes of high-level consultation and negotiation."
+1112,Elected officers and representatives,1,"Elected representatives in national government formulate and ratify legislation and government policy, act as elected representatives in Parliament, Regional Parliaments or Assemblies, and as representatives of the government and its executive. Elected officers in local government act as representatives in the local authority and participate in the formulation, ratification and implementation of local government policies."
+1121,Production managers and directors in manufacturing,1,"Production managers and directors in manufacturing plan, organise, direct and co-ordinate the activities and resources necessary for production in manufacturing industries including the maintenance of engineering items, equipment and machinery."
+1122,Production managers and directors in construction,1,"Production managers and directors in construction direct and co-ordinate resources for the construction and maintenance of civil and structural engineering works including houses, flats, factories, roads and runways, bridges, tunnels and railway works, harbour, dock and marine works and water supply, drainage and sewage works."
+1123,Production managers and directors in mining and energy,1,"Production managers and directors in mining, energy and water supply plan, organise, direct and co-ordinate the activities and resources necessary for the extraction of minerals and other natural deposits, the utilisation of sustainable and renewable energy sources and the production, storage and provision of gas, water and electricity supplies."
+1131,Financial managers and directors,1,"Financial managers and directors plan, organise, direct and co-ordinate the financial information of companies, the activities and resources of financial institutions, such as banks and insurance companies, and advise on company financial policy."
+1132,"Marketing, sales and advertising directors",1,"Marketing, sales and advertising directors plan, organise and direct advertising campaigns and market research and formulate and implement an organisation’s marketing, sales and social media policies."
+1133,Public relations and communications directors,1,"Public relations and communications directors plan, organise, direct and co-ordinate the public relations, communications and public information activities of an organisation or on behalf of clients."
+1134,Purchasing managers and directors,1,"Purchasing managers and directors (not retail) plan, organise, direct and co-ordinate the purchasing functions of industrial, commercial, government organisations and public agencies to ensure cost-effectiveness."
+1135,Charitable organisation managers and directors,1,"Charitable organisation managers and directors plan, organise, co-ordinate and direct the activities of organisations in the charitable and not-for-profit sector."
+1136,Human resource managers and directors,1,"Human resource managers and directors plan, organise and direct the personnel, training and industrial relations policies of organisations, advise on resource allocation and utilisation problems, measure the effectiveness of an organisation’s systems, methods and procedures and advise on, plan and implement procedures to improve utilisation of labour, equipment and materials."
+1137,Information technology directors,1,"Information technology directors plan, organise, direct and co-ordinate the work and resources necessary to provide and operate IT infrastructure and services, including networks, devices, servers and software that runs on the infrastructure within an organisation. IT programme managers and directors direct and provide technical oversight to particular IT programmes of a discrete duration and/or budget."
+1139,Functional managers and directors n.e.c.,1,Job holders in this unit group perform a variety of senior management tasks in respect of other specialist functions or fields of activity in organisations not elsewhere classified in minor group 113: Functional managers and directors.
+1140,"Directors in logistics, warehousing and transport",1,"Directors in logistics, warehousing and transport plan, organise, direct and co-ordinate the activities and resources necessary for the safe, efficient and economic movement of passengers and freight by road, rail, sea and air transport, and the receipt, storage and warehousing of goods and the maintenance of stocks at an optimal level."
+1150,Managers and directors in retail and wholesale,1,"Retail and wholesale managers and directors plan, organise, direct and co-ordinate the operations of major retail and wholesale establishments in order to maximise business performance and meet financial goals."
+1161,Officers in armed forces,1,"Officers in armed forces serve as commissioned officers in His Majesty’s armed forces, foreign and Commonwealth armed forces plan, direct, organise and administer military operations; and perform duties for which there is no civilian equivalent."
+1162,Senior police officers,1,"Senior police officers plan, organise, direct and co-ordinate the resources and activities of a specific geographical or functional area of generalised or specialised police work. Senior officers of the British Transport Police direct the specialised police service for the railway network across Britain."
+1163,"Senior officers in fire, ambulance, prison and related services",1,"Fire officers plan, organise, direct and co-ordinate the activities and resources of a specific physical or functional area of a statutory or private fire brigade/service and the resources necessary for the protection of property at fires within a salvage corps area. Ambulance officers plan, organise, direct and co-ordinate the resources necessary for the provision of ambulance services. Prison officers (principal officer and above) plan, organise, direct, and co-ordinate the activities and resources necessary for the running of a prison, remand or detention centre. Customs officers plan and direct the work of customs, excise and immigration staff in the monitoring and inspection of goods and persons crossing national borders."
+1171,Health services and public health managers and directors,1,"Managers and directors in this unit group plan, organise, direct and co-ordinate the resources and activities of health care providers and purchasers at both district and unit levels."
+1172,Social services managers and directors,1,"Social services managers and directors plan, organise, direct and co-ordinate the resources and commission the services necessary to protect the welfare of certain groups within local authorities including children and young people, families under stress, people with disabilities, elderly people and people needing help as a result of illness."
+1211,Managers and proprietors in agriculture and horticulture,1,"Managers and proprietors in this unit group plan, organise and co-ordinate the activities and resources of farming and mixed farming establishments cultivating arable crops, fruits, trees and shrubs, and/or raising cattle, sheep, pigs and poultry. Managers and proprietors in horticulture oversee the production of plants for wholesale and/or retail."
+1212,"Managers and proprietors in forestry, fishing and related services",1,"Managers and proprietors in this unit group plan, organise and co-ordinate the activities and resources of forestry, fishing, animal husbandry and related operations and establishments."
+1221,Hotel and accommodation managers and proprietors,1,"Hotel and accommodation managers and proprietors plan, organise, direct and co-ordinate the activities and resources of halls of residence, hotels, hostels, caravan sites, holiday camps, holiday flats and chalets, and organise the domestic, catering, and entertainment facilities on passenger ships."
+1222,Restaurant and catering establishment managers and proprietors,1,"Restaurant and catering establishment managers and proprietors plan, direct and co-ordinate the catering services of restaurants, hotels and large-scale catering services within other organisations."
+1223,Publicans and managers of licensed premises,1,"Publicans and managers of licensed premises organise, direct and co-ordinate the activities and resources of public houses (non-residential and residential) and bar and catering facilities at non-residential clubs."
+1224,Leisure and sports managers and proprietors,1,"Leisure and sports managers organise and proprietors, direct and co-ordinate the activities and resources required for the provision of sporting, artistic, theatrical and other recreational and amenity services."
+1225,Travel agency managers and proprietors,1,"Travel agency managers and proprietors plan, organise, direct and co-ordinate the resources and activities of travel agencies and booking offices."
+1231,Health care practice managers,1,"Healthcare practice managers plan, organise, direct and co-ordinate the work and resources of medical, dental and other types of healthcare practice, including veterinary practices."
+1232,"Residential, day and domiciliary care managers and proprietors",1,"Managers and proprietors in this group plan, organise, direct and co-ordinate the resources necessary in the provision and running of residential and day care establishments and domiciliary care services for persons who require support or specialised care and/or supervision."
+1233,Early education and childcare services proprietors,1,"Early childhood and childcare services proprietors plan, organise, direct and co-ordinate the activities and resources of residential or day nurseries, play groups, and similar establishments."
+1241,Managers in transport and distribution,1,"Managers in transport and distribution plan, organise, and co-ordinate the activities and resources necessary for the safe, efficient and economic movement of passengers and freight by road, rail, sea and air transport."
+1242,Managers in storage and warehousing,1,"Managers in storage and warehousing plan, organise, and co-ordinate the activities and resources necessary for the safe and efficient receipt, storage and warehousing of goods and for the maintenance of stocks at an optimal level."
+1243,Managers in logistics,1,"Managers in logistics plan, co-ordinate and organise the supply chain of goods and services between the point of production and consumption, including their efficient transportation, storage and retailing."
+1251,"Property, housing and estate managers",1,"Property, housing and estate managers manage shopping centres, residential areas, offices and private estates, arrange for the sale, purchase, rental and leasing of property on behalf of clients and employers, and provide facilities management services for businesses"
+1252,Garage managers and proprietors,1,"Garage managers and proprietors plan, organise, direct and co-ordinate the day-to-day running of garages and specialist vehicle maintenance and repair establishments."
+1253,Hairdressing and beauty salon managers and proprietors,1,"Hairdressing and beauty salon managers and proprietors plan, organise, direct and co-ordinate the activities and resources of hairdressing and nail salons, beauty treatment, pet grooming and similar establishments."
+1254,Waste disposal and environmental services managers,1,"Waste disposal and environmental services managers plan, organise, direct and co-ordinate the operations and development of waste disposal and related environmental services facilities within private firms or public authorities."
+1255,Managers and directors in the creative industries,1,"Managers and directors in creative industries plan, organise, direct and co-ordinate the activities and resources of organisations in sectors such as arts, publishing, music, media, design and architecture."
+1256,Betting shop and gambling establishment managers,1,"Betting shop managers plan, organise, direct and co-ordinate the activities of betting shops and gambling establishments."
+1257,Hire services managers and proprietors,1,"Managers and proprietors in hire services plan, organise and direct the activities of businesses which hire goods and services, such as tools, heavy machinery and vehicles."
+1258,Directors in consultancy services,1,"Directors in consultancy services plan, organise, direct and co-ordinate the activities, resources and development of consultancies working in a variety of sectors, liaise with clients and promotes their business."
+1259,Managers and proprietors in other services n.e.c.,1,Job holders in this unit group perform a variety of managerial tasks in other service industries not elsewhere classified in minor group 125: Managers and proprietors in other services.
+2111,Chemical scientists,2,Chemical scientists analyse and research physical aspects of chemical structure and change within substances and develop chemical techniques used in the manufacture or modification of natural substances and processed products.
+2112,Biological scientists,2,"Biological scientists examine and investigate the morphology, structure, and physical characteristics of living organisms, including their inter-relationships, environments and diseases."
+2113,Biochemists and biomedical scientists,2,"Biochemists and biomedical scientists examine and investigate the chemical processes of living organisms, including their inter-relationships, environments and diseases, and perform laboratory tests on tissue, blood and other samples to diagnose diseases, toxins or health conditions."
+2114,Physical scientists,2,"Physical scientists study relationships between matter, energy and other physical phenomena, the nature, composition and structure of the Earth and other planetary bodies and forecast weather conditions and electrical, magnetic, seismic and thermal activity."
+2115,Social and humanities scientists,2,"Social and humanities scientists study and analyse human behaviour and the origin, structure and characteristics of language undertake research in areas such as sociology, economics, politics, archaeology, history, philosophy, literature, the arts organise the collection of qualitative and quantitative information and perform subsequent analyses."
+2119,Natural and social science professionals n.e.c.,2,Job holders in this unit group perform a variety of scientific research and related activities not elsewhere classified in minor group 211: Natural and social science professionals.
+2121,Civil engineers,2,"Civil engineers undertake research and design, direct construction and manage the operation and maintenance of civil and mining engineering structures."
+2122,Mechanical engineers (professional),2,"Professional mechanical engineers undertake research, design and development, direct the manufacture and manage the operation and maintenance of engines, machines, vehicle and ships’ structures, building services and other mechanical items."
+2123,Electrical engineers,2,"Electrical engineers undertake research and design, direct construction and manage the operation and maintenance of electrical equipment, power stations, building control systems and other electrical products and systems."
+2124,Electronics engineers (professional),2,"Professional electronics engineers undertake research and design, direct construction and manage the operation and maintenance of electronic motors, communications systems, microwave systems, and other electronic equipment."
+2125,Production and process engineers,2,"Production and process engineers advise on and direct technical aspects of production programmes to ensure cost-effectiveness and efficiency. This unit group incorporates: planning and quality control engineers who plan production schedules, work sequences, and manufacturing and processing procedures to ensure accuracy, quality and reliability; and chemical engineers who undertake research on commercial scale chemical processes and processed products, design and provide specifications and direct the construction, operation, maintenance and repair of chemical plants and control systems."
+2126,Aerospace engineers,2,"Aerospace engineers research develop and design aircraft, spacecraft and their components."
+2127,Engineering project managers and project engineers,2,"Engineering project managers and project engineers schedule, manage and oversee engineering projects for quality of work, timeliness and completion within budget, plan, design and specify materials and equipment for the project and create necessary technical drawings."
+2129,Engineering professionals n.e.c.,2,Job holders in this unit group perform a variety of professional engineering functions not elsewhere classified in minor group 212: Engineering professionals.
+2131,IT project managers,2,"IT project managers manage, coordinate and technically supervise specific IT projects of a discrete duration and/or budget."
+2132,IT managers,2,"IT managers plan, organise, manage and coordinate the provision of IT and telecommunications services and functions in an organisation."
+2133,"IT business analysts, architects and systems designers",2,"IT business analysts, architects and systems designers proviide advice on the effective utilisation of IT and design IT systems in order to meet the business objectives or to enhance the business effectiveness of the organisation."
+2134,Programmers and software development professionals,2,"Programmers and software development professionals design, develop, test, implement and maintain software systems on a range of platforms in order to meet the specifications and business objectives of the information system; they also design and develop specialist software e.g. for computer games."
+2135,Cyber security professionals,2,"Cyber security professionals design, implement, test and maintain cyber security systems and track, investigate and analyse data linked to cybercrime."
+2136,IT quality and testing professionals,2,"IT quality and testing professionals test the quality of IT software, systems and computer games and identify and recommend solutions to problems and improvements that could be made."
+2137,IT network professionals,2,"IT network professionals design, set up and maintain computer networks, support the network users and fix problems which arise."
+2139,Information technology professionals n.e.c.,2,Job holders in this unit group perform a variety of tasks not elsewhere classified in minor group 213: Information technology professionals.
+2141,Web design professionals,2,"Web design professionals design, develop and maintain websites and web and mobile applications to meet a client’s specified requirements."
+2142,Graphic and multimedia designers,2,"Graphic and multimedia designers use illustrative, sound, visual and multimedia techniques to convey a message for information, entertainment, advertising, promotion or publicity purposes, and create special visual effects, 3D models and animations for computer games, film, interactive and other media."
+2151,Conservation professionals,2,"Conservation professionals are responsible for ensuring that landscapes, habitats and species are protected and enhanced via appropriate management and conservation. They promote public understanding and awareness of the natural environment and help to develop and implement appropriate policies to achieve these objectives. They manage water related impacts on the land and surrounding buildings and create safe environments around habitats for public access."
+2152,Environment professionals,2,"Environment professionals investigate, address, and advise on a variety of terrestrial and marine environment and resource management issues, including the development and implementation of environmental policies and remedies that address the impacts of human activities and industrial processes on the environment."
+2161,Research and development (r&d) managers,2,"Managers in this unit group plan, organise, co-ordinate and manage resources to undertake the systematic investigation necessary for the development of new, or to enhance the performance of existing, products and services."
+2162,"Other researchers, unspecified discipline",2,"Other researchers, unspecified discipline perform research activities across a variety of disciplines for academic purposes or to provide the systematic investigation necessary for the development of new products and services, or to enhance the performance of existing ones."
+2211,Generalist medical practitioners,2,"Generalist medical practitioners diagnose mental and physical injuries, disorders and diseases, prescribe and give treatment, recommend preventative action, and conduct medical education and research activities. They work in hospitals or in general practice and, where necessary, refer the patient to a specialist."
+2212,Specialist medical practitioners and consultants,2,"Specialist medical practitioners and consultants specialise in particular areas of modern medicine, diagnose mental and physical injuries, disorders and diseases within their specialism, prescribe and give treatment, recommend preventative action, and conduct medical education and research activities"
+2221,Physiotherapists,2,"Physiotherapists plan and apply massage, promote and encourage movement and exercise, use hydrotherapy, electro-therapy and other technological equipment in the treatment of a wide range of injuries, diseases and disabilities in order to assist rehabilitation by developing and restoring body systems."
+2222,Occupational therapists,2,"Occupational therapists work with people who have a physical or learning disability or mental illness, actively engaging them in purposeful activities in order to maximise self-confidence, independent functioning and well-being."
+2223,Speech and language therapists,2,"Speech and language therapists are responsible for the assessment, diagnosis and treatment of speech, language, fluency and voice disorders caused by disability, injury or illness."
+2224,Psychotherapists and cognitive behaviour therapists,2,"Psychotherapists and cognitive behaviour therapists use a variety of therapies in one-on-one or group settings to help people with mental health issues, stress, emotional and relationship problems."
+2225,Clinical psychologists,2,"Clinical psychologists work with people experiencing emotional, psychological or behavioural distress, perform tests and assess their emotional, cognitive and behavioural processes, and determine treatments to help patients improve their mental wellbeing."
+2226,Other psychologists,2,"Psychologists research, study and assess emotional, cognitive and behavioural processes and abnormalities in human beings and animals and how these are affected by genetic, physical and social factors."
+2229,Therapy professionals n.e.c.,2,Job holders in this unit group plan and apply physical and therapeutic treatments and activities to assist recovery from physical and mental illness and to minimise the effects of disabilities not elsewhere classified in minor group 222: Therapy professionals.
+2231,Midwifery nurses,2,"Midwifery nurses deliver, or assist in the delivery of babies, provide antenatal and postnatal care and advise parents on baby care. They work with other healthcare professionals and advise on and teach midwifery practice."
+2232,Registered community nurses,2,"Registered community nurses provide general nursing care for the sick, injured and others in need of care, and assist medical doctors with their tasks in settings outside of acute hospitals, such as clinics, health centres or visits to patients’ homes."
+2233,Registered specialist nurses,2,"Registered specialist nurses provide specialised nursing care and plan ongoing treatment for the sick, injured and others in need of care, take responsibility for patients within their sphere of practice and assist medical doctors with their tasks, work with other healthcare professionals and within teams of healthcare workers. They advise on and teach nursing practices."
+2234,Registered nurse practitioners,2,"Registered nurse practitioners provide nursing care for the sick, injured and others in need of such care, assist medical doctors with their tasks and also provide care independently, including diagnosing patients, the ordering and interpretation of tests, the determination of treatment and prescription of medication."
+2235,Registered mental health nurses,2,"Registered mental health nurses support and care for people with a range of mental health conditions, in hospital and community settings, and help them towards recovery and management of their conditions."
+2236,Registered children's nurses,2,Registered children's nurses nurses provide general or acute nursing care for children and young people with chronic or acute conditions and assist medical doctors with their tasks.
+2237,Other registered nursing professionals,2,"Other registered nursing professionals provide general nursing care for the sick, injured and others in need of such care, assist medical doctors with their tasks and work with other healthcare professionals and within teams of healthcare workers in a variety of other professional nursing occupations not elsewhere classified in minor group 223: Nursing Professionals."
+2240,Veterinarians,2,"Veterinarians diagnose and treat animal injuries, diseases and disorders, and advise on preventative action. They may work in practices, specialising according to their location in either a rural or urban area, or in the public sector or associated industries such as pharmaceuticals, food production or drug regulation."
+2251,Pharmacists,2,"Pharmacists dispense drugs and medicaments in hospitals and pharmacies and advise on and participate in the development and testing of new drugs, compounds and therapies. They counsel on the proper use and adverse effects of drugs and medicines."
+2252,Optometrists,2,"Ophthalmic opticians test patients’ vision, diagnose defects and disorders and prescribe glasses or contact lenses as required."
+2253,Dental practitioners,2,"Dental practitioners diagnose dental and oral diseases, injuries and disorders, prescribe and administer treatment, recommend preventative action and, where necessary, refer the patient to a specialist."
+2254,Medical radiographers,2,"Medical (diagnostic) radiographers operate x-ray machines, ultrasound, magnetic resonance imaging and other imaging devices for diagnostic and therapeutic purposes, assist in the diagnosis of injuries and diseases and are involved in intervention procedures such as the removal of kidney stones. They operate under the supervision of senior staff. Therapeutic radiographers specialise in the planning and administration of radiotherapy treatment for patients with cancer."
+2255,Paramedics,2,Paramedics provide first aid and life support treatment in emergency situations and transport sick and injured people who require skilled treatment.
+2256,Podiatrists,2,"Podiatrists (formerly known as chiropodists) diagnose and treat ailments and abnormalities of the human foot and lower limb, deal with minor infections, injuries and deformities, and conditions resulting from other major health disorders such as diabetes."
+2259,Other health professionals n.e.c.,2,Job holders in this unit group perform a variety of other health-related professional occupations not elsewhere classified in minor group 225: Other health professionals. They may work autonomously or in teams with other health workers.
+2311,Higher education teaching professionals,2,"Higher education teaching professionals deliver lectures and teach students to at least first degree level, undertake research and write journal articles and books in their chosen field of study."
+2312,Further education teaching professionals,2,"Further education teaching professionals supervise and teach trade, technical, commercial, adult education, secondary and post-secondary courses to students beyond minimum school leaving age."
+2313,Secondary education teaching professionals,2,"Secondary (and middle school deemed secondary), and sixth form education teaching professionals plan, organise and provide instruction in one or more subjects, including physical education and diversionary activities, within a prescribed curriculum."
+2314,Primary education teaching professionals,2,"Primary (and middle school deemed primary) and education teaching professionals plan, organise and provide instruction to children at all levels up to the age of entry into secondary education."
+2315,Nursery education teaching professionals,2,Nursery education teaching professionals care for and teach children up to the age of entry into primary school.
+2316,Special and additional needs education teaching professionals,2,"Special and additional needs education teaching professionals organise and provide instruction at a variety of different levels to children who have emotional, behavioural or learning difficulties or physical disabilities. These professionals may also work with exceptionally gifted pupils."
+2317,Teachers of english as a foreign language,2,"Teachers of English as a foreign language teach students to speak and write the English language, either for the first time or building on their existing knowledge."
+2319,Teaching professionals n.e.c.,2,Job holders in this unit group perform a variety of other teaching occupations not elsewhere classified in minor group 231: Teaching and educational professionals.
+2321,Head teachers and principals,2,"Head teachers and principals plan, organise, direct and co-ordinate the running of schools, colleges and other educational establishments."
+2322,Education managers,2,"Education managers plan, organise, direct and co-ordinate the administration, support systems and activities that facilitate the effective running of a school, university, college or other educational establishment."
+2323,Education advisers and school inspectors,2,"Education advisers and school inspectors plan, organise and direct the educational activities and resources in a local authority education area, and undertake inspections of schools and other training establishments excluding universities."
+2324,Early education and childcare services managers,2,"Early education and childcare services managers plan, organise, direct and co-ordinate the administration, support systems and activities that facilitate the effective running of nurseries and early education centres."
+2329,Other educational professionals n.e.c,2,Job holders in this unit group perform a variety of other educational professional occupational roles not elsewhere classified in minor group 232: Other educational professionals.
+2411,Barristers and judges,2,"Barristers and judges prepare and conduct court cases on behalf of clients, preside over judicial proceedings, and pronounce judgements within a variety of court settings and tribunals."
+2412,Solicitors and lawyers,2,"Solicitors advise and act on behalf of individuals, organisations, businesses and government departments in legal matters."
+2419,Legal professionals n.e.c.,2,Job holders in this unit group perform a variety of other professional legal occupations not elsewhere classified in minor group 241: Legal professionals.
+2421,Chartered and certified accountants,2,"Chartered and certified accountants provide accounting and auditing services, advise clients on financial matters, collect and analyse financial information and perform other accounting duties required by management for the planning and control of an establishment’s income and expenditure."
+2422,Finance and investment analysts and advisers,2,"Finance and investment analysts and advisers advise customers, who may be individuals, companies or specialist groups, on the purchase of investments, insurance, mortgages, pensions and other financial services and products."
+2423,Taxation experts,2,Taxation experts advise on tax matters and assess tax liabilities.
+2431,Management consultants and business analysts,2,"Management consultants and business analysts advise industrial, commercial and other establishments on a variety of management and business-related matters to assist in the formulation of financial and business policies in order to maximise growth or improve business performance."
+2432,Marketing and commercial managers,2,"Marketing and commercial managers manage, plan and oversee the promotion of services, products, companies or brands, find new business, plan specifications and prepare details of the requirements for a project and negotiate contracts."
+2433,"Actuaries, economists and statisticians",2,"Actuaries, economists and statisticians apply theoretical principles and practical techniques to assess risk and formulate probabilistic outcomes in order to inform economic and business policy, and to analyse and interpret data used to assist in the formulation of financial, business and economic policies in order to maximise growth or improve business performance."
+2434,Business and related research professionals,2,"Business and related research professionals carry out a variety of research activities for the broadcast and print media, for the police and armed forces intelligence services, for national security agencies and in other non-scientific areas."
+2435,Professional/chartered company secretaries,2,"Chartered company secretaries and governance professionals ensure companies conform to relevant legal, statutory and financial requirements and monitors standards of corporate governance."
+2439,"Business, research and administrative professionals n.e.c.",2,"Job holders in this unit group advise on the formulation and implementation of policy in the public and private sectors, develop and implement substantial business, statistical and administrative systems, and perform a variety of functions not elsewhere classified in minor group 243: Business, research and administrative professionals."
+2440,Business and financial project management professionals,2,"Business and financial project management professionals manage and oversee major projects across all sectors of modern industry, commerce and the public sector, in areas such as e-commerce, business analysis, finance, product development, marketing, human resources."
+2451,Architects,2,Architects plan and design the construction and development of buildings and land areas with regard to functional and aesthetic requirements.
+2452,"Chartered architectural technologists, planning officers and consultants",2,"Chartered architectural technologists, planning officers and consultants direct or undertake the planning of the layout and the co-ordination of plans for the development of urban and rural areas, provide architectural design services, and negotiate and manage the development from conception to completion of construction projects and lead on a variety of technical functions and solutions in the design of buildings and the layout of urban and rural areas."
+2453,Quantity surveyors,2,"Quantity surveyors advise on financial and contractual matters relating to, and prepare bills of quantities for, construction projects and provide other support functions concerning the financing and materials required for building projects."
+2454,Chartered surveyors,2,"Chartered surveyors conduct surveys related to the measurement, management, valuation and development of land, natural resources, buildings, other types of property, and infrastructure such as harbours, roads and railway lines."
+2455,Construction project managers and related professionals,2,"Construction project managers and related professionals manage and oversee major construction and civil engineering projects and major building contracts for quality of work, safety, timeliness and completion within budget, forecast travel patterns and develop strategies for managing the impact of traffic-related demand."
+2461,Social workers,2,"Social workers provide information, advice and support to those who are socially excluded or are experiencing crisis; they protect the welfare of vulnerable groups including children, young people, people with disabilities, elderly people and people who are mentally or physically ill, and they may specialise in specific areas of work."
+2462,Probation officers,2,"Probation officers work to rehabilitate offenders. They supervise, counsel and help them before trial, during any prison or community sentence and on release from prison"
+2463,Clergy,2,"Members of the clergy provide spiritual motivation and guidance, conduct worship according to the form of service of a particular faith/denomination and perform related functions associated with religious beliefs and practices."
+2464,Youth work professionals,2,Youth work professionals look after the welfare and support the development of young people.
+2469,Welfare professionals n.e.c.,2,Job holders in this unit group perform a variety of welfare-related professional occupations not elsewhere classified in minor group 246: Welfare professionals.
+2471,Librarians,2,"Librarians appraise, obtain, index, collate and make available library acquisitions and organise and control other library services."
+2472,"Archivists, conservators and curators",2,"Archivists, conservators and curators collect, appraise and preserve collections of recorded and other material of historical interest."
+2481,Quality control and planning engineers,2,"Quality control and planning engineers plan production schedules, work sequences, and manufacturing and processing procedures to ensure accuracy, quality and reliability."
+2482,Quality assurance and regulatory professionals,2,"Quality assurance and regulatory professionals plan, organise, co-ordinate and direct the effective measurement monitoring and reporting on the qualitative and regulatory aspects of a specified tangible (industrial production) or non-tangible (service provision) output."
+2483,Environmental health professionals,2,"Environmental health professionals use specialist technical skills and knowledge to protect people from health risks associated with the environment in which they live and work. They maintain and safeguard standards, including taking legal action to enforce relevant legislation with regard to public health policy."
+2491,"Newspaper, periodical and broadcast editors",2,"Newspaper, periodical and broadcast editors evaluate, manage and oversee the editorial direction for the style and content of features and stories for broadcasting and for newspapers, magazines, news websites and periodicals."
+2492,Newspaper and periodical broadcast journalists and reporters,2,"Newspaper and periodical broadcast journalists and reporters investigate and write up stories and features for broadcasting and for newspapers, magazines, news website and other periodicals."
+2493,Public relations professionals,2,"Public relations professionals plan, organise and co-ordinate the activities that promote the image and understanding of an organisation and its products or services to consumers, businesses, members of the public and other specified audiences."
+2494,Advertising accounts managers and creative directors,2,"Advertising accounts managers and creative directors plan, design, organise and direct the advertising activities of an organisation."
+3111,Laboratory technicians,3,"Laboratory technicians carry out routine laboratory tests and checks and perform a variety of technical support functions requiring the application of established or prescribed procedures and techniques to assist scientists with their research, development, analysis and testing, and to verify the physical, chemical and other characteristics of materials and products."
+3112,Electrical and electronics technicians,3,"Electrical and electronics technicians perform a variety of miscellaneous technical support functions to assist with the design, development, installation, operation and maintenance of electrical and electronic systems."
+3113,Engineering technicians,3,"Engineering technicians perform a variety of technical support functions to assist engineers with the design, development, operation, installation and maintenance of engineering systems and constructions."
+3114,Building and civil engineering technicians,3,Building and civil engineering technicians perform a variety of technical support functions to assist civil and building engineers.
+3115,Quality assurance technicians,3,"Quality assurance technicians perform a variety of technical inspections and testing and monitoring tasks to detect processing, manufacturing and other defects."
+3116,"Planning, process and production technicians",3,"Planning, process and production technicians perform a variety of technical support functions to assist production, process and planning engineers with production programmes and schedules and with manufacturing and processing procedures in order to ensure accuracy, cost-effectiveness and efficiency"
+3119,"Science, engineering and production technicians n.e.c.",3,"Job holders in this unit group perform a variety of technical support functions not elsewhere classified in minor group 311: Science, engineering and production technicians."
+3120,"CAD, drawing and architectural technicians",3,"CAD, drawing and architectural technicians design and prepare technical drawings, plans, maps, charts and similar items and install, operate and maintain 3D printers."
+3131,IT technicians,3,"IT technicians are responsible for the day-to-day running of IT systems and networks including the preparation of back-up systems, and for performing regular checks to ensure the smooth functioning of such systems."
+3132,IT user support technicians,3,"IT user support technicians are responsible for providing technical support, advice and guidance for internal/external users of IT systems and applications, either directly or by telephone, e-mail or other network interaction."
+3133,Database administrators and web content technicians,3,"Database administrators and web content technicians administer, maintain and provide user support for databases and websites and assist in the design and development of databases; and monitors social media sites for posts and comments on behalf of companies."
+3211,Dispensing opticians,3,"Dispensing opticians supply, fit and service spectacles, contact lenses and other optical aids in accordance with a prescription from an optician or optometrist."
+3212,Pharmaceutical technicians,3,Pharmaceutical technicians work in hospitals or in the community and assist pharmacists in the preparation and dispensing of drugs and medicines.
+3213,Medical and dental technicians,3,"Medical and dental technicians operate, calibrate and maintain cardiographic and encephalographic testing equipment, assist in the conduct of post mortems, give simple dental treatments, fit artificial limbs and hearing aids, and undertake a wide range of related medical and dental tasks."
+3214,Complementary health associate professionals,3,Complementary health associate professionals use non-mainstream treatments in support of conventional medical treatments.
+3219,Health associate professionals n.e.c.,3,Job holders in this unit group carry out a variety of technical health support functions not elsewhere classified in minor group 321: Health associate professionals.
+3221,Youth and community workers,3,"Youth and community workers provide support to individuals or groups of individuals through a range of activities or services that aim to encourage participation in social and community life and promote personal and social development. Workers in this group also provide family support activities in the home and community, to both parents and children. They may also encourage behaviour change and participation in sport and physical activity within local communities."
+3222,Child and early years officers,3,"Child and early years officers work with babies and with children up to 14 years of age (or 16 for those with special needs), providing support, help and advice to individuals or within a family context."
+3223,Housing officers,3,Housing officers assess and address housing needs of particular localities and individuals and oversee the day-to-day management of rented properties belonging to local authorities or housing associations.
+3224,Counsellors,3,Counsellors provide counselling services to clients with a wide variety of problems by means of assisting them to reach their own resolutions to the difficulties they face. Counsellors may specialise in a particular area or client group or address a wide range of issues.
+3229,Welfare and housing associate professionals n.e.c.,3,"Job holders in this unit group provide pastoral care relating to religious denominations, student support (from 15 years of age), and a variety of welfare-related services including advice on benefits, health, disability and residential care not elsewhere classified in minor group 322: Welfare and housing associate professionals."
+3231,Higher level teaching assistants,3,"Higher level teaching assistants (HLTA’s) assist teachers with their day-to-day classroom work, the provision and planning of and the creation of lesson materials. HLTA’s teach classes on their own and may be trained in relevant learning strategies such as literacy. They may support students with special/additional needs and work in special and additional needs schools."
+3232,Early education and childcare practitioners,3,"Early education and childcare practitioners lead the learning and development of and care for children from birth up to five years of age in a school, nursery, or childcare environment."
+3240,Veterinary nurses,3,Veterinary nurses assist veterinarians in the treatment and care of sick or injured animals.
+3311,Non-commissioned officers and other ranks,3,"Those holding jobs in this unit group are full-time members of the armed forces of the UK, the Commonwealth and other foreign countries and perform military duties for which there is no civilian equivalent."
+3312,Police officers (sergeant and below),3,"Police officers (sergeant and below) co-ordinate and undertake the investigation of crimes, patrol public areas, arrest offenders and suspects and enforce law and order. Officers of the British Transport Police operate within the specialised police service for the railway network across britain."
+3313,Fire service officers (watch manager and below),3,"Fire service officers (watch manager and below) co-ordinate and participate in firefighting activities, provide emergency services in the event of accidents or bomb alerts, and advise on fire prevention."
+3314,Prison service officers (below principal officer),3,"Prison service officers (below principal officer) direct, co-ordinate and participate in guarding inmates and maintaining discipline in prisons and other detention centres."
+3319,Protective service associate professionals n.e.c.,3,"Job holders in this unit group inspect goods to ensure compliance with regulations concerning payment of duty, establish that persons entering and leaving the UK have necessary authorisation for crossing national borders, monitor maritime conditions, undertake search and rescue operations, plan and coordinate services of private detective agencies and security measures for individuals, establishments or organisations, investigates activities such as fraud and other crimes, and perform other security and protective service occupations not elsewhere classified in minor group 331: Protective service occupations."
+3411,Artists,3,"Artists create artistic works using appropriate techniques, materials and media; design artwork and illustrations; and restore damaged pieces of art."
+3412,"Authors, writers and translators",3,"Authors, writers and translators write, edit and evaluate literary material for publication excluding material for newspapers, magazines and other periodicals but including scripts and narrative for film, TV, radio and video games and animations; and translate spoken and written statements into different languages."
+3413,"Actors, entertainers and presenters",3,"Actors, entertainers, presenters, and perfomance artists sing, portray roles in dramatic productions, perform comedy routines, gymnastic feats and tricks of illusion, train animals to perform and perform with them, and introduce and present radio and television programmes."
+3414,Dancers and choreographers,3,"Dancers and choreographers devise, direct, rehearse and perform classical and contemporary dance routines."
+3415,Musicians,3,"Musicians write, arrange, orchestrate, conduct and perform musical compositions."
+3416,"Arts officers, producers and directors",3,"Arts officers, producers and directors assume creative, financial and organisational responsibilities in the production and direction of television and radio programmes, films, stage presentations, content for other media, and the promotion and exhibition of other creative activities."
+3417,"Photographers, audio-visual and broadcasting equipment operators",3,"Photographers, audio-visual and broadcasting equipment operators operate and assist with still, cine and television cameras, operate other equipment and software to record, manipulate and project sound and vision for entertainment, cultural, commercial and industrial purposes, including digital and interactive media; and operate drones to provide aerial video and photographs."
+3421,Interior designers,3,"Interior designers plan, direct and undertake the creation of designs for interior spaces, procure materials and oversee implementation of the plans."
+3422,"Clothing, fashion and accessories designers",3,"Clothing, fashion and accessories designers plan, direct and undertake the creation of designs for new clothing and related fashion accessories."
+3429,Design occupations n.e.c.,3,"Job holders in this unit group plan, direct and undertake the creation of designs for new industrial and commercial products, stage sets, and other areas not elsewhere classified in minor group 342: Design occupations."
+3431,Sports players,3,"Professional sportsmen and women train and compete, either individually or as part of a team, in their chosen sport for financial gain."
+3432,"Sports coaches, instructors and officials",3,"Sports coaches, instructors and officials work with amateur and professional sportsmen and women to enhance performance, encourage greater participation in sport, supervise recreational activities such as canoeing and mountaineering, and organise and officiate at sporting events according to established rules."
+3433,Fitness and wellbeing instructors,3,"Fitness and wellbeing instructors deliver training in a range of fitness activities, including weight training, yoga, Pilates, personal training and other forms of exercise at private health and fitness centres, local authority run sports and leisure centres, other public and community establishments, and in private homes."
+3511,Aircraft pilots and air traffic controllers,3,"Aircraft pilots and air traffic controllers navigate and pilot aircraft, prepare flight plans, authorise flight departures and arrivals, maintain radio, radar and/or visual contact with aircraft to ensure the safe movement of air traffic, check, regulate, adjust and test engines and other equipment prior to take-off and give flying lessons."
+3512,Ship and hovercraft officers,3,"Ship and hovercraft officers command and navigate ships and other craft, co-ordinate the activities of officers and deck and engine room ratings, operate and maintain communications equipment on board ship and undertake minor repairs to engines, boilers and other mechanical and electrical equipment."
+3520,Legal associate professionals,3,Legal associate professionals provide administrative support for legal professionals and investigate and make recommendations on legal matters that do not fall within the province of a normal court of law.
+3531,Brokers,3,"Brokers deal in commodities, stocks, shares and foreign exchange on behalf of clients or on own account, broker insurance and reinsurance, and buy and sell shipping and freight space."
+3532,Insurance underwriters,3,"Insurance underwriters identify and measure the risks associated with an activity, determine whether this risk is insurable and issue insurance policies which provide financial compensation in the event of loss."
+3533,Financial and accounting technicians,3,Financial and accounting technicians work alongside accountants and other financial professionals in managing the financial affairs of organisations.
+3534,Financial accounts managers,3,Financial accounts managers manage client accounts or departments within financial institutions (such as banks and insurance companies) or manage a variety of financial accounts within other organisations.
+3541,"Estimators, valuers and assessors",3,"Estimators, valuers and assessors plan and undertake the calculation of probable costs of civil, mechanical, electrical, electronic and other projects, estimate the value of property and chattels, and investigate insurance claims to assess their validity and to assign liability."
+3542,Importers and exporters,3,Importers and exporters buy commodities from overseas for the home market and sell home-produced commodities to overseas markets.
+3543,Project support officers,3,"Project support officers assist in the organisation, planning, monitoring and direction of a project and ensure it is adequately resourced and on schedule."
+3544,Data analysts,3,Data analysts gather and organise a variety of data and analyse it to understand what it means for their organisation or society.
+3549,Business associate professionals n.e.c.,3,"Job holders in this unit group advise on the effectiveness of an organisation’s procedures, systems and methods and perform other business and related functions not elsewhere classified in minor group 354: Business associate professionals."
+3551,Buyers and procurement officers,3,"Buyers and procurement officers organise and undertake the buying of raw materials, equipment and merchandise from manufacturers, importers, wholesalers and other sources for distribution, resale or for own internal use."
+3552,Business sales executives,3,"Business sales executives provide advice to existing and potential customers, and receive orders for specialist machinery, equipment, materials and other products or services that require technical knowledge."
+3553,Merchandisers,3,"Merchandisers ensure that stores are supplied with goods, liaise with suppliers, decide on pricing and promotions and advise retailers on the optimum display of merchandise."
+3554,Advertising and marketing associate professionals,3,"Advertising and marketing associate professionals assist in the development and implementation of projects which aim to elicit the preferences and requirements of consumers, businesses and other specified target groups so that suppliers may meet these needs."
+3555,Estate agents and auctioneers,3,"Estate agents and auctioneers arrange for the valuation, sale, purchase, rental and leasing of property on behalf of clients, as well as the auction of livestock and antiques."
+3556,Sales accounts and business development managers,3,"Sales accounts and business development managers plan, organise and undertake market research to meet the requirements of an organisation’s marketing and sales policies."
+3557,Events managers and organisers,3,"Events managers and organisers manage, organise and coordinate business conferences, exhibitions, concerts and similar events."
+3560,Public services associate professionals,3,"Public services associate professionals supervise, manage and undertake general administrative work in national and local government departments, organise the activities of local offices of national government departments, and promote the image and understanding of an organisation and its products and services to consumers and other specified audiences."
+3571,Human resources and industrial relations officers,3,"Human resources and industrial relations officers conduct research, analyse data and advise on recruitment, training, staff appraisal and industrial relations policies and assist specialist managers with negotiations on behalf of a commercial enterprise, trade union or other organisation."
+3572,Careers advisers and vocational guidance specialists,3,"Careers advisers and vocational guidance specialists give advice on careers or occupations, training courses and related matters, direct school leavers and other job seekers into employment and assess their progress."
+3573,Information technology trainers,3,"Information technology trainers provide instruction in the use of computers for professional and personal purposes and advise on, plan and organise IT training within industrial, commercial and other establishments."
+3574,Other vocational and industrial trainers,3,"Other vocational and industrial trainers provide instruction in manual, manipulative and other vocational skills and advise on, plan and organise vocational instruction within industrial, commercial and other establishments."
+3581,Inspectors of standards and regulations,3,"Inspectors of standards and regulations undertake investigations and inspections to verify and ensure compliance with acts, regulations and other requirements in respect of: buildings, weights, measures and trade descriptions; the installation and safety of electrical, gas and water supplies and equipment; marine pollution, ships’ structures, equipment and accommodation; the treatment of animals; the operation of commercial vehicles; the welfare, health and safety in factories and all work sites subject to the provisions in the Factory Acts."
+3582,Health and safety managers and officers,3,Health and safety managers and officers counsel employees to ensure and promote health and safety in the workplace and co-ordinate accident prevention and health and safety measures within an establishment or organisation.
+4111,National government administrative occupations,4,"National government administrative occupations undertake a variety of administrative and clerical duties in national government departments, and in local offices of national government departments."
+4112,Local government administrative occupations,4,Local government administrative occupations undertake a variety of administrative and clerical duties in local government offices and departments.
+4113,Officers of non-governmental organisations,4,"Officers of non-governmental organisations perform a variety of administrative and clerical tasks in the running of trade associations, employers’ associations, learned societies, trade unions, charitable organisations and similar bodies."
+4121,Credit controllers,4,"Credit controllers perform financial, administrative and other tasks in relation to credit control and debt collection."
+4122,"Book-keepers, payroll managers and wages clerks",4,"Book-keepers, payroll managers and wages clerks maintain and balance records of financial transactions, oversee the operation of payroll functions and calculate hours worked, wages due and other relevant contributions and deductions."
+4123,Bank and post office clerks,4,"Bank and post office clerks deal with the payment and receipt of money, cheques and other routine financial transactions and open and close accounts. They advise upon financial products and services offered by banks, building societies and post offices."
+4124,Finance officers,4,"Finance officers oversee book-keeping, general accounting and other financial and related clerical functions mainly within local government and a variety of public sector organisations."
+4129,Financial administrative occupations n.e.c.,4,Job holders in this unit group carry out a variety of finance-related administrative functions not elsewhere classified in minor group 412: Administrative occupations: finance.
+4131,Records clerks and assistants,4,"Records clerks and assistants maintain and update electronic and/or hard copy documents, correspondence and other records, and organise their storage."
+4132,Pensions and insurance clerks and assistants,4,Pensions and insurance clerks and assistants provide general clerical support to senior colleagues and perform specialist clerical tasks in relation to the administration of pensions and insurance policies.
+4133,Stock control clerks and assistants,4,"Stock control clerks and assistants receive orders from customers, prepare requisitions or despatch documents for ordered goods, maintain and update records, files and other correspondence in relation to the storage and despatch of goods."
+4134,Transport and distribution clerks and assistants,4,Transport and distribution clerks and assistants perform various clerical functions relating to the transport and distribution of goods and freight.
+4135,Library clerks and assistants,4,"Library clerks and assistants classify, sort and file publications, documents, audio-visual and computerised material in libraries and offices."
+4136,Human resources administrative occupations,4,Human resources administrative occupations provide administrative support for the human resources (HR) operations within organisations.
+4141,Office managers,4,"Office managers plan, organise and co-ordinate the activities and resources of offices within commercial, industrial and other non-governmental organisations and public agencies. (National and local government office managers are classified to unit group 3561: Public services associate professionals.)"
+4142,Office supervisors,4,"Office supervisors oversee operations and directly supervise and coordinate the activities of those carrying out general administrative and clerical work and performing specialist administrative and clerical duties in relation to finance, records, sales and other services to a variety of commercial, industrial and other non-governmental organisations and public agencies."
+4143,Customer service managers,4,"Customer service managers plan, organise and co-ordinate resources necessary for receiving and dealing with the responses, complaints or further requirements of purchasers and users of a product or service, and manage customer service occupations."
+4151,Sales administrators,4,"Sales administrators provide support to the process of selling equipment, materials and other products or services."
+4152,Data entry administrators,4,Data entry administrators enter a variety of information into databases using various software packages and assist colleagues in retrieving information.
+4159,Other administrative occupations n.e.c.,4,"Job holders in this unit group are responsible for recording, filing and disseminating information for a business, organisation or individual not elsewhere classified in minor group 415: Other administrative occupations"
+4211,Medical secretaries,4,"Medical secretaries deal with correspondence, make appointments and handle patients’ queries file and maintain medical and other records transcribe notes and dictation and perform other clerical tasks in hospitals/surgeries and other medical establishments."
+4212,Legal secretaries,4,"Legal secretaries file and maintain legal and other records, transcribe notes and dictation into typewritten form and perform other routine clerical tasks in legal practices."
+4213,School secretaries,4,School secretaries provide administrative support in schools by keeping and maintaining school records and performing a range of routine clerical tasks within the school.
+4214,Company secretaries and administrators,4,"Company secretaries (excluding professional/chartered company secretaries) file and maintain company records, translate notes and dictation into typewritten form and perform other clerical tasks within commercial organisations."
+4215,Personal assistants and other secretaries,4,"Personal assistants and other secretaries provide administrative and secretarial support to individuals, departmental or management teams within organisations."
+4216,Receptionists,4,"Receptionists receive and direct telephone calls and visitors to commercial, government and other establishments."
+4217,Typists and related keyboard occupations,4,"Typists and related keyboard occupations type letters, memos, reports and other documents from draft, handwritten or dictated matter, using appropriate software packages."
+5111,Farmers,5,"Farmers and related occupations cultivate arable crops, fruits and trees, and raise cattle, sheep, pigs, poultry and other livestock for consumption."
+5112,Horticultural trades,5,"Horticultural trades workers intensively cultivate vegetables, plants, fruit, shrubs, trees and flowers in greenhouses, market gardens, nurseries and orchards."
+5113,Gardeners and landscape gardeners,5,"Gardeners and landscape gardeners cultivate flowers, trees, shrubs and other plants in public and private gardens, construct features to improve the appearance of existing terrain, and cut and lay turf."
+5114,Groundsmen and greenkeepers,5,Groundsmen and greenkeepers cut and lay turf and maintain areas for golf courses and other sports grounds.
+5119,Agricultural and fishing trades n.e.c.,5,"Job holders in this unit group perform a variety of agricultural, practical conservation activities, and fishing tasks not elsewhere classified in minor group 511: Agricultural and related trades."
+5211,Sheet metal workers,5,"Sheet metal workers mark out, cut, shape and join sheet metal using hand or machine tools to make and repair sheet metal products and components (excluding vehicle bodywork)."
+5212,"Metal plate workers, smiths, moulders and related occupations",5,"Metal plate workers, smiths, moulders and related occupations mark off, drill, shape, position, rivet and seal metal plates and girders to form structures and frameworks operate power hammers and presses to shape heated metal to requirements and to make and repair a variety of metal articles and make moulds and cores for casting metal and pour or inject molten metal into dies."
+5213,Welding trades,5,"Welding trades workers join metal parts by welding, brazing and soldering, and cut and remove defects from metal using a variety of equipment and techniques."
+5214,Pipe fitters,5,"Pipe fitters install pipe systems and maintain and repair pipes in major utilities, industrial and construction settings and sites."
+5221,Metal machining setters and setter-operators,5,"Metal machining setters and setter-operators operate machines to drill, bore, grind, cut, mill or otherwise shape metal workpieces."
+5222,"Tool makers, tool fitters and markers-out",5,"Tool makers, tool fitters and markers-out mark out metal for machining and fit, assemble and repair machine and press tools, dies, jigs, fixtures and other tools."
+5223,Metal working production and maintenance fitters and technicians,5,"Metal working production and maintenance fitters and technicians erect, install and repair electrical and mechanical plant and industrial machinery, fit and assemble parts and sub-assemblies in the manufacture of metal products and test and adjust new motor vehicles and engines."
+5224,Precision instrument makers and repairers,5,"Precision instrument makers and repairers make, calibrate, test and repair precision and optical instruments such as barometers, compasses, cameras, calibrators, watches, clocks and chronometers."
+5225,Air-conditioning and refrigeration installers and repairers,5,"Air-conditioning and refrigeration installers and repairers install, service and repair air-conditioning and refrigeration systems in factories, offices, shops and homes."
+5231,"Vehicle technicians, mechanics and electricians",5,"Vehicle technicians, mechanics and electricians diagnose, maintain, repair and test mechanical, electrical and electronic systems in light vehicles, heavy goods vehicles, buses and coaches, motorcycles and specialist vehicles."
+5232,Vehicle body builders and repairers,5,"Vehicle body builders and repairers repair and reconstruct structural and non-structural vehicle body components, including the removal, repair and refitting of mechanical, electrical and trim components, using manufacturer repair methods and technologies associated with modern vehicle construction."
+5233,Vehicle paint technicians,5,"Vehicle paint technicians prepare, repair and refinish vehicle surfaces using modern paint systems, coatings, wraps and associated technologies to restore or enhance vehicle appearance, protection and functionality."
+5234,Aircraft maintenance and related trades,5,"Aircraft maintenance and related trades fit, service, repair and overhaul aircraft engines and assemblies. Licensed aircraft engineers are coded to Unit Group 3113."
+5235,Boat and ship builders and repairers,5,"Boat and ship builders and repairers construct, install and repair wooden structures and fittings, and shape, position, rivet and seal metal plates and girders to form the metal structures and frameworks for marine craft."
+5236,Rail and rolling stock builders and repairers,5,"Rail and rolling stock builders and repairers erect, fit, assemble and repair rolling stock parts and sub-assemblies, and test and adjust new engines for trains."
+5241,Electricians and electrical fitters,5,"Electricians and electrical fitters assemble parts in the manufacture of electrical and electronic equipment, and install, maintain, and repair electrical plant, machinery, appliances and wiring."
+5242,Telecoms and related network installers and repairers,5,"Telecoms and related network installers and repairers install, maintain and repair public and private telephone systems and maintain, test and repair telecoms cables."
+5243,"Tv, video and audio servicers and repairers",5,"TV, video and audio engineers install, service and repair domestic television, video and audio appliances."
+5244,Computer system and equipment installers and servicers,5,"IT engineers install, maintain and repair the physical components of computer systems and equipment."
+5245,Security system installers and repairers,5,"Security system installers and repairers fit, maintain and service alarm systems and other electronic security devices which provide access control and monitoring, intruder detection and security lighting."
+5246,Electrical service and maintenance mechanics and repairers,5,"Electrical service and maintenance mechanics and repairers maintain, service and repair domestic appliances, office machinery and electricity plant machinery, appliances and wiring."
+5249,Electrical and electronic trades n.e.c.,5,Job holders in this group perform a variety of electrical and electronic occupations not elsewhere classified in minor group 524: Electrical and electronic trades.
+5250,"Skilled metal, electrical and electronic trades supervisors",5,"Skilled metal, electrical and electronic trades supervisors oversee operations and directly supervise and coordinate the activities of workers in skilled metal, electrical and electronic trades."
+5311,Steel erectors,5,Steel erectors fit and erect structural metal framework for buildings and other structures such as metal chimneys.
+5312,Stonemasons and related trades,5,"Stonemasons erect and repair structures of stone and similar materials and cut, shape and polish granite, marble, slate and other stone for building, ornamental and other purposes."
+5313,Bricklayers,5,"Bricklayers erect and repair brick, pre-cut stone and concrete block structures such as walls, paving, chimney stacks and tunnel lining using traditional and modern methods."
+5314,"Roofers, roof tilers and slaters",5,"Roofers, roof tilers and slaters cover roofs and exterior walls with felting, sheeting, slates, tiles and thatch to provide a waterproof surface."
+5315,Plumbers and heating and ventilating installers and repairers,5,"Plumbers and heating and ventilating installers and repairers assemble, install, maintain and repair plumbing fixtures, heating and ventilating systems and pipes and pipeline systems in commercial, residential and industrial premises and public buildings for non-renewable and renewable energy."
+5316,Carpenters and joiners,5,"Carpenters and joiners construct, erect, install and repair wooden structures and fittings used in internal and external frameworks and cut, shape, fit and assemble wood to make templates, jigs, scale models and scenic equipment for theatres."
+5317,"Glaziers, window fabricators and fitters",5,"Glaziers, window fabricators and fitters make and install pre-glazed wooden, metal or PVC framework, and cut, fit and set glass in windows, doors, shop fronts, and other structural frames."
+5319,Construction and building trades n.e.c.,5,"Job holders in this unit group undertake a variety of tasks in the construction, alteration, maintenance and repair of buildings, steeples, industrial chimneys and other tall structures, and of underwater structures not elsewhere classified in minor group 531: Construction and building trades."
+5321,Plasterers,5,"Plasterers apply dry linings, plaster and cement mixtures to walls and ceilings, fix fibrous sheets and cast and fix ornamental plasterwork to the interior or exterior of buildings."
+5322,Floorers and wall tilers,5,"Floorers and wall tilers lay composition mixtures (other than mastic asphalt) to form flooring, plan, fit and secure carpet, underlay and linoleum and cover and decorate walls and floors with terrazzo and granolithic mixtures, tiles and mosaic panels."
+5323,Painters and decorators,5,"Painters and decorators use traditional and modern methods to apply or repair paint, varnish, wallpaper and other protective and decorative materials to interior and exterior walls and surfaces, paint designs on wood, glass, metal, plastics and other materials, and stain, wax and French polish wood surfaces by hand."
+5330,Construction and building trades supervisors,5,Construction and building trades supervisors oversee operations and directly supervise and coordinate the activities of workers in construction and building trades.
+5411,Upholsterers,5,"Upholsterers upholster vehicle, aircraft and other seating, fix trimmings to the interiors of vehicles and aircraft, upholster furniture such as chairs and sofas, and make mattresses, curtains and other soft furnishings."
+5412,Footwear and leather working trades,5,"Footwear and leather working trades make and repair shoes, cut out, make up, sew, decorate and finish leather and leather substitute goods other than garments."
+5413,Tailors and dressmakers,5,"Tailors and dressmakers prepare patterns and make, fit and alter tailored garments, dresses and other articles of clothing."
+5419,"Textiles, garments and related trades n.e.c.",5,"Job holders in this unit group perform a variety of textiles and related craft occupations not elsewhere classified in minor group 541: Textiles, garments and related trades."
+5421,Pre-press technicians,5,"Pre-press technicians prepare, format and compose text and graphics in a form suitable for use in a variety of print processes."
+5422,Printers,5,Printers set up and operate various small offset printing presses and digital printing processes.
+5423,Print finishing and binding workers,5,Print finishing and binding workers bind books and other publications and finish printed items by hand or machine.
+5431,Butchers,5,"Butchers direct and undertake the slaughter of animals and prepare carcasses for storage, processing and sale."
+5432,Bakers and flour confectioners,5,"Bakers and flour confectioners prepare and bake dough, pastry and cake mixtures and make and finish flour confectionary products by hand."
+5433,Fishmongers and poultry dressers,5,"Fishmongers and poultry dressers clean, cut and prepare fish and poultry for processing or sale."
+5434,Chefs,5,"Chefs plan menus and prepare, or oversee the preparation of food in hotels, restaurants, clubs, private households and other establishments."
+5435,Cooks,5,"Cooks prepare, season and cook food, often using pre-prepared ingredients, in clubs, private households, fast food outlets, shops selling food cooked on the premises and the catering departments and canteens of other establishments."
+5436,Catering and bar managers,5,"Catering and bar managers plan, direct and co-ordinate the catering and bar facilities and services of licensed premises, factories, shops, theatres, educational premises and other establishments. They also manage outside catering businesses and shops selling food cooked on the premises."
+5441,"Glass and ceramics makers, decorators and finishers",5,"Glass and ceramics workers, form, shape, decorate, smooth and polish glassware, earthenware, refractory goods, clay bricks and other ceramic goods."
+5442,Furniture makers and other craft woodworkers,5,"Furniture makers and other craft woodworkers make, repair and restore wooden furniture, decorative objects and other crafted pieces of woodwork."
+5443,Florists,5,"Florists sell flowers and related products in a wholesale or retail business, and design and make up floral bouquets, wreaths, tributes and other floral arrangements for sale to the public."
+5449,Other skilled trades n.e.c.,5,"Job holders in this unit group engrave jewellery and stoneware, make artificial hairpieces, charge fireworks and munitions with explosive material, make lampshades, wickerwork, toys, dolls, models, candles, artificial flowers, other fancy goods, make patterns for moulds for metal castings, make and tune musical instruments, craft precious metals and stones, and perform other hand craft occupations not elsewhere classified in minor group 544: Other skilled trades."
+6111,Early education and childcare assistants,6,"Early education and childcare assistants assist in the care of children from birth up to seven years of age in day or residential nurseries, children’s homes, maternity units and similar establishments."
+6112,Teaching assistants,6,Teaching assistants assist teachers with their day-to-day classroom work and with routine administrative tasks.
+6113,Educational support assistants,6,Educational support assistants work with teachers to provide one-to-one support for children with particular learning needs.
+6114,Childminders,6,"Childminders provide day-to-day care of children in their own homes, and supervise and participate in their play, educational and other activities."
+6116,Nannies and au pairs,6,Nannies and au pairs care for and supervise babies and young children in the homes of the children's families.
+6117,Playworkers,6,"Playworkers deliver and facilitate play opportunities for children in a range of formal and informal settings including play schemes, free play locations, and in pre- and after-school activities."
+6121,Pest controllers,6,"Pest controllers investigate the presence of pests that are hazardous to public health or cause nuisance, lay traps to capture pests and treat areas of infestation."
+6129,Animal care services occupations n.e.c,6,"Job holders in this unit group care for animals held in kennels, stables, zoos and similar establishments, provide specialised training, grooming, clipping and trimming services for animals, and searches for and captures stray or nuisance dogs in public areas and perform a variety of animal care tasks not elsewhere classified in minor group 612: Animal care and control services."
+6131,Nursing auxiliaries and assistants,6,"Nursing auxiliaries and assistants assist doctors, nurses and other health professionals in caring for the sick and injured within hospitals, homes, clinics and the wider community."
+6132,Ambulance staff (excluding paramedics),6,"Ambulance staff transport sick, injured and convalescent persons and give first aid treatment in emergencies and check ambulance vehicles are roadworthy, cleaned and have all the necessary equipment."
+6133,Dental nurses,6,"Dental nurses prepare patients for, and assist with, dental examinations, prepare and sterilise instruments and maintain case records."
+6134,Houseparents and residential wardens,6,"Houseparents and residential wardens are responsible for the care and supervision of children, young people and the elderly within residential homes, schools or their own homes. An essential requirement of their work is that they reside with those for whom they are providing support."
+6135,Care workers and home carers,6,"Care workers and home carers attend to the personal needs and comforts of children, the elderly, the infirm and others with care and support needs (‘service users’) within residential care establishments, day care establishments or in their own homes."
+6136,Senior care workers,6,"Senior care workers routinely oversee and monitor care workers, care assistants and home carers. They also attend to the personal needs and comforts of children, the elderly and the infirm and others with care and support needs (‘service users’) within residential care establishments, day care establishments or in their own homes."
+6137,Care escorts,6,"Care escorts accompany and transport adults and children between their places of residence and other destinations and act as chaperones for under 16s engaged in theatrical, television and film productions."
+6138,"Undertakers, mortuary and crematorium assistants",6,"Undertakers, mortuary and crematorium assistants make funeral arrangements for clients, prepare the deceased for burial or cremation, and supervise and assist the proceedings of funerals."
+6211,Sports and leisure assistants,6,"Sports and leisure assistants, provide and maintain facilities for sporting and recreational activities and supervise their use, maintain the continuity of entertainment and social events, offer odds and accept bets on the result of sporting and other events, control gambling activities, work behind the scenes in production and broadcasting enterprises in a supporting role to ensure operations run smoothly."
+6212,Travel agents,6,"Travel agents advise travellers upon travel arrangements, make bookings and receive payment for travel arrangements made."
+6213,Air travel assistants,6,"Air travel assistants issue travel tickets and boarding passes, examine other documentation, provide information and assistance at airport terminals and look after the welfare, comfort and safety of passengers travelling in aircraft."
+6214,Rail travel assistants,6,"Rail travel assistants issue, collect and inspect travel tickets, provide information and assistance to railway passengers, operate train doors, and perform a variety of duties on station platforms in connection with the arrival and departure of trains and the movement of goods and passengers, and on trains to ensure the safety and comfort of passengers."
+6219,Leisure and travel service occupations n.e.c.,6,Job holders in this unit group perform a variety of leisure and travel service occupations not elsewhere classified in minor group 621: Leisure and travel services.
+6221,Hairdressers and barbers,6,"Hairdressers and barbers shampoo, cut, colour, style and treat hair."
+6222,Beauticians and related occupations,6,"Beauticians and related workers give facial and body beauty treatments, apply cosmetics and dress wigs."
+6231,Housekeepers and related occupations,6,"Housekeepers and related workers perform domestic cleaning and other housekeeping tasks within private households, hotels, schools, hostels and other non-private households."
+6232,Caretakers,6,"Caretakers supervise and undertake the care and maintenance of church, school, office and other buildings, their facilities, fixtures and contents."
+6240,Cleaning and housekeeping managers and supervisors,6,"Cleaning and housekeeping managers and supervisors manage and supervise cleaning and other housekeeping tasks within private households, hotels, schools, hostels and other non-private households, and in offices and other premises."
+6250,Bed and breakfast and guest house owners and proprietors,6,"Bed and breakfast and guest house owners and proprietors plan, organise, direct and co-ordinate the activities and resources bed and breakfasts and guest houses."
+6311,Police community support officers,6,Police Community Support Officers (PCSOs) support the local police force by patrolling the streets to provide a visible and reassuring presence and to tackle a range of crime and disorder problems. PCSOs are also attached to the British Transport Police who operate the specialised police service for the railway network across Britain.
+6312,Parking and civil enforcement occupations,6,Parking and civil enforcement occupations patrol assigned areas to detect and prevent infringements of local parking regulations and control the parking of vehicles in public and private car parks.
+7111,Sales and retail assistants,7,"Sales and retail assistants demonstrate and sell a variety of goods and services in shops, stores, showrooms and similar establishments."
+7112,Retail cashiers and check-out operators,7,Retail cashiers and check-out operators accept payments from customers and give change in respect of sales or services.
+7113,Telephone salespersons,7,"Telephone salespersons obtain, receive, process and record telephone orders for goods and services."
+7114,Pharmacy and optical dispensing assistants,7,"Pharmacy and optical dispensing assistants work under the supervision of pharmacists and opticians or optometrists to dispense drugs and medicines, issue pre-packaged prescriptions, sell over-the-counter medication, dispense spectacles and contact lenses and other related products."
+7115,Vehicle and parts salespersons and advisers,7,"Vehicle and parts salespersons and advisers undertake vehicle sales, parts advisory and aftersales service advisory roles, selling new and used vehicles to the general public, and vehicle accessories and parts to garages, vehicle dealerships and the general public."
+7121,Collector salespersons and credit agents,7,Collector salespersons and credit agents visit private households to obtain orders and collect payments for goods and services.
+7122,"Debt, rent and other cash collectors",7,"Debt, rent and other cash collectors collect payments due or overdue from households and businesses and empty cash from prepayment meters or machines."
+7123,Roundspersons and van salespersons,7,"Roundspersons and van salespersons deliver and sell food, drink and other goods by calling on householders or by selling from a mobile shop or van and call on households to collect and receive payment for laundered or similarly serviced articles."
+7124,Market and street traders and assistants,7,"Market and street traders and assistants sell goods (other than refreshments) from stalls, barrows and other portable containers in streets and market places."
+7125,Visual merchandisers and related occupations,7,"Visual merchandisers develop, deliver and communicate visual concepts and strategies to promote brands, products and services in-store, in catalogues or online, and create displays of merchandise."
+7129,Sales related occupations n.e.c.,7,Job holders in this unit group perform a variety of sales occupations not elsewhere classified in minor group 712: Sales Related Occupations.
+7131,Shopkeepers and owners - retail and wholesale,7,"Shopkeepers and proprietors in this unit group co-ordinate, direct and undertake the activities in the running of small, independent retail and wholesale establishments."
+7132,Sales supervisors - retail and wholesale,7,Sales supervisors oversee operations and directly supervise and coordinate the activities of sales and related workers in retail and wholesale establishments.
+7211,Call and contact centre occupations,7,Call and contact centre occupations receive and respond to telephone calls from potential clients and existing customers regarding the products and services offered by an organisation.
+7212,Telephonists,7,"Telephonists receive and direct callers in commercial, industrial and other establishments, and operate telephone (public) and office (private) switchboards to advise on, and assist with, making telephone calls and to relay incoming, outgoing and internal calls."
+7213,Communication operators,7,Communication operators operate telecoms equipment to transmit and receive signals and messages.
+7214,Market research interviewers,7,"Market research interviewers conduct interviews to collect information on the opinions and preferences of consumers, businesses, the electorate and other selected groups."
+7219,Customer service occupations n.e.c.,7,Job holders in this unit group perform a variety of customer service occupations not elsewhere classified in minor group 721: Customer service occupations.
+7220,Customer service supervisors,7,"Customer service supervisors oversee operations and directly supervise and coordinate the activities of a customer services team dealing with the responses, complaints or further requirements of purchasers and users of a product or service."
+8111,"Food, drink and tobacco process operatives",8,"Food, drink and tobacco process operatives set, operate and attend machinery to bake, freeze, heat, crush, mix, blend and otherwise process foodstuffs, beverages and tobacco leaves."
+8112,Textile process operatives,8,"Textile process operatives operate machines to prepare natural and synthetic fibres for processing, spin and twist fibre into yarn, thread, twine, rope and other similar material, and estimate the quantities of colouring matter required for printing and dyeing fabrics."
+8113,Chemical and related process operatives,8,"Chemical and related process operatives operate machinery in the processing of chemical and related materials by chemical, heat or other treatment, manufacture synthetic materials and bleach, dye or otherwise treat textiles, and treat hides, skins and pelts for making into fur, leather and skin products."
+8114,Plastics process operatives,8,"Plastics process operatives attend and operate moulding, extruding, thermoforming, calendering, covering, cutting and other process equipment to make and repair plastic products."
+8115,Metal making and treating process operatives,8,"Metal making and treating process operatives operate furnaces, ovens and other heating vessels, drawing, rolling, extruding, galvanising, forging and other metal processing equipment to smelt, shape, coat and treat metal and metal products."
+8119,Process operatives n.e.c.,8,Job holders in this unit group perform a variety of processing occupations not elsewhere classified in minor group 811: Process operatives.
+8120,Metal working machine operatives,8,"Metal working machine operatives operate machines to cut, shape, abrade and otherwise machine metal, use hand and power tools to remove surplus metal and rough surfaces from castings, forgings or other metal parts, and clean, smooth and polish metal workpieces."
+8131,Paper and wood machine operatives,8,"Paper and wood machine operatives operate machines to treat and cut wood, to produce, treat and cut paper, paperboard, leatherboard, plasterboard and similar material, and to assemble and make wooden crates and containers."
+8132,Mining and quarry workers and related operatives,8,"Quarry workers erect supports in underground workings, set and detonate explosives to loosen rocks and set up and operate drilling equipment to extract coal and other minerals from the ground, and operate machinery to wash, crush or separate stone and ores."
+8133,Energy plant operatives,8,"Energy plant operatives operate boilers to produce hot water or steam and attend and operate compressors, turbines, electrical substations, switchboards and auxiliary plant and machinery to fuel nuclear reactors, drive blowers and pumps, electricity generators and other equipment."
+8134,Water and sewerage plant operatives,8,"Water and sewerage plant operatives operate valves to control water supplies in mains and pipelines, attend screening, filtering, water purifying and sedimentation plant, clear any blockages and patrol and maintain sewerage systems."
+8135,Printing machine assistants,8,"Printing machine assistants set and operate letterpress, platen or cylinder, lithographic and photogravure printing machines, photocopiers, office printers, duplication machines and other reprographic equipment."
+8139,Plant and machine operatives n.e.c.,8,Job holders in this unit group operate a variety of plant and machinery not elsewhere classified in minor group 813: Plant and machine operatives.
+8141,Assemblers (electrical and electronic products),8,"Assemblers (electrical and electronic products) wire prepared parts and/or sub-assemblies in the manufacture of electrical and electronic equipment, make coils and wiring harnesses and assemble previously prepared parts in the batch or mass production of electrical and electronic goods and components"
+8142,Assemblers (vehicles and metal goods),8,"Assemblers (vehicles and metal goods) undertake the routine assembly of vehicles and other metal goods or components such as frames, axles, wire brushes and wheels."
+8143,Routine inspectors and testers,8,"Routine inspectors and testers inspect and/or test metal stock, parts and products, electrical plant, machinery and electronic components, systems and sub-assemblies, textiles, wood, paper, food, plastics and rubber goods, parts and materials to detect processing, manufacturing and other defects."
+8144,"Weighers, graders and sorters",8,"Weighers, graders and sorters weigh, grade and sort materials, goods and products."
+8145,"Tyre, exhaust and windscreen fitters",8,"Tyre, exhaust and windscreen fitters fit, repair and adjust tyres, exhausts and windscreens on cars, buses, motorcycles and other motor vehicles, including fast-fit service and replacement activities."
+8146,Sewing machinists,8,"Sewing machinists sew and finish garments by hand or machine, rectify faults in manufactured textile goods and repair worn and damaged garments."
+8149,Assemblers and routine operatives n.e.c.,8,Job holders in this unit group perform assembly and routine operative tasks not elsewhere classified in minor group 814: Assemblers and routine operatives.
+8151,"Scaffolders, stagers and riggers",8,"Scaffolders, stagers and riggers erect and dismantle scaffolding and working platforms, set up lifting equipment and ships’ rigging, maintain and repair steeples, industrial chimneys and other tall structures and install, maintain and repair ropes, wires and cables."
+8152,Road construction operatives,8,"Road construction operatives construct, repair and maintain roads and lay paving slabs and kerbstones to form pavements and street gutters."
+8153,Rail construction and maintenance operatives,8,"Rail construction and maintenance operatives lay, re-lay, repair and examine railway track and maintain surrounding areas."
+8159,Construction operatives n.e.c.,8,"Job holders in this unit group operate insulating equipment, fix plasterboard to ceilings and walls, help construct, maintain, repair and demolish buildings and clean and resurface eroded stonework, lay, join and examine pipe sections for drainage, gas, water or similar piping systems, install lighting systems in roads, domestic and commercial settings and carry out a variety of other construction operative tasks not elsewhere classified in minor group 815: Construction operatives."
+8160,"Production, factory and assembly supervisors",8,"Production, factory and assembly supervisors oversee operations and directly supervise and coordinate the technical and operational work of those carrying out production, manufacturing and assembly roles."
+8211,Heavy and large goods vehicle drivers,8,"HGV and LGV drivers collect, transport and deliver goods in rigid vehicles over 7.5 tonnes, articulated lorries and lorries pulling trailers."
+8212,Bus and coach drivers,8,"Bus and coach drivers drive road passenger-carrying vehicles such as buses, coaches and mini-buses."
+8213,Taxi and cab drivers and chauffeurs,8,"Taxi and cab drivers and chauffeurs drive motor cars for private individuals, government departments and industrial and commercial organisations, drive taxis for public hire, drive new cars to delivery points and drive motorcycles and other motor vehicles."
+8214,Delivery drivers and couriers,8,"Delivery drivers and couriers collect, transport and deliver goods using a range of vehicles, including bicycles and motor vehicles up to 7.5 tonnes in weight."
+8215,Driving instructors,8,"Driving instructors co-ordinate and undertake the instruction of people learning to drive cars, motorcycles, buses, fork-lifts and haulage vehicles."
+8219,Road transport drivers n.e.c.,8,Job holders in this unit group drive other transport vehicles in roles not classified elsewhere in minor group 821: Road transport drivers.
+8221,Crane drivers,8,"Crane drivers supervise and undertake the operation of cranes, jib cranes, power driven hoisting machinery and power driven stationary engines to raise and lower mine and other cages, and to lift and move equipment, materials, machinery and containers."
+8222,Fork-lift truck drivers,8,"Fork-lift truck drivers operate fork-lift trucks in factories, warehouses, storerooms and other areas to transfer goods and materials."
+8229,Mobile machine drivers and operatives n.e.c.,8,"Job holders in this unit group supervise and undertake the operation of machines to transport, excavate, grade, level, and compact sand, earth, gravel and similar materials, drive piles into the ground and lay surfaces of asphalt, concrete and chippings, clear and cultivate land, to sow and harvest plants and crops, and operate other mobile machines not elsewhere classified in minor group 822: Mobile machine drivers and operatives."
+8231,Train and tram drivers,8,"Train and tram drivers drive diesel, diesel-electric, electric and steam locomotives that transport passengers and goods on surface and underground railways, and transport passengers in trams."
+8232,Marine and waterways transport operatives,8,"Marine and waterways transport operatives supervise and carry out a variety of deck duties and operate and maintain engines, boilers and mechanical equipment on board ships, boats and other marine vessels."
+8233,Air transport operatives,8,"Air transport operatives refuel, load and unload aircraft, direct the movement of aircraft at airports, and positions gangways or staircases to allow passengers to board and disembark aircraft."
+8234,Rail transport operatives,8,"Rail transport operatives assist drivers in the operation of passenger and goods trains, drive locomotive engines in coal mines, guide wagons and coaches in marshalling yards and sidings to make up trains, operate signals and points to control the movement of rail traffic, and monitor the operation of surface and underground railways."
+8239,Other drivers and transport operatives n.e.c.,8,"Job holders in this unit group monitor the activities of bus drivers, conductors and other road transport depot drivers, undertake various tasks related to water transportation, and perform other transportation tasks not elsewhere classified in minor group 823: Other drivers and transport operatives."
+9111,Farm workers,9,"Farm workers perform a variety of tasks, by hand and machine, to produce and harvest crops and to breed and rear cattle, sheep, pigs and poultry."
+9112,Forestry and related workers,9,"Forestry workers perform a variety of tasks related to the planting, cultivation and protection of trees."
+9119,Fishing and other elementary agriculture occupations n.e.c.,9,"Job holders in this unit group perform a variety of tasks in relation to the breeding and rearing of animals and fish, catch fish at sea and from inland waterways, assist in the picking and lifting of crops, plant and maintain hedges, oversee the incubation and hatching of eggs and perform other fishing and elementary agricultural tasks not elsewhere classified in minor group 911: Elementary agricultural occupations."
+9121,Groundworkers,9,"Groundworkers prepare construction sites for building work by digging out and levelling the ground and laying concrete foundations, installing pipes and drainage and building paths, roads and driveways."
+9129,Elementary construction occupations n.e.c.,9,"Job holders in this unit group perform a variety of general labouring and construction duties to assist building, civil engineering and related trades workers in the performance of their tasks not elsewhere classified in minor group 912: Elementary construction occupations."
+9131,Industrial cleaning process occupations,9,"Industrial cleaning process occupations clean manufactured goods, plant and machinery, industrial premises and building exteriors."
+9132,"Packers, bottlers, canners and fillers",9,"Packers, bottlers, canners and fillers pack, wrap, fill, label and seal containers by hand or machine."
+9139,Elementary process plant occupations n.e.c.,9,"Job holders in this unit group assist the work of machine operatives and perform a variety of manual tasks in foundries, engineering and allied trades and in other process and plant operations not elsewhere classified in minor group 913: Elementary process plant occupations."
+9211,"Postal workers, mail sorters and messengers",9,"Postal workers, mail sorters and messengers collect, receive, sort and deliver mail, documents, correspondence or messages, either between or within establishments."
+9219,Elementary administration occupations n.e.c.,9,Job holders in this unit group perform a variety of elementary clerical and administrative tasks within offices not elsewhere classified in minor group: 921 Elementary administration occupations.
+9221,Window cleaners,9,Window cleaners wash and polish windows and other glass fittings.
+9222,Street cleaners,9,"Street cleaners clean, sweep and remove refuse from public thoroughfares."
+9223,Cleaners and domestics,9,"Cleaners and domestics clean interiors of private houses, shops, hotels, schools, offices and other buildings."
+9224,"Launderers, dry cleaners and pressers",9,"Launderers, dry cleaners and pressers supervise and undertake the washing, dry cleaning, ironing and pressing of clothing, household and other linen, carpets, curtains and other articles."
+9225,Refuse and salvage occupations,9,"Refuse and salvage collectors supervise and undertake the collection and processing of refuse from household, commercial and industrial premises."
+9226,Vehicle valeters and cleaners,9,"Vehicle valeters and cleaners clean, wash and polish the interiors and exteriors of ships, aircraft, trains and road vehicles."
+9229,Elementary cleaning occupations n.e.c.,9,Job holders in this unit group perform elementary cleansing service occupations not elsewhere classified in minor group 922: Elementary cleaning occupations.
+9231,Security guards and related occupations,9,"Security guards and related occupations protect merchandise, individuals, hotels, offices, factories, shops, public grounds and private estates from injury, theft or damage."
+9232,School midday and crossing patrol occupations,9,School midday and crossing patrol occupations supervise the activities of school children during break and meal times and assist children to cross roads in the vicinity of schools.
+9233,Exam invigilators,9,"Exam invigilators set up, run and invigilate exams to ensure exams are conducted in line with the relevant regulations."
+9241,Shelf fillers,9,"Shelf fillers receive incoming goods from storage, check them for damage and place them on the appropriate shelves in the store."
+9249,Elementary sales occupations n.e.c.,9,Job holders in this unit group perform a variety of elementary sales related occupations not elsewhere classified in minor group 924: Elementary sales occupations.
+9251,Elementary storage supervisors,9,"Elementary storage supervisors oversee operations and directly supervise and coordinate the activities of those working in warehouses, docks and other storage facilities."
+9252,Warehouse operatives,9,"Warehouse operatives load, unload and convey a variety of goods, equipment or other items in warehouses and depots, prepare requisitions or despatch documents of stocks held, and perform other elementary goods handling and storage related tasks."
+9253,Delivery operatives,9,"Delivery operatives load and unload goods from removal vans and delivery vehicles, convey household and office furniture, goods, equipment or other items, accompany drivers of road vehicles, and perform other elementary goods handling tasks."
+9259,Elementary storage occupations n.e.c.,9,"Job holders in this unit group supply berthed ships with water, oil and petroleum, load and unload cargo from ships, boats and barges, and perform other elementary goods handling and storage related tasks not classified elsewhere in minor group 925: Elementary storage occupations."
+9261,Bar and catering supervisors,9,"Bar and catering supervisors oversee operations and directly supervise and coordinate the activities of those working in the catering industry, in bars, restaurants and other establishments."
+9262,Hospital porters,9,Hospital porters perform various manual tasks in hospitals to assist nursing and domestic staff with the care of patients.
+9263,Kitchen and catering assistants,9,"Kitchen and catering assistants assist in the preparation and service of food and beverages in restaurants, cafés and other eating establishments, and perform various cleaning, fetching and carrying tasks."
+9264,Waiters and waitresses,9,"Waiters and waitresses serve food and beverages in hotels, clubs, restaurants public houses and other establishments."
+9265,Bar staff,9,"Bar staff prepare, mix and serve alcoholic and non-alcoholic drinks and beverages at bars in public houses, hotels, clubs and other establishments."
+9266,Coffee shop workers,9,"Coffee shop workers make and serve coffee, food and other beverages in coffee shops and cafés, and perform various cleaning, fetching and carrying tasks."
+9267,Leisure and theme park attendants,9,"Leisure and theme park attendants monitor the operation of amusement arcades, check tickets of entry to theatres and cinemas and show people to their seats, operate rides at funfairs and theme parks, entertain and look after guests at holiday camps and supervise museums and art galleries."
+9269,Other elementary services occupations n.e.c.,9,Job holders in this unit group perform a variety of elementary services occupations not elsewhere classified in minor group 926: Other elementary services occupations.

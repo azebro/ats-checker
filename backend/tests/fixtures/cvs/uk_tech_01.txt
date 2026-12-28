@@ -1,9 +1,9 @@
 Daniel Price
 Manchester
 07700 900321
-daniel.price@example.co.uk
-linkedin.com/in/daniel-price-eng
-github.com/dprice-dev
+candidate@example.invalid
+https://example.invalid/profile
+https://example.invalid/profile
 
 Professional Summary
 Cloud-focused software engineer with experience building Python services,
@@ -43,5 +43,5 @@ AWS Certified Developer - Associate, Amazon Web Services, 2023
 Microsoft Certified: Azure Fundamentals, Microsoft, 2022
 
 Additional Information
-GitHub portfolio available at github.com/dprice-dev
+GitHub portfolio available at https://example.invalid/profile
 Open to hybrid roles in Manchester, Leeds, or Sheffield.

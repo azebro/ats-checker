@@ -5,9 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from ats_checker.taxonomy import TaxonomyLoader
+from ats_checker.taxonomy import SkillNormalizer, TaxonomyLoader
 from ats_checker.taxonomy.crosswalk import CrosswalkRepository
-from ats_checker.taxonomy.esco_index import ESCOIndex
+from ats_checker.taxonomy.esco_index import ESCOIndex, load_esco_skills
+from ats_checker.taxonomy.uk_soc import UKSOCIndex
 
 pytestmark = pytest.mark.unit
 
@@ -163,6 +164,46 @@ def test_load_esco_index_from_csv(taxonomy_fixture_dir: Path) -> None:
     assert "Business intelligence" in skill.alt_labels
 
 
+def test_esco_csv_preserves_json_labels_and_optional_fields(tmp_path: Path) -> None:
+    csv_path = tmp_path / "esco_skills.csv"
+    _write_csv(
+        csv_path,
+        ["uri", "preferred_label", "alt_labels", "category", "description"],
+        [
+            {
+                "uri": "https://example.invalid/skill/1",
+                "preferred_label": "Example skill",
+                "alt_labels": '["label containing |", "second label"]',
+                "category": "",
+                "description": "",
+            }
+        ],
+    )
+    skill = load_esco_skills(csv_path)[0]
+    assert skill.alt_labels == ["label containing |", "second label"]
+    assert skill.category == skill.description == ""
+    loaded = TaxonomyLoader().load_esco_index(tmp_path).lookup_uri(skill.uri)
+    assert loaded == skill
+
+
+def test_bundled_esco_snapshot_matches_official_records() -> None:
+    backend_dir = Path(__file__).parents[2]
+    source_csv = backend_dir / "data" / "taxonomy" / "esco_skills.csv"
+    packaged_csv = backend_dir / "src" / "ats_checker" / "taxonomy" / "esco_skills.csv"
+    assert source_csv.read_bytes() == packaged_csv.read_bytes()
+
+    bundled = ESCOIndex()
+    assert len(bundled.skills) == 13939
+    python = bundled.lookup_uri(
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+    )
+    assert python is not None
+    assert python.preferred_label == "Python (computer programming)"
+    assert bundled.search("Python")[0] == python
+    assert bundled.lookup_uri("http://data.europa.eu/esco/skill/python") is None
+    assert SkillNormalizer(bundled).normalize("QuantumFluxCapacitorDesign").esco_uri is None
+
+
 def test_load_soc_index_from_csv_has_all_major_groups(taxonomy_fixture_dir: Path) -> None:
     loader = TaxonomyLoader()
 
@@ -174,6 +215,33 @@ def test_load_soc_index_from_csv_has_all_major_groups(taxonomy_fixture_dir: Path
         len(occupation.code) == 4 and occupation.code.isdigit()
         for occupation in soc_index.occupations
     )
+
+
+def test_bundled_soc_2020_data_matches_packaged_ons_records() -> None:
+    backend_dir = Path(__file__).parents[2]
+    source_csv = backend_dir / "data" / "taxonomy" / "uk_soc_2020.csv"
+    packaged_csv = backend_dir / "src" / "ats_checker" / "taxonomy" / "uk_soc_2020.csv"
+    assert source_csv.read_bytes() == packaged_csv.read_bytes()
+
+    bundled = UKSOCIndex()
+    loaded = TaxonomyLoader().load_soc_index(source_csv.parent)
+    assert bundled.occupations == loaded.occupations
+    assert len(bundled.occupations) == 412
+    assert {occupation.group for occupation in bundled.occupations} == set("123456789")
+    assert len({occupation.code for occupation in bundled.occupations}) == 412
+
+    software_roles = bundled.lookup("2134")
+    assert software_roles is not None
+    assert software_roles.title == "Programmers and software development professionals"
+    quality_roles = bundled.lookup("2136")
+    assert quality_roles is not None
+    assert quality_roles.title == "IT quality and testing professionals"
+    assert quality_roles.description.startswith(
+        "IT quality and testing professionals test the quality of IT software"
+    )
+    carpenters = bundled.lookup("5316")
+    assert carpenters is not None
+    assert carpenters.title == "Carpenters and joiners"
 
 
 def test_load_crosswalk_from_csv_filters_by_confidence(taxonomy_fixture_dir: Path) -> None:
@@ -198,8 +266,12 @@ def test_loader_falls_back_to_bootstrap_when_files_missing(
     assert isinstance(esco_index, ESCOIndex)
     assert isinstance(crosswalk, CrosswalkRepository)
     assert len(esco_index.skills) > 100
-    assert len(soc_index.occupations) > 100
+    assert len(soc_index.occupations) == 412
     assert len(crosswalk.mappings) > 10
+    chief_executives = soc_index.lookup("1111")
+    assert chief_executives is not None
+    assert chief_executives.title == "Chief executives and senior officials"
+    assert soc_index.lookup("1115") is None
     assert "using bootstrap data" in caplog.text.lower()
 
 

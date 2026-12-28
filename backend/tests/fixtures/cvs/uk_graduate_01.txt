@@ -1,8 +1,8 @@
 Sophie Patel
 Nottingham
 +44 7700 900789
-sophie.patel@example.co.uk
-linkedin.com/in/sophie-patel-data
+candidate@example.invalid
+https://example.invalid/profile
 
 Personal Statement
 Recent data science graduate with strong analytical skills, practical project

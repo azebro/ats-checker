@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import sys
+from types import ModuleType
 from typing import Any
+from unittest.mock import Mock
 
 import pytest
 
@@ -25,7 +28,7 @@ from ats_checker.matchers.semantic_matcher import SemanticMatcher
 from ats_checker.pipeline.jobs import JobManager
 from ats_checker.pipeline.orchestrator import PipelineOrchestrator
 from ats_checker.pipeline.stage4_matching import JDMatchingStage
-from ats_checker.taxonomy import ESCOIndex
+from ats_checker.taxonomy import ESCOIndex, SkillNormalizer
 
 pytestmark = pytest.mark.unit
 
@@ -105,8 +108,8 @@ def test_fuzzy_matcher_finds_near_match_skills() -> None:
     assert result.skill_matches[0].confidence >= 0.8
 
 
-def test_fuzzy_matcher_uses_esco_synonym_expansion() -> None:
-    matcher = FuzzyMatcher(threshold=0.8, esco_index=ESCOIndex())
+def test_fuzzy_matcher_uses_esco_synonym_expansion(synthetic_esco_index: ESCOIndex) -> None:
+    matcher = FuzzyMatcher(threshold=0.8, esco_index=synthetic_esco_index)
     candidate = make_candidate(skills=["JavaScript"])
     parsed_jd = make_jd(required=["JS"])
 
@@ -115,6 +118,11 @@ def test_fuzzy_matcher_uses_esco_synonym_expansion() -> None:
     assert result.missing_required == []
     assert result.skill_matches[0].match_type == "synonym"
     assert result.skill_matches[0].confidence >= 0.8
+
+
+def test_fuzzy_matcher_does_not_expand_unrelated_fuzzy_taxonomy_results() -> None:
+    matcher = FuzzyMatcher(esco_index=ESCOIndex())
+    assert matcher._expand_synonyms("QuantumFluxCapacitorDesign") == {"QuantumFluxCapacitorDesign"}
 
 
 def test_fuzzy_matcher_respects_threshold_boundaries() -> None:
@@ -128,8 +136,9 @@ def test_fuzzy_matcher_respects_threshold_boundaries() -> None:
     assert strict.missing_required == ["JavaScript"]
 
 
-def test_orchestrator_normalizes_candidate_skills() -> None:
+def test_orchestrator_normalizes_candidate_skills(synthetic_esco_index: ESCOIndex) -> None:
     orchestrator = PipelineOrchestrator(JobManager())
+    orchestrator.skill_normalizer = SkillNormalizer(synthetic_esco_index)
     candidate = make_candidate(skills=[])
     candidate.skills = [
         Skill(name="K8s", proficiency="advanced"),
@@ -145,8 +154,10 @@ def test_orchestrator_normalizes_candidate_skills() -> None:
     assert normalized.skills[1].canonical_name == "Python"
 
 
-def test_jd_matching_stage_normalizes_jd_skills_before_matching() -> None:
-    stage = JDMatchingStage()
+def test_jd_matching_stage_normalizes_jd_skills_before_matching(
+    synthetic_esco_index: ESCOIndex,
+) -> None:
+    stage = JDMatchingStage(esco_index=synthetic_esco_index)
     candidate = make_candidate(skills=["Kubernetes", "JavaScript"])
 
     result = stage.process(candidate, "Required: K8s\nPreferred: JS")
@@ -245,6 +256,25 @@ def test_semantic_matcher_gracefully_falls_back_when_unavailable() -> None:
     assert result.skill_matches == []
     assert result.missing_required == []
     assert result.overall_match_pct == 0.0
+
+
+@pytest.mark.parametrize(
+    ("model_name", "expected_revision"),
+    [
+        ("all-MiniLM-L6-v2", "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"),
+        ("custom/model", None),
+    ],
+)
+def test_semantic_matcher_loads_expected_revision(
+    monkeypatch: pytest.MonkeyPatch, model_name: str, expected_revision: str | None
+) -> None:
+    module = ModuleType("sentence_transformers")
+    loader = Mock(return_value=object())
+    module.__dict__["SentenceTransformer"] = loader
+    monkeypatch.setitem(sys.modules, "sentence_transformers", module)
+
+    assert SemanticMatcher(model_name=model_name).available
+    loader.assert_called_once_with(model_name, revision=expected_revision)
 
 
 def test_combined_matcher_preserves_priority_ordering() -> None:

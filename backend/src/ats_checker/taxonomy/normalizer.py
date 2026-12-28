@@ -77,4 +77,8 @@ class SkillNormalizer:
         canonical_lower = canonical.strip().lower()
         if raw_lower == canonical_lower:
             return 1.0
+        if min(len(raw_lower), len(canonical_lower)) * 2 < max(
+            len(raw_lower), len(canonical_lower)
+        ):
+            return fuzz.ratio(raw_lower, canonical_lower) / 100.0
         return fuzz.WRatio(raw_lower, canonical_lower) / 100.0

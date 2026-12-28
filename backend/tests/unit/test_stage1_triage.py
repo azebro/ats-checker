@@ -8,11 +8,22 @@ import pytest
 from ats_checker.core.errors import FileValidationError, ParsingError
 from ats_checker.core.models import FileFormat, FileInput, ParseResult
 from ats_checker.parsers.base import BaseParser, ParserRouter, detect_file_format
+from ats_checker.parsers.docling_adapter import DoclingAdapter
 from ats_checker.pipeline.stage1_triage import FileTriage, FileTriageStage
 
 pytestmark = pytest.mark.unit
 
 PDF_BYTES = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF"
+
+
+def test_docling_pdf_layout_uses_pinned_model_revision() -> None:
+    from docling.datamodel.base_models import InputFormat
+
+    converter = DoclingAdapter().converter
+    model = converter.format_to_options[InputFormat.PDF].pipeline_options.layout_options.model_spec
+    assert model.repo_id == "docling-project/docling-layout-heron"
+    assert model.revision == "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+    assert InputFormat.DOCX in converter.allowed_formats
 
 
 def make_docx_bytes() -> bytes:

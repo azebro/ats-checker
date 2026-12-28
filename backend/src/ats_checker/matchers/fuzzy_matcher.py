@@ -98,10 +98,11 @@ class FuzzyMatcher(BaseMatcher):
     def _expand_synonyms(self, skill: str) -> set[str]:
         """Return the skill label plus known ESCO preferred and alternative labels."""
         expanded = {skill}
-        for esco_skill in self.esco_index.search(skill, limit=3):
+        key = skill.strip().lower()
+        esco_skill = self.esco_index.get_by_label(key) or self.esco_index.get_by_alt(key)
+        if esco_skill is not None:
             expanded.add(esco_skill.preferred_label)
             expanded.update(esco_skill.alt_labels)
-        expanded.update(self.esco_index.get_synonyms(skill))
         return {term for term in expanded if term and term.strip()}
 
     def _search_cv(

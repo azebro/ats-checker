@@ -9,6 +9,9 @@ from ats_checker.matchers.base import BaseMatcher
 
 logger = logging.getLogger(__name__)
 
+_DEFAULT_MODEL_NAME = "all-MiniLM-L6-v2"
+_DEFAULT_MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+
 
 class SemanticMatcher(BaseMatcher):
     """Embedding-based semantic matcher with lazy sentence-transformers loading."""
@@ -16,7 +19,7 @@ class SemanticMatcher(BaseMatcher):
     PREFERRED_MATCH_WEIGHT = 1.5
     REQUIRED_MATCH_WEIGHT = 2.0
 
-    def __init__(self, model_name: str = "all-MiniLM-L6-v2", threshold: float = 0.50) -> None:
+    def __init__(self, model_name: str = _DEFAULT_MODEL_NAME, threshold: float = 0.50) -> None:
         self.model_name = model_name
         self.threshold = threshold
         self._model: Any | None = None
@@ -130,7 +133,8 @@ class SemanticMatcher(BaseMatcher):
         try:
             from sentence_transformers import SentenceTransformer
 
-            self._model = SentenceTransformer(self.model_name)
+            revision = _DEFAULT_MODEL_REVISION if self.model_name == _DEFAULT_MODEL_NAME else None
+            self._model = SentenceTransformer(self.model_name, revision=revision)
         except ImportError:
             logger.info("sentence-transformers is unavailable; semantic matching disabled")
             self._model = None

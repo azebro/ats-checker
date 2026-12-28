@@ -137,6 +137,23 @@ jobs:
       - run: npm ci
       - run: npm run test:coverage
 
+  frontend-build:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
   build:
     name: Docker build
     runs-on: ubuntu-latest
@@ -147,6 +164,7 @@ jobs:
       - frontend-lint
       - frontend-typecheck
       - frontend-test
+      - frontend-build
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
@@ -166,3 +184,57 @@ jobs:
           tags: ats-checker:ci
           cache-from: type=gha,scope=backend-ci
           cache-to: type=gha,mode=max,scope=backend-ci
+
+  compose-smoke:
+    name: Local Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start local services
+        run: docker compose -f docker-compose.dev.yml up --build --detach --wait --wait-timeout 600
+      - name: Check frontend and backend proxy
+        run: |
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 \
+            --retry-all-errors --max-time 10 http://localhost:3000/ > /dev/null
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 \
+            --retry-all-errors --max-time 10 http://localhost:3000/api/v1/health \
+            | python3 -c 'import json, sys; assert json.load(sys.stdin)["status"] == "healthy"'
+      - name: Validate a synthetic CV
+        run: |
+          docker compose -f docker-compose.dev.yml exec -T api python -c \
+            'import sys; from docx import Document; d = Document(); d.add_paragraph("Example Candidate"); d.add_paragraph("candidate@example.invalid"); d.add_heading("Personal Statement", level=1); d.add_paragraph("Software developer experienced in Python services."); d.add_heading("Work Experience", level=1); d.add_paragraph("Developer, Example Organisation, January 2020 - December 2024"); d.add_heading("Education", level=1); d.add_paragraph("BSc Computer Science, Example University, 2019"); d.add_heading("Key Skills", level=1); d.add_paragraph("Python, teamwork"); d.save(sys.stdout.buffer)' \
+            > "$RUNNER_TEMP/synthetic-cv.docx"
+          curl --fail --silent --show-error --max-time 90 \
+            --form "file=@$RUNNER_TEMP/synthetic-cv.docx;type=application/vnd.openxmlformats-officedocument.wordprocessingml.document" \
+            http://localhost:3000/api/v1/cv/validate \
+            > "$RUNNER_TEMP/synthetic-result.json"
+          python3 - "$RUNNER_TEMP/synthetic-result.json" <<'PY'
+          import json
+          import sys
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          with open(sys.argv[1], encoding="utf-8") as result_file:
+              result = json.load(result_file)
+          assert result["status"] == "completed" and 0 <= result["result"]["total_score"] <= 100
+          url = f"http://localhost:3000/api/v1/jobs/{result['job_id']}"
+          try:
+              urlopen(url)
+          except HTTPError as exc:
+              assert exc.code == 404
+          else:
+              raise AssertionError("Job was accessible without a token")
+          headers = {"Authorization": f"Bearer {result['access_token']}"}
+          with urlopen(Request(url, headers=headers)) as response:
+              assert json.load(response)["status"] == "completed"
+          with urlopen(Request(url, headers=headers, method="DELETE")) as response:
+              assert response.status == 204
+          PY
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.dev.yml logs --no-color
+      - name: Stop local services
+        if: always()
+        run: docker compose -f docker-compose.dev.yml down --volumes --remove-orphans

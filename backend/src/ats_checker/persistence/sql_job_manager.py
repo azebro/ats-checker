@@ -23,7 +23,12 @@ from ats_checker.core.models import (
 )
 from ats_checker.persistence.database import create_engine_from_config
 from ats_checker.persistence.tables import job_artifacts, validation_jobs
-from ats_checker.pipeline.jobs import _TERMINAL_STATUSES, JobManager
+from ats_checker.pipeline.jobs import (
+    _TERMINAL_STATUSES,
+    JOB_RETENTION,
+    JobManager,
+    _access_token_matches,
+)
 
 _STAGE_TIMINGS_ADAPTER = TypeAdapter(dict[str, int])
 
@@ -128,6 +133,7 @@ class SQLJobManager(JobManager):
         blob_uri: str | None = None,
         market_profile: MarketProfile | None = None,
         idempotency_key: UUID | None = None,
+        access_token_hash: str | None = None,
     ) -> ValidationJob:
         job_id = idempotency_key or uuid4()
         if file_input is not None:
@@ -155,8 +161,24 @@ class SQLJobManager(JobManager):
                 created_at=now,
                 updated_at=now,
             )
-            connection.execute(insert(validation_jobs).values(self._job_to_record(job, version=1)))
+            record = self._job_to_record(job, version=1)
+            record["access_token_hash"] = access_token_hash
+            connection.execute(insert(validation_jobs).values(record))
             return job.model_copy(deep=True)
+
+    def check_job_access(self, job_id: UUID | str, token: str) -> bool:
+        normalized_id = self._normalise_job_id(job_id)
+        if normalized_id is None:
+            return False
+        with self._engine.connect() as connection:
+            row = connection.execute(
+                select(validation_jobs.c.access_token_hash)
+                .where(validation_jobs.c.job_id == str(normalized_id))
+                .where(validation_jobs.c.created_at > utc_now() - JOB_RETENTION)
+            ).first()
+        if row is None or row[0] is None:
+            return False
+        return _access_token_matches(token, row[0])
 
     def get_job(self, job_id: UUID | str) -> ValidationJob | None:
         normalized_id = self._normalise_job_id(job_id)
@@ -192,6 +214,8 @@ class SQLJobManager(JobManager):
 
         current_version = int(persisted_row["version"] or 1)
         job = self._row_to_job(persisted_row).model_copy(deep=True)
+        if job.created_at + JOB_RETENTION <= utc_now():
+            raise JobNotFoundError(f"Job {job_id} has expired")
 
         with self._engine.begin() as connection:
             if status is not None:
@@ -238,10 +262,11 @@ class SQLJobManager(JobManager):
                 update(validation_jobs)
                 .where(validation_jobs.c.job_id == str(normalized_id))
                 .where(validation_jobs.c.version == current_version)
+                .where(validation_jobs.c.created_at > utc_now() - JOB_RETENTION)
                 .values(self._job_to_record(job, version=current_version + 1))
             )
             if result_proxy.rowcount != 1:
-                raise RuntimeError(f"Concurrent modification detected for job {job_id}")
+                raise RuntimeError(f"Concurrent modification detected or job {job_id} expired")
 
             return job.model_copy(deep=True)
 
@@ -258,6 +283,33 @@ class SQLJobManager(JobManager):
                 delete(validation_jobs).where(validation_jobs.c.job_id == str(normalized_id))
             )
             return result_proxy.rowcount == 1
+
+    def expired_job_ids(self, cutoff: datetime) -> list[UUID]:
+        with self._engine.connect() as connection:
+            rows = connection.execute(
+                select(validation_jobs.c.job_id).where(validation_jobs.c.created_at <= cutoff)
+            )
+            return [UUID(row[0]) for row in rows]
+
+    def delete_expired_job(self, job_id: UUID, cutoff: datetime) -> bool:
+        with self._engine.begin() as connection:
+            row = connection.execute(
+                select(validation_jobs.c.job_id)
+                .where(validation_jobs.c.job_id == str(job_id))
+                .where(validation_jobs.c.created_at <= cutoff)
+                .with_for_update()
+            ).first()
+            if row is None:
+                return False
+            connection.execute(delete(job_artifacts).where(job_artifacts.c.job_id == str(job_id)))
+            result = connection.execute(
+                delete(validation_jobs)
+                .where(validation_jobs.c.job_id == str(job_id))
+                .where(validation_jobs.c.created_at <= cutoff)
+            )
+            if result.rowcount != 1:
+                raise RuntimeError(f"Failed to delete expired job {job_id}")
+            return True
 
     def list_jobs(self) -> list[ValidationJob]:
         with self._engine.connect() as connection:

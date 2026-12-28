@@ -1,9 +1,11 @@
+import { isValidElement } from "react";
 import type { ReactNode } from "react";
 
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import ResultsClientPage from "@/app/results/[jobId]/ResultsClientPage";
 import ResultsPage from "@/app/results/[jobId]/page";
 import { useValidation } from "@/hooks/useValidation";
 import { deleteUserData, exportUserData } from "@/lib/api";
@@ -49,6 +51,10 @@ function mockValidationState(overrides: Partial<ReturnType<typeof useValidation>
   });
 }
 
+function renderResultsPage() {
+  return render(<ResultsClientPage jobId="job-123" />);
+}
+
 describe("results page", () => {
   beforeEach(() => {
     pushMock.mockReset();
@@ -69,15 +75,22 @@ describe("results page", () => {
     vi.restoreAllMocks();
   });
 
-  it("shows the loading state while processing", () => {
+  it("resolves route params before rendering the client page", async () => {
+    const page = await ResultsPage({ params: Promise.resolve({ jobId: "job-456" }) });
+
+    expect(isValidElement(page)).toBe(true);
+    expect(page.props).toEqual({ jobId: "job-456" });
+  });
+
+  it("shows the loading state while processing", async () => {
     mockValidationState({
       state: "processing",
       job: null
     });
 
-    render(<ResultsPage params={{ jobId: "job-123" }} />);
+    renderResultsPage();
 
-    expect(screen.getByText("Processing is underway. This page polls the backend until the job is completed or fails.")).toBeInTheDocument();
+    expect(await screen.findByText("Processing is underway. This page polls the backend until the job is completed or fails.")).toBeInTheDocument();
   });
 
   it("shows the error state with retry", async () => {
@@ -98,19 +111,19 @@ describe("results page", () => {
       error: "The parser crashed."
     });
 
-    render(<ResultsPage params={{ jobId: "job-123" }} />);
+    renderResultsPage();
 
-    expect(screen.getByText("The backend did not complete this validation job.")).toBeInTheDocument();
+    expect(await screen.findByText("Unable to load this validation job.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Retry Polling" }));
     expect(refreshMock).toHaveBeenCalled();
   });
 
-  it("shows the success state with all report components", () => {
+  it("shows the success state with all report components", async () => {
     mockValidationState();
 
-    render(<ResultsPage params={{ jobId: "job-123" }} />);
+    renderResultsPage();
 
-    expect(screen.getByText("CV assessment report")).toBeInTheDocument();
+    expect(await screen.findByText("CV assessment report")).toBeInTheDocument();
     expect(screen.getByText("Overall ATS readiness")).toBeInTheDocument();
     expect(screen.getByText("Dimension details")).toBeInTheDocument();
     expect(screen.getByText("Binary compliance checks")).toBeInTheDocument();
@@ -118,12 +131,19 @@ describe("results page", () => {
     expect(screen.getByText("Recommended next actions")).toBeInTheDocument();
   });
 
+  it("shows a missing-token error on the results page", async () => {
+    mockValidationState({ state: "failed", job: null, error: "No access token is available for this job." });
+    renderResultsPage();
+    expect(await screen.findByText("No access token is available for this job.")).toBeInTheDocument();
+  });
+
   it("exports the validation data", async () => {
     const user = userEvent.setup();
     vi.mocked(exportUserData).mockResolvedValue({ job_id: "job-123", deleted: false });
     mockValidationState();
 
-    render(<ResultsPage params={{ jobId: "job-123" }} />);
+    renderResultsPage();
+    await screen.findByRole("button", { name: "Export My Data" });
     await user.click(screen.getByRole("button", { name: "Export My Data" }));
 
     await waitFor(() => {
@@ -139,7 +159,8 @@ describe("results page", () => {
     vi.mocked(deleteUserData).mockResolvedValue({ deleted: true });
     mockValidationState();
 
-    render(<ResultsPage params={{ jobId: "job-123" }} />);
+    renderResultsPage();
+    await screen.findByRole("button", { name: "Delete My Data" });
     await user.click(screen.getByRole("button", { name: "Delete My Data" }));
 
     await waitFor(() => {

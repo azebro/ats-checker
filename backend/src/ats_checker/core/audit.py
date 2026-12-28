@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from threading import RLock
 from uuid import UUID
 
+from ats_checker.core.errors import JobNotFoundError
 from ats_checker.core.models import AuditEvent
 from ats_checker.core.privacy import RedactionReport
 
@@ -13,6 +16,16 @@ class AuditLogger:
     def __init__(self) -> None:
         self._events: list[AuditEvent] = []
         self._lock = RLock()
+        self._job_exists: Callable[[UUID], bool] | None = None
+
+    def set_job_exists(self, check: Callable[[UUID], bool]) -> None:
+        with self._lock:
+            self._job_exists = check
+
+    @contextmanager
+    def synchronized(self) -> Iterator[None]:
+        with self._lock:
+            yield
 
     def _log(self, event_type: str, job_id: UUID, actor: str, details: str) -> AuditEvent:
         event = AuditEvent(
@@ -22,6 +35,8 @@ class AuditLogger:
             details=details,
         )
         with self._lock:
+            if self._job_exists is not None and not self._job_exists(job_id):
+                raise JobNotFoundError(f"Job {job_id} was not found or has expired")
             self._events.append(event)
         return event
 

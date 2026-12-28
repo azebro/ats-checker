@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-12-28",
+  "records": [
+    {
+      "ecosystem": "npm",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "source_url": "https://registry.npmjs.org/@emnapi%2fruntime/1.11.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-darwin-arm64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-darwin-arm64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-darwin-x64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-darwin-x64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64/1.3.5",
+      "declarations": {
+        "license": "LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-arm",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-linux-arm/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-arm64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-linux-arm64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-ppc64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-linux-ppc64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-riscv64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-linux-riscv64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-s390x",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-linux-s390x/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-wasm32/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-win32-arm64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0 AND LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-win32-ia32/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0 AND LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "source_url": "https://registry.npmjs.org/@img%2fsharp-win32-x64/0.35.6",
+      "declarations": {
+        "license": "Apache-2.0 AND LGPL-3.0-or-later"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-darwin-arm64",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-darwin-arm64/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-darwin-x64",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-darwin-x64/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-freebsd-wasm",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-freebsd-wasm/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-linux-arm64-gnu",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-linux-arm64-gnu/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-linux-arm64-musl",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-linux-arm64-musl/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-linux-riscv64-gnu",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-linux-riscv64-gnu/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-webcontainers-wasm",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-webcontainers-wasm/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-win32-arm64-msvc",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-win32-arm64-msvc/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/safe-image-optimization-win32-x64-msvc",
+      "version": "0.0.5",
+      "source_url": "https://registry.npmjs.org/@next%2fsafe-image-optimization-win32-x64-msvc/0.0.5",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-darwin-arm64",
+      "version": "16.5.3",
+      "source_url": "https://registry.npmjs.org/@next%2fswc-darwin-arm64/16.5.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-darwin-x64",
+      "version": "16.5.3",
+      "source_url": "https://registry.npmjs.org/@next%2fswc-darwin-x64/16.5.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-linux-arm64-gnu",
+      "version": "16.5.3",
+      "source_url": "https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu/16.5.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-linux-arm64-musl",
+      "version": "16.5.3",
+      "source_url": "https://registry.npmjs.org/@next%2fswc-linux-arm64-musl/16.5.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-win32-arm64-msvc",
+      "version": "16.5.3",
+      "source_url": "https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc/16.5.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.5.3",
+      "source_url": "https://registry.npmjs.org/@next%2fswc-win32-x64-msvc/16.5.3",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-android-arm-eabi",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-android-arm-eabi/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-android-arm64",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-android-arm64/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-darwin-arm64",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-darwin-arm64/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-darwin-x64",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-darwin-x64/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-freebsd-x64",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-freebsd-x64/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-arm-gnueabihf",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-arm-gnueabihf/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-arm-musleabihf",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-arm-musleabihf/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-arm64-gnu",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-arm64-gnu/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-arm64-musl",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-arm64-musl/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-loong64-gnu",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-loong64-gnu/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-loong64-musl",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-loong64-musl/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-ppc64-gnu",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-ppc64-gnu/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-riscv64-gnu",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-riscv64-gnu/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-riscv64-musl",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-riscv64-musl/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-linux-s390x-gnu",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-linux-s390x-gnu/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-openharmony-arm64",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-openharmony-arm64/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-win32-arm64-msvc",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-win32-arm64-msvc/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-win32-ia32-msvc",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-win32-ia32-msvc/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unrs/resolver-binding-win32-x64-msvc",
+      "version": "1.13.0",
+      "source_url": "https://registry.npmjs.org/@unrs%2fresolver-binding-win32-x64-msvc/1.13.0",
+      "declarations": {
+        "license": "MIT"
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "cfgv",
+      "version": "3.5.0",
+      "source_url": "https://pypi.org/pypi/cfgv/3.5.0/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "colorama",
+      "version": "0.4.6",
+      "source_url": "https://pypi.org/pypi/colorama/0.4.6/json",
+      "declarations": {
+        "license": "",
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "distlib",
+      "version": "0.4.0",
+      "source_url": "https://pypi.org/pypi/distlib/0.4.0/json",
+      "declarations": {
+        "license": "PSF-2.0",
+        "license_classifiers": [
+          "License :: OSI Approved :: Python Software Foundation License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "einops",
+      "version": "0.8.2",
+      "source_url": "https://pypi.org/pypi/einops/0.8.2/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "identify",
+      "version": "2.6.18",
+      "source_url": "https://pypi.org/pypi/identify/2.6.18/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "nodeenv",
+      "version": "1.10.0",
+      "source_url": "https://pypi.org/pypi/nodeenv/1.10.0/json",
+      "declarations": {
+        "license": "BSD",
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "ocrmac",
+      "version": "1.0.1",
+      "source_url": "https://pypi.org/pypi/ocrmac/1.0.1/json",
+      "declarations": {
+        "license": "MIT license",
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "opencv-python-headless",
+      "version": "4.11.0.86",
+      "source_url": "https://pypi.org/pypi/opencv-python-headless/4.11.0.86/json",
+      "declarations": {
+        "license": "Apache 2.0",
+        "license_classifiers": [
+          "License :: OSI Approved :: Apache Software License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "platformdirs",
+      "version": "4.9.6",
+      "source_url": "https://pypi.org/pypi/platformdirs/4.9.6/json",
+      "declarations": {
+        "license": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pre-commit",
+      "version": "4.5.1",
+      "source_url": "https://pypi.org/pypi/pre-commit/4.5.1/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pyobjc-core",
+      "version": "12.1",
+      "source_url": "https://pypi.org/pypi/pyobjc-core/12.1/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pyobjc-framework-cocoa",
+      "version": "12.1",
+      "source_url": "https://pypi.org/pypi/pyobjc-framework-cocoa/12.1/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pyobjc-framework-coreml",
+      "version": "12.1",
+      "source_url": "https://pypi.org/pypi/pyobjc-framework-coreml/12.1/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pyobjc-framework-quartz",
+      "version": "12.1",
+      "source_url": "https://pypi.org/pypi/pyobjc-framework-quartz/12.1/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pyobjc-framework-vision",
+      "version": "12.1",
+      "source_url": "https://pypi.org/pypi/pyobjc-framework-vision/12.1/json",
+      "declarations": {
+        "license": "MIT",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "python-discovery",
+      "version": "1.2.2",
+      "source_url": "https://pypi.org/pypi/python-discovery/1.2.2/json",
+      "declarations": {
+        "license": "Permission is hereby granted, free of charge, to any person obtaining a\n        copy of this software and associated documentation files (the\n        \"Software\"), to deal in the Software without restriction, including\n        without limitation the rights to use, copy, modify, merge, publish,\n        distribute, sublicense, and/or sell copies of the Software, and to\n        permit persons to whom the Software is furnished to do so, subject to\n        the following conditions:\n        \n        The above copyright notice and this permission notice shall be included\n        in all copies or substantial portions of the Software.\n        \n        THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS\n        OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\n        IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\n        CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\n        TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\n        SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "pywin32",
+      "version": "311",
+      "source_url": "https://pypi.org/pypi/pywin32/311/json",
+      "declarations": {
+        "license": "PSF",
+        "license_classifiers": [
+          "License :: OSI Approved :: Python Software Foundation License"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "surya-ocr",
+      "version": "0.17.1",
+      "source_url": "https://pypi.org/pypi/surya-ocr/0.17.1/json",
+      "declarations": {
+        "license": "GPL-3.0-or-later",
+        "license_classifiers": [
+          "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
+        ]
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "torch",
+      "version": "2.11.0",
+      "source_url": "https://pypi.org/pypi/torch/2.11.0/json",
+      "declarations": {
+        "license": "BSD-3-Clause",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "torchvision",
+      "version": "0.26.0",
+      "source_url": "https://pypi.org/pypi/torchvision/0.26.0/json",
+      "declarations": {
+        "license": "BSD",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "tzdata",
+      "version": "2026.1",
+      "source_url": "https://pypi.org/pypi/tzdata/2026.1/json",
+      "declarations": {
+        "license": "Apache-2.0",
+        "license_classifiers": []
+      }
+    },
+    {
+      "ecosystem": "python",
+      "name": "virtualenv",
+      "version": "21.2.1",
+      "source_url": "https://pypi.org/pypi/virtualenv/21.2.1/json",
+      "declarations": {
+        "license": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ]
+      }
+    }
+  ]
+}
