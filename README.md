@@ -70,6 +70,15 @@ See [backend](backend/README.md) and [frontend](frontend/README.md) for configur
 
 ## Repository and design
 
+The [documentation site](https://azebro.github.io/ats-checker/) includes setup,
+API usage, deployment, design research and historical plans. To build it locally:
+
+```bash
+python -m pip install -r docs-requirements.txt
+python scripts/prepare_docs.py
+mkdocs serve
+```
+
 - `backend/`: Python/FastAPI API, pipeline, CLI and worker.
 - `frontend/`: Next.js interface and API proxy.
 - `infra/`: Azure infrastructure and deployment scripts; see [infra README](infra/README.md).

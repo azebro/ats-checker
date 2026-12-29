@@ -18,11 +18,11 @@
 1. [Prerequisites](#1-prerequisites)
 2. [Local Development (No Azure Required)](#2-local-development-no-azure-required)
 3. [Local Development with Azure Simulators](#3-local-development-with-azure-simulators)
-4. [Azure Deployment — Dev Environment](#4-azure-deployment--dev-environment)
-5. [Azure Deployment — Test & Prod](#5-azure-deployment--test--prod)
+4. [Azure Deployment for Dev Environment](#4-azure-deployment-for-dev-environment)
+5. [Azure Deployment for Test and Prod](#5-azure-deployment-for-test-and-prod)
 6. [GitHub Actions CI/CD Setup](#6-github-actions-cicd-setup)
 7. [Configuration Reference](#7-configuration-reference)
-8. [Verification & Troubleshooting](#8-verification--troubleshooting)
+8. [Verification and Troubleshooting](#8-verification-and-troubleshooting)
 
 ---
 
@@ -80,11 +80,11 @@ uv run uvicorn ats_checker.api.app:app --reload --host 0.0.0.0 --port 8000
 ```bash
 # In another terminal:
 curl http://localhost:8000/api/v1/health
-# → {"status":"healthy","version":"0.1.0"}
+# → {"status":"healthy","version":"1.0.0"}
 
-# Upload a test CV (use a real PDF or DOCX)
+# Upload a synthetic PDF or DOCX
 curl -X POST http://localhost:8000/api/v1/cv/validate \
-  -F "file=@tests/fixtures/cvs/uk_standard_01.txt;filename=cv.docx"
+  -F "file=@candidate.docx"
 ```
 
 ### Run Tests
@@ -215,7 +215,7 @@ sqlcmd -S localhost,1433 -U sa -P "$MSSQL_SA_PASSWORD" -d master \
 
 ---
 
-## 4. Azure Deployment — Dev Environment
+## 4. Azure Deployment for Dev Environment
 
 ### Deploy Script (Recommended)
 
@@ -501,7 +501,7 @@ curl -X POST ${API_URL}/api/v1/cv/validate \
 
 ---
 
-## 5. Azure Deployment — Test & Prod
+## 5. Azure Deployment for Test and Prod
 
 ### Test Environment
 
@@ -699,7 +699,7 @@ All configuration is via environment variables. No `.env` file needed in Azure (
 
 ---
 
-## 8. Verification & Troubleshooting
+## 8. Verification and Troubleshooting
 
 ### Health Checks
 

@@ -1,0 +1,56 @@
+site_name: ATS CV Validator
+site_description: User, developer and deployment documentation for ATS CV Validator
+site_url: https://azebro.github.io/ats-checker/
+repo_url: https://github.com/azebro/ats-checker
+repo_name: azebro/ats-checker
+docs_dir: .docs-build/source
+site_dir: .docs-build/site
+theme:
+  name: mkdocs
+  navigation_depth: 3
+nav:
+  - Home: index.md
+  - Getting started:
+      - Using the API: guide/api.md
+      - Backend and CLI: backend/README.md
+      - Frontend: frontend/README.md
+      - Infrastructure: infra/README.md
+      - Deployment: docs/deployment-guide.md
+      - Development workflow: docs/dev-workflow.md
+  - Project:
+      - Contributing: CONTRIBUTING.md
+      - Security: SECURITY.md
+      - Third-party notices: THIRD_PARTY_NOTICES.md
+      - ESCO provenance: backend/src/ats_checker/taxonomy/ESCO_PROVENANCE.md
+      - SOC provenance: backend/src/ats_checker/taxonomy/SOC_2020_PROVENANCE.md
+  - Design and research:
+      - Reading the design documents: guide/design.md
+      - Architecture: docs/architecture.md
+      - Approach: docs/approach.md
+      - Scoring and ATS process: docs/ats_process.md
+      - ATS technical research: docs/ats-technical-research.md
+      - UK and EU research: docs/uk-eu-research.md
+      - Build analysis: docs/build-analysis.md
+      - Open-source tools research: docs/opensource-tools-research.md
+  - Historical plans:
+      - Progress: plans/progress.md
+      - Overview: plans/00-overview.md
+      - Foundation: plans/phase-0-foundation.md
+      - MVP: plans/phase-1-mvp.md
+      - Semantic matching: plans/phase-2-semantic.md
+      - EU expansion: plans/phase-3-eu-expansion.md
+      - Advanced features: plans/phase-4-advanced.md
+      - Production readiness: plans/phase-5-production-readiness.md
+      - Hardening: plans/phase-6-hardening.md
+      - Deployment streamlining: plans/phase-7-deployment-streamlining.md
+      - Telemetry: plans/phase-8-telemetry-observability.md
+      - Testing strategy: plans/testing-strategy.md
+      - Deferred work: plans/deferred.md
+      - Future features: plans/future-features.md
+plugins:
+  - search
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
