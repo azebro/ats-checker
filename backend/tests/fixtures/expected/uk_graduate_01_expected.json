@@ -1,10 +1,10 @@
 {
   "contact": {
     "name": "Sophie Patel",
-    "email": "sophie.patel@example.co.uk",
+    "email": "candidate@example.invalid",
     "phone": "+44 7700 900789",
     "location": "Nottingham",
-    "linkedin": "https://linkedin.com/in/sophie-patel-data",
+    "linkedin": null,
     "github": null
   },
   "summary": "Recent data science graduate with strong analytical skills, practical project experience, and part-time customer-facing work.",

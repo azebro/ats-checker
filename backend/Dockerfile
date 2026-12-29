@@ -7,7 +7,7 @@ ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1
 
 # Install dependencies first (cached when uv.lock unchanged)
-COPY pyproject.toml uv.lock README.md ./
+COPY pyproject.toml uv.lock README.md LICENSE ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 # Copy source and finalise install (only rebuilds on source changes)
@@ -29,13 +29,15 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 RUN groupadd --gid 1000 appuser && \
-    useradd --uid 1000 --gid 1000 --no-create-home appuser
+    useradd --uid 1000 --gid 1000 --create-home appuser
 
 WORKDIR /app
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
 COPY --from=builder --chown=appuser:appuser /app /app
+COPY --chown=appuser:appuser alembic.ini ./
+COPY --chown=appuser:appuser migrations ./migrations
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 
 RUN chmod 755 /usr/local/bin/entrypoint.sh

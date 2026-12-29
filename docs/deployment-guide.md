@@ -1,7 +1,15 @@
 # ATS CV Validator — Deployment Guide
 
 > **Scope:** MVP (Phase 0 + Phase 1)
-> **Auth model:** Azure Managed Identity throughout — zero passwords, keys, or connection strings
+> **Azure resource auth:** Managed Identity where configured. API job access uses
+> per-job bearer tokens, not Azure Managed Identity.
+>
+> **Before SQL-backed deployment:** Run `uv run alembic upgrade head` from
+> `backend/` with the target SQL connection settings and migration permissions.
+> Jobs created before per-job tokens cannot be accessed through the API. This
+> guide contains historical deployment examples; review the current
+> [privacy and hosting limitations](../README.md#current-limitations-and-privacy)
+> and verify each deployment before use with sensitive data.
 
 ---
 
@@ -753,7 +761,7 @@ Expected response:
 | `ECONNREFUSED ::1:8000` in frontend logs | Frontend proxy hitting localhost instead of backend URL | Set `API_URL` env var on the frontend container to the backend FQDN |
 | `--registry-identity must be an identity resource ID` | Git Bash POSIX path conversion mangles Azure resource IDs starting with `/` | Prefix the `az` command with `MSYS_NO_PATHCONV=1` |
 | `deploy.sh: $'\r': command not found` | Script has Windows CRLF line endings | Convert to LF: `sed -i 's/\r$//' deploy.sh` |
-| `next.config.ts` build error | Next.js 14.2 does not support TypeScript config files | Rename to `next.config.mjs` with plain JS syntax |
+| Next.js configuration build error | Configuration is invalid for the installed Next.js version | Check `frontend/next.config.mjs` against the installed Next.js documentation |
 | Old frontend revision serving traffic | Multiple active revisions with round-robin routing | Deactivate old revisions: `az containerapp revision deactivate --revision <name>` |
 
 ### Viewing Logs

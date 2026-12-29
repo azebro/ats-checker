@@ -6,6 +6,32 @@ from pathlib import Path
 
 import pytest
 
+from ats_checker.taxonomy.esco_index import ESCOIndex, ESCOSkill
+
+
+@pytest.fixture(scope="session")
+def synthetic_esco_index() -> ESCOIndex:
+    def skill(name: str, slug: str, alternatives: list[str], category: str = "IT") -> ESCOSkill:
+        return ESCOSkill(
+            uri=f"http://data.europa.eu/esco/skill/{slug}",
+            preferred_label=name,
+            alt_labels=alternatives,
+            category=category,
+        )
+
+    return ESCOIndex(
+        [
+            skill("Python", "python", ["Python programming", "Python 3"]),
+            skill("JavaScript", "javascript", ["JS", "ECMAScript"]),
+            skill("Kubernetes", "kubernetes", ["K8s", "container orchestration"]),
+            skill("Docker", "docker", ["Docker containers", "containerisation"]),
+            skill("SQL", "sql", ["Structured Query Language"]),
+            skill("Agile methodology", "agile", ["Scrum"]),
+            skill("project management", "project-management", ["project planning"], "Business"),
+            skill("data analytics", "data-analytics", ["data analysis"], "Business"),
+        ]
+    )
+
 
 def _resolve_fixture_path(root: Path, name: str) -> Path:
     candidate = root / name

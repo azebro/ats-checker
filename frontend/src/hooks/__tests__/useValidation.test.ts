@@ -1,9 +1,10 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useValidation } from "@/hooks/useValidation";
+import { saveJobToken } from "@/lib/jobTokens";
 import { createJobResponse } from "@/test-fixtures";
 
 const server = setupServer();
@@ -11,6 +12,11 @@ const BACKOFF_DELAYS = [800, 1200, 1800, 2600, 4000, 6000, 9000];
 
 beforeAll(() => {
   server.listen({ onUnhandledRequest: "error" });
+});
+
+beforeEach(() => {
+  sessionStorage.clear();
+  saveJobToken("job-123", "test-token");
 });
 
 afterEach(() => {
@@ -38,12 +44,14 @@ describe("useValidation", () => {
       http.post(/\/api\/v1\/cv\/validate$/, () =>
         HttpResponse.json({
           job_id: "job-123",
-          status: "queued"
+          status: "queued",
+          access_token: "new-token"
         })
       ),
-      http.get(/\/api\/v1\/jobs\/job-123$/, () =>
-        HttpResponse.json(createJobResponse({ status: "completed" }))
-      )
+      http.get(/\/api\/v1\/jobs\/job-123$/, ({ request }) => {
+        expect(request.headers.get("Authorization")).toBe("Bearer new-token");
+        return HttpResponse.json(createJobResponse({ status: "completed" }));
+      })
     );
 
     const { result } = renderHook(() => useValidation());
@@ -61,6 +69,24 @@ describe("useValidation", () => {
     expect(result.current.jobId).toBe("job-123");
     expect(result.current.job?.status).toBe("completed");
     expect(result.current.error).toBeNull();
+  });
+
+  it("reports a missing token instead of polling", async () => {
+    sessionStorage.clear();
+    const { result } = renderHook(() => useValidation("job-123"));
+    await waitFor(() => expect(result.current.state).toBe("failed"));
+    expect(result.current.error).toMatch(/No access token/);
+  });
+
+  it("reports storage failure after upload without starting polling", async () => {
+    server.use(http.post(/\/api\/v1\/cv\/validate$/, () =>
+      HttpResponse.json({ job_id: "job-new", status: "queued", access_token: "secret" })
+    ));
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+    const { result } = renderHook(() => useValidation());
+    await expect(result.current.upload(new File(["cv"], "resume.pdf"))).rejects.toThrow(/could not be saved/);
+    await waitFor(() => expect(result.current.state).toBe("failed"));
+    expect(result.current.jobId).toBeNull();
   });
 
   it("surfaces upload failures", async () => {

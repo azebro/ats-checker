@@ -1,71 +1,41 @@
 # ATS Checker — Frontend
 
-Next.js 14 frontend for the ATS CV Validator. Upload a CV (optionally with a JD), pick a market profile, and get a scored report with gap analysis and recommendations.
+Next.js 16 / React 19 interface for CV upload and report viewing. Read the [root README](../README.md#current-limitations-and-privacy) before using personal data or hosting the application.
 
-See the [top-level README](../README.md) for the full project overview.
+## Development
 
-## Stack
-
-- **Next.js 14** (App Router, standalone output)
-- **React 18** · **TypeScript 5**
-- **Tailwind CSS 3**
-- **Vitest** + **React Testing Library** + **MSW** for tests
-- **ESLint** (`next lint`) + `tsc --noEmit` for type safety
-
-## Scripts
+Use Node.js 22.13+ on the 22.x line (as in CI), or Node.js 24+, and npm. Run from `frontend/` with a backend available:
 
 ```bash
-npm install
-npm run dev          # Dev server on http://localhost:3000
-npm run build        # Production build (standalone)
-npm run start        # Run the production build
-npm test             # Vitest (52 tests across 10 files)
-npm run test:watch
-npm run test:coverage
-npm run typecheck    # tsc --noEmit
-npm run lint         # next lint
+npm ci
+npm run dev          # http://localhost:3000
+npm test             # Vitest
+npm run typecheck
+npm run lint
+npm run build
+npm run start        # starts a production build
 ```
 
-## Environment
+Next.js supports ESLint 10, but some bundled lint plugins have not updated their peer dependency ranges, so npm may emit peer warnings.
 
-| Variable | Purpose | Default |
-|----------|---------|---------|
-| `NEXT_PUBLIC_API_URL` | Backend API base URL used by the `/api/[...path]` proxy | `http://localhost:8000` |
-
-Create `frontend/.env.local` to override:
+The Next.js server proxies `/api/*` to the backend using **`API_URL`**, defaulting to `http://localhost:8000`. Set it in `.env.local` when the backend is elsewhere:
 
 ```bash
-echo "NEXT_PUBLIC_API_URL=https://<your-api>.azurecontainerapps.io" > .env.local
-npm run dev
+API_URL=http://localhost:8000
 ```
 
-## Project layout
+This URL is resolved from the Next.js server, not the browser. The proxy does not read `NEXT_PUBLIC_API_URL`. The proxy times out after 30 seconds; long synchronous validations may fail at the proxy even if processing continues on the backend. Do not expose the app publicly without protecting the backend and reviewing the privacy limitations.
 
-```
-src/
-├── app/                 Next.js App Router pages + API proxy route
-│   ├── page.tsx         Upload page
-│   ├── results/         Results page (score, gaps, recommendations)
-│   └── api/[...path]/   Catch-all proxy to FastAPI backend
-├── components/          UI components (ScoreGauge, GapAnalysis, UploadForm, …)
-│   └── __tests__/       Component tests
-├── hooks/               Custom hooks (e.g. useValidation with exponential backoff polling)
-├── lib/                 API client, formatters, shared utilities
-├── test-fixtures.ts     Shared test data
-└── test-setup.ts        Vitest + Testing Library global setup
-```
+Docker builds exclude `.env` files; provide `API_URL` to the running container
+through its environment instead.
 
-## Key features
+## Layout
 
-- Drag-and-drop CV upload (PDF / DOCX)
-- Market profile selector (UK, DACH, France, Europass, generic EU — flag emojis)
-- Optional JD input for full-score mode
-- `ScoreGauge`, `DimensionBreakdown`, `BinaryChecks`, `GapAnalysis`, `Recommendations` components
-- GDPR data export and deletion controls
-- Exponential-backoff polling (800 ms → 9 s) for async job status
-- Error boundaries and loading skeletons
-- Responsive, mobile-first design
+- `src/app/page.tsx`: upload page; `src/app/results/[jobId]/page.tsx`: results.
+- `src/app/api/[...path]/route.ts`: server-side API proxy.
+- `src/components/`, `src/hooks/`, `src/lib/`: UI, validation state and API client.
+- `src/**/__tests__/`: component, hook, API client and page tests.
 
-## Docker
+The UI supports PDF/DOCX uploads, market profiles, optional JD input and data export/deletion controls. The latter do not guarantee deletion from all logs, caches, backups or external providers. See the [backend README](../backend/README.md) for API details.
 
-The Dockerfile produces a slim standalone image (see `Dockerfile` and `next.config.mjs`). For local full-stack hot reload use `docker-compose.dev.yml` in the repo root.
+Each validation requires a backend that returns an anonymous, per-job access token. The frontend keeps it in the current tab's `sessionStorage` and sends it in the Authorization header for job status, export and deletion requests. A result link alone does not grant access: use the same browser session, and expect access to be lost when session storage is cleared or the tab is closed. Storage may be copied when a tab is duplicated; do not rely on tab isolation as a security boundary. Browser scripts on the same origin can read these tokens, so protect the app against XSS and use HTTPS. If storage is unavailable or the token is missing, the UI reports an error; if saving fails after upload, the job may already exist but cannot be accessed from the UI.

@@ -1,109 +1,76 @@
 # ATS Checker — Backend
 
-FastAPI backend for the ATS CV Validator. Implements the full 5-stage pipeline (triage → layout → entity extraction → JD matching → scoring), ATS profile simulation, cover letter validation, a CLI, and GDPR endpoints.
+Python/FastAPI API, CLI and five-stage CV pipeline. Start with the [repository README](../README.md), especially its privacy, hosted-use and crosswalk limitations.
 
-See the [top-level README](../README.md) for the project overview.
+## Setup and commands
 
-## Stack
-
-- **Python 3.13** · **uv** package manager
-- **FastAPI** · **Pydantic v2** · **SQLAlchemy 2** · **Alembic**
-- **Docling**, **PyMuPDF4LLM**, **Surya** (OCR) for document ingestion
-- **OpenAI / Azure AI Foundry** for LLM-based entity extraction (with deterministic fallback)
-- **sentence-transformers** + **rapidfuzz** for semantic / fuzzy matching
-- **pytest** (404 unit tests) · **Ruff** · **mypy --strict**
-- **OpenTelemetry** + Azure Monitor
-
-## Quick start
+Requires Python 3.13+ and [uv](https://docs.astral.sh/uv/). Run from `backend/`:
 
 ```bash
 uv sync --dev
-uv run uvicorn ats_checker.api.app:app --reload
-# http://localhost:8000/docs
-```
-
-## Make targets
-
-| Target | Action |
-|--------|--------|
-| `make setup` | `uv sync --dev` |
-| `make dev` | Run FastAPI locally with `--reload` |
-| `make test` / `make test-unit` | Unit tests (excludes `integration` marker) |
-| `make test-integration` | Integration tests (requires Azure services) |
-| `make lint` | `ruff check` + `ruff format --check` |
-| `make format` | `ruff check --fix` + `ruff format` |
-| `make typecheck` | `mypy src` (strict) |
-| `make build` | Build the Python package |
-| `make coverage` | Tests with coverage report |
-
-## CLI
-
-```bash
+uv run uvicorn ats_checker.api.app:app --reload  # http://localhost:8000/docs
 uv run ats-checker validate path/to/cv.pdf --jd path/to/jd.txt --format table
 uv run ats-checker list-profiles
 uv run ats-checker list-ats
 uv run ats-checker show-config
-
-# API entry point
-uv run ats-checker-api
 ```
 
-Output formats: `json`, `table`, `markdown`.
+The CLI also supports JSON and Markdown output. `uv run ats-checker-api` starts the API. See `uv run ats-checker --help` and `uv run ats-checker validate --help` for options. PDF/DOCX CV uploads are limited to 5 MB; JD text is limited to 50,000 characters.
 
-## Project layout
+Validation and simulation responses return an `access_token` once. Send it as
+`Authorization: Bearer <access_token>` for job status, deletion, export and
+retention endpoints; treat it as a secret. Lost tokens cannot be recovered.
+If processing fails before a token is returned, the API attempts to delete the
+job and its local audit events; cleanup failures are logged and retried by
+normal retention cleanup.
+For SQL-backed deployments, run `uv run alembic upgrade head` with the SQL
+connection settings and appropriate migration permissions before starting the
+API. The container also includes the migration files. Existing jobs without
+tokens become inaccessible through the API and are removed by normal
+retention cleanup.
 
+New SQL Server migration version tables use `VARCHAR(64)` because the original
+revision ID exceeds Alembic's default `VARCHAR(32)`. Existing version tables
+are not altered automatically; have a database administrator verify that
+`alembic_version.version_num` is wide enough before applying migrations.
+SQL Server and Azure SQL execution of these migrations remains unverified.
+
+```bash
+uv run pytest tests/unit/ -q
+uv run pytest tests/bakeoff/
+uv run ruff check src/
+uv run mypy src/
 ```
-src/ats_checker/
-├── api/              FastAPI app, routers, dependencies
-├── cli/              Click CLI (validate, list-profiles, list-ats, show-config)
-├── pipeline/         5-stage orchestrator + stage contracts
-├── ingestion/        Stage 1 — file triage, format detection, safety checks
-├── layout/           Stage 2 — section detection, column/table/header analysis
-├── extraction/       Stage 3 — entity extraction (LLM + deterministic fallback)
-├── matching/         Stage 4 — KeywordMatcher, FuzzyMatcher, SemanticMatcher, CombinedMatcher
-├── scoring/          Stage 5 — weighted composite scoring + recommendations
-├── ats_profiles/     ATSSimulator + vendor registry (Workday, iCIMS, Taleo, …)
-├── cover_letter/     CoverLetterValidator (30 pts)
-├── market_profiles/  UK, DACH, France, Europass, generic EU
-├── taxonomy/         ESCO / UK SOC skill & occupation normalization
-├── storage/          Azure Blob + SQL persistence (JobManager)
-├── privacy/          Redaction + audit logging (GDPR)
-├── telemetry/        OpenTelemetry + structured logging
-└── config/           Settings (pydantic-settings) + Key Vault loader
-```
 
-## Key environment variables
+`make test-integration` selects tests marked `integration`; check their individual requirements before running. `make lint` includes Ruff formatting checks; `make build` builds a Docker image, not a Python package. Surya OCR is an optional dependency (`gpu` extra); availability and runtime requirements vary.
 
-Configured via `pydantic-settings`; secrets normally resolved from Azure Key Vault via Managed Identity.
+## Configuration
+
+Settings are defined in [`src/ats_checker/core/config.py`](src/ats_checker/core/config.py), with `.env` read from the working directory. Examples below are environment variable names, not a guarantee that every provisioned service is used by every execution path.
 
 | Variable | Purpose |
 |----------|---------|
-| `AZURE_OPENAI_ENDPOINT` | Enables LLM-based entity extraction (falls back to deterministic if unset) |
-| `AZURE_OPENAI_DEPLOYMENT` | Model deployment name (e.g. `gpt-4o`) |
-| `AZURE_KEY_VAULT_URI` | Key Vault for secrets |
-| `AZURE_STORAGE_ACCOUNT` | Blob storage for uploads (24h TTL) |
-| `AZURE_SERVICEBUS_NAMESPACE` | Async job queue |
-| `SQL_CONNECTION_STRING` / `AZURE_SQL_*` | Job persistence |
-| `APPLICATIONINSIGHTS_CONNECTION_STRING` | Telemetry |
+| `ENVIRONMENT`, `API_HOST`, `API_PORT`, `LOG_LEVEL` | API runtime settings |
+| `ALLOWED_ORIGINS` | JSON array of CORS origins outside development; development allows all origins |
+| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT` | Azure OpenAI endpoint and deployment; cloud calls use Azure credentials and extraction can fall back to deterministic processing |
+| `AZURE_OPENAI_API_VERSION` | Azure OpenAI API version used by the extractor |
+| `SQL_SERVER_FQDN`, `SQL_DATABASE_NAME` | Azure SQL job manager; absent or failed SQL connection falls back to in-memory jobs |
+| `STORAGE_ACCOUNT_NAME`, `BLOB_CONTAINER_NAME` | Storage resource settings |
+| `SERVICE_BUS_CONNECTION_STRING`, `SERVICE_BUS_NAMESPACE`, `SERVICE_BUS_QUEUE` | Service Bus settings; the worker listener requires the connection string |
+| `KEY_VAULT_URL`, `AI_SEARCH_ENDPOINT` | Azure resource settings |
+| `APP_INSIGHTS_CONNECTION_STRING` | Enables Azure Monitor configuration when initialisation succeeds |
+| `TAXONOMY_DATA_DIR` | Optional directory of taxonomy CSVs; unset uses bundled ESCO and SOC snapshots and the experimental crosswalk |
 
-See `src/ats_checker/config/settings.py` for the authoritative list.
+The validation endpoint executes the pipeline in the API request, not via the worker. The worker currently receives/completes messages but does not process CVs. Do not assume a distributed queue or durable processing. Job records, associated artifact records and in-process audit events are eligible for deletion 24 hours after creation; the API cleans up at startup and approximately every minute while running, retrying failures. Other API processes clean up their own audit events on their next pass. This does not delete blobs, custom caches, backups, logs or provider data, and no cleanup runs while the API is stopped. Deletion does not cancel in-flight processing. The default LLM extractor does not cache responses; applications that inject a cache must manage its deletion separately. Deletion/export coverage and hosted-use safeguards need further work before hosting sensitive data. Cloud CV redaction is pattern-based and JD text may be sent to the provider without that redaction.
 
-## Testing
+## Source layout
 
-```bash
-uv run pytest tests/unit/ -q                # 404 unit tests
-uv run pytest tests/bakeoff/                # Section-detection / parse-rate bake-offs
-uv run pytest -m integration                # Needs live Azure services
-```
+- `src/ats_checker/api/`: FastAPI app and middleware.
+- `src/ats_checker/pipeline/`: orchestrator, stages and in-memory jobs.
+- `src/ats_checker/parsers/`, `extractors/`, `llm/`, `matchers/`, `scoring/`: processing components.
+- `src/ats_checker/core/`: settings, models, privacy, audit and data management.
+- `src/ats_checker/persistence/`: SQL job manager and tables.
+- `src/ats_checker/taxonomy/`: ESCO/UK SOC lookup and experimental crosswalk; see the [root limitations](../README.md#current-limitations-and-privacy).
+- `src/ats_checker/cli.py`, `worker.py`: CLI and worker entry points.
 
-Coverage target: 85%. See [`../plans/testing-strategy.md`](../plans/testing-strategy.md).
-
-## Docker
-
-```bash
-docker build -t ats-checker-api .
-docker run -p 8000:8000 ats-checker-api
-```
-
-A multi-stage build produces a slim runtime image. For full-stack local hot reload use `docker-compose.dev.yml` in the repo root.
-
+`docker build -t ats-checker-api .` builds the backend image from this directory. Deployment settings and external services must be configured separately.

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import hashlib
+import hmac
+from datetime import datetime, timedelta
 from pathlib import Path
 from threading import RLock
 from uuid import UUID, uuid4
@@ -23,6 +26,12 @@ _TERMINAL_STATUSES = {
     JobStatus.DELETED,
     JobStatus.DEAD_LETTERED,
 }
+JOB_RETENTION = timedelta(hours=24)
+
+
+def _access_token_matches(token: str, expected_hash: str) -> bool:
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    return hmac.compare_digest(expected_hash, token_hash)
 
 
 class JobManager:
@@ -31,6 +40,7 @@ class JobManager:
     def __init__(self) -> None:
         self._jobs: dict[UUID, ValidationJob] = {}
         self._artifacts: dict[UUID, list[str]] = {}
+        self._access_tokens: dict[UUID, str] = {}
         self._lock = RLock()
 
     @staticmethod
@@ -74,6 +84,7 @@ class JobManager:
         blob_uri: str | None = None,
         market_profile: MarketProfile | None = None,
         idempotency_key: UUID | None = None,
+        access_token_hash: str | None = None,
     ) -> ValidationJob:
         job_id = idempotency_key or uuid4()
         if file_input is not None:
@@ -96,7 +107,23 @@ class JobManager:
             )
             self._jobs[job_id] = job
             self._artifacts[job_id] = []
+            if access_token_hash is not None:
+                self._access_tokens[job_id] = access_token_hash
             return job.model_copy(deep=True)
+
+    def check_job_access(self, job_id: UUID | str, token: str) -> bool:
+        normalized_id = self._normalise_job_id(job_id)
+        if normalized_id is None:
+            return False
+        with self._lock:
+            job = self._jobs.get(normalized_id)
+            expected = self._access_tokens.get(normalized_id)
+            return (
+                job is not None
+                and job.created_at + JOB_RETENTION > utc_now()
+                and expected is not None
+                and _access_token_matches(token, expected)
+            )
 
     def get_job(self, job_id: UUID | str) -> ValidationJob | None:
         with self._lock:
@@ -128,6 +155,8 @@ class JobManager:
                 raise JobNotFoundError(f"Job {job_id} was not found")
 
             job = self._require_job(normalized_id).model_copy(deep=True)
+            if job.created_at + JOB_RETENTION <= utc_now():
+                raise JobNotFoundError(f"Job {job_id} has expired")
             if status is not None:
                 job.status = status
 
@@ -176,7 +205,19 @@ class JobManager:
                 return False
             self._jobs.pop(normalized_id, None)
             self._artifacts.pop(normalized_id, None)
+            self._access_tokens.pop(normalized_id, None)
             return True
+
+    def expired_job_ids(self, cutoff: datetime) -> list[UUID]:
+        with self._lock:
+            return [job.job_id for job in self._jobs.values() if job.created_at <= cutoff]
+
+    def delete_expired_job(self, job_id: UUID, cutoff: datetime) -> bool:
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None or job.created_at > cutoff:
+                return False
+            return self.delete_job(job_id)
 
     def list_jobs(self) -> list[ValidationJob]:
         with self._lock:

@@ -19,6 +19,7 @@ validation_jobs = Table(
     "validation_jobs",
     metadata,
     Column("job_id", String(36), primary_key=True),
+    Column("access_token_hash", String(64), nullable=True),
     Column("status", String(20), nullable=False, index=True),
     Column("current_stage", String(20), nullable=True),
     Column("blob_uri", Text, nullable=False),

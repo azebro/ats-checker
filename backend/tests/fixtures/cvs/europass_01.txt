@@ -1,9 +1,9 @@
 Elena Rossi
 Personal Information
-Address: 12 Market Street, Dublin 2, Ireland
-Telephone: +353 87 555 1234
-Email: elena.rossi@example.eu
-LinkedIn: linkedin.com/in/elena-rossi-analytics
+[Synthetic details omitted]
+Telephone: +44 7700 900123
+Email: candidate@example.invalid
+LinkedIn: https://example.invalid/profile
 Nationality: Italian
 
 Profile

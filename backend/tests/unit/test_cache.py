@@ -1,10 +1,43 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
+from pydantic import BaseModel
 
-from ats_checker.core.cache import LLMResponseCache
+from ats_checker.core.cache import LLMResponseCache, default_llm_response_cache
+from ats_checker.llm.azure_foundry import AzureFoundryExtractor
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(("use_cache", "expected_calls"), [(False, 2), (True, 1)])
+def test_llm_cache_requires_explicit_opt_in(
+    monkeypatch: pytest.MonkeyPatch, use_cache: bool, expected_calls: int
+) -> None:
+    class Output(BaseModel):
+        value: str
+
+    response = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content='{"value":"ok"}'))],
+        usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1, total_tokens=2),
+    )
+    create = Mock(return_value=response)
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    cache = LLMResponseCache() if use_cache else None
+    extractor = AzureFoundryExtractor(endpoint="https://example.invalid", cache=cache)
+    monkeypatch.setattr(extractor, "_get_client", lambda: client)
+    before = default_llm_response_cache.stats()["size"]
+
+    first = extractor.extract("synthetic input", Output)
+    second = extractor.extract("synthetic input", Output)
+
+    assert first.validated_output == second.validated_output == Output(value="ok")
+    assert create.call_count == expected_calls
+    assert default_llm_response_cache.stats()["size"] == before
+    if cache is not None:
+        assert cache.stats()["size"] == 1
 
 
 @pytest.mark.unit

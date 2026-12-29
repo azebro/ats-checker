@@ -1,8 +1,8 @@
 Amelia Thompson
 Leeds, West Yorkshire
 +44 7700 900123
-amelia.thompson@example.co.uk
-linkedin.com/in/amelia-thompson-pm
+candidate@example.invalid
+https://example.invalid/profile
 
 Personal Statement
 Organised project coordinator with six years of experience supporting digital

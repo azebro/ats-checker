@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
+import secrets
 import sys
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from pathlib import Path
 from time import perf_counter
 from typing import Any
@@ -98,7 +101,31 @@ if settings.app_insights_connection_string:
 else:
     logger.info("Application Insights not configured (no connection string)")
 
-app = FastAPI(title=settings.app_name, version=API_VERSION)
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    stop = asyncio.Event()
+
+    async def cleanup() -> None:
+        while not stop.is_set():
+            try:
+                await asyncio.to_thread(data_manager.purge_expired)
+            except Exception:
+                logger.exception("Job retention cleanup failed; will retry")
+            try:
+                await asyncio.wait_for(stop.wait(), timeout=60)
+            except TimeoutError:
+                pass
+
+    task = asyncio.create_task(cleanup())
+    try:
+        yield
+    finally:
+        stop.set()
+        await task
+
+
+app = FastAPI(title=settings.app_name, version=API_VERSION, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"] if settings.is_development else settings.allowed_origins,
@@ -118,8 +145,6 @@ def _create_job_manager() -> JobManager:
             mgr = SQLJobManager()
             with mgr._engine.connect() as conn:
                 conn.execute(text("SELECT 1"))
-            logger.info("Using Azure SQL-backed job manager")
-            return mgr
         except Exception:
             logger.error(
                 "DEGRADED: SQL connection to %s/%s FAILED — falling back to "
@@ -130,6 +155,22 @@ def _create_job_manager() -> JobManager:
                 settings.sql_database_name,
                 exc_info=True,
             )
+        else:
+            from sqlalchemy import select
+            from sqlalchemy.exc import SQLAlchemyError
+
+            from ats_checker.persistence.tables import validation_jobs
+
+            try:
+                with mgr._engine.connect() as conn:
+                    conn.execute(select(validation_jobs.c.access_token_hash).limit(0))
+            except SQLAlchemyError as exc:
+                raise RuntimeError(
+                    "Could not verify the SQL job-token schema. Check the connection and run "
+                    "`alembic upgrade head` before starting the API."
+                ) from exc
+            logger.info("Using Azure SQL-backed job manager")
+            return mgr
 
     logger.info("Using in-memory job manager")
     return JobManager()
@@ -140,6 +181,20 @@ audit_logger = AuditLogger()
 data_manager = DataManager(job_manager, audit_logger)
 orchestrator = PipelineOrchestrator(job_manager, audit_logger=audit_logger)
 llm_response_cache = default_llm_response_cache
+
+
+async def _run_new_job[T](job_id: UUID, operation: Callable[[], T]) -> T:
+    try:
+        return await asyncio.to_thread(operation)
+    except Exception:
+        try:
+            await asyncio.to_thread(data_manager.delete_user_data, job_id)
+        except JobNotFoundError:
+            pass
+        except Exception:
+            logger.exception("Failed to clean up inaccessible job %s", job_id)
+        raise
+
 
 _ALLOWED_EXTENSIONS = {".pdf", ".docx"}
 _SUPPORTED_FORMATS = {FileFormat.PDF, FileFormat.DOCX}
@@ -187,6 +242,22 @@ def _require_job(job_id: str) -> ValidationJob:
     if job is None:
         raise JobNotFoundError(f"Job {job_id} was not found")
     return job
+
+
+def _require_job_access(request: Request, job_id: UUID | str) -> None:
+    scheme, separator, token = request.headers.get("authorization", "").partition(" ")
+    if (
+        scheme.lower() != "bearer"
+        or not separator
+        or not token
+        or not job_manager.check_job_access(job_id, token)
+    ):
+        raise JobNotFoundError(f"Job {job_id} was not found")
+
+
+def _new_job_token() -> tuple[str, str]:
+    token = secrets.token_urlsafe(32)
+    return token, hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
 def _validate_upload(file: UploadFile, content: bytes) -> None:
@@ -264,6 +335,7 @@ async def request_context_middleware(
     response = await call_next(request)
     duration_ms = int((perf_counter() - start) * 1000)
     response.headers["X-Request-ID"] = request_id
+    response.headers["Cache-Control"] = "no-store"
     logger.info(
         "request.completed method=%s path=%s status=%s duration_ms=%s request_id=%s",
         request.method,
@@ -358,7 +430,7 @@ async def api_version() -> dict[str, object]:
 @app.get("/api/v1/cache/stats")
 async def cache_stats() -> dict[str, object]:
     """Return LLM cache statistics."""
-    return llm_response_cache.stats()
+    return {"enabled": False, **llm_response_cache.stats()}
 
 
 @app.get("/api/v1/health/ready")
@@ -452,24 +524,28 @@ async def simulate_ats(
         content_type=file.content_type or "application/octet-stream",
         market_context=_build_market_context(market_profile),
     )
-    job = job_manager.create_job(file_input)
+    access_token, token_hash = _new_job_token()
+    job = job_manager.create_job(file_input, access_token_hash=token_hash)
 
     vendor_ids = [v.strip() for v in vendors.split(",")] if vendors else None
 
-    result = await asyncio.to_thread(
-        orchestrator.simulate,
+    result = await _run_new_job(
         job.job_id,
-        content,
-        filename,
-        jd_text,
-        market_profile,
-        vendor_ids,
-        market_profile_explicit=market_profile_explicit,
-        content_type=file.content_type or "application/octet-stream",
+        lambda: orchestrator.simulate(
+            job.job_id,
+            content,
+            filename,
+            jd_text,
+            market_profile,
+            vendor_ids,
+            market_profile_explicit=market_profile_explicit,
+            content_type=file.content_type or "application/octet-stream",
+        ),
     )
     completed_job = _require_job(str(job.job_id))
     return {
         "job_id": str(completed_job.job_id),
+        "access_token": access_token,
         "status": completed_job.status.value,
         "result": {
             "vendor_results": [
@@ -629,35 +705,43 @@ async def validate_cv(
         content_type=file.content_type or "application/octet-stream",
         market_context=_build_market_context(market_profile),
     )
-    job = job_manager.create_job(file_input)
-    result = await asyncio.to_thread(
-        orchestrator.run,
+    access_token, token_hash = _new_job_token()
+    job = job_manager.create_job(file_input, access_token_hash=token_hash)
+    result = await _run_new_job(
         job.job_id,
-        content,
-        filename,
-        jd_text,
-        market_profile,
-        market_profile_explicit=market_profile_explicit,
-        content_type=file.content_type or "application/octet-stream",
+        lambda: orchestrator.run(
+            job.job_id,
+            content,
+            filename,
+            jd_text,
+            market_profile,
+            market_profile_explicit=market_profile_explicit,
+            content_type=file.content_type or "application/octet-stream",
+        ),
     )
     completed_job = _require_job(str(job.job_id))
     return {
         "job_id": str(completed_job.job_id),
+        "access_token": access_token,
         "status": completed_job.status.value,
         "result": result.model_dump(mode="json"),
     }
 
 
 @app.get("/api/v1/jobs/{job_id}")
-async def get_job(job_id: str) -> ValidationJob:
+async def get_job(job_id: str, request: Request) -> ValidationJob:
+    _require_job_access(request, job_id)
     return _require_job(job_id)
 
 
 @app.delete("/api/v1/jobs/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_job(job_id: str) -> Response:
-    deleted = job_manager.delete_job(job_id)
-    if not deleted:
-        raise JobNotFoundError(f"Job {job_id} was not found")
+async def delete_job(job_id: str, request: Request) -> Response:
+    _require_job_access(request, job_id)
+    try:
+        uid = UUID(job_id)
+    except ValueError as exc:
+        raise JobNotFoundError(f"Job {job_id} was not found") from exc
+    data_manager.delete_user_data(uid)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -665,20 +749,23 @@ async def delete_job(job_id: str) -> Response:
 
 
 @app.get("/api/v1/user/data/{job_id}")
-async def export_user_data(job_id: UUID) -> dict[str, object]:
-    """GDPR data portability — export all data for a validation job."""
+async def export_user_data(job_id: UUID, request: Request) -> dict[str, object]:
+    """Export available job metadata, results and local audit events."""
+    _require_job_access(request, job_id)
     return data_manager.export_user_data(job_id)
 
 
 @app.delete("/api/v1/user/data/{job_id}")
-async def delete_user_data(job_id: UUID) -> dict[str, object]:
-    """GDPR right to erasure — delete all data for a validation job."""
+async def delete_user_data(job_id: UUID, request: Request) -> dict[str, object]:
+    """Delete the job record, artifact records and local audit events."""
+    _require_job_access(request, job_id)
     return data_manager.delete_user_data(job_id)
 
 
 @app.get("/api/v1/user/data/{job_id}/retention")
-async def get_retention_info(job_id: UUID) -> dict[str, object]:
+async def get_retention_info(job_id: UUID, request: Request) -> dict[str, object]:
     """Get retention schedule for a validation job."""
+    _require_job_access(request, job_id)
     return data_manager.get_retention_info(job_id)
 
 
@@ -696,12 +783,20 @@ async def get_privacy_policy() -> dict[str, object]:
             "keyword alignment scoring",
             "formatting and structure analysis",
         ],
-        "retention_period": "24 hours from upload",
+        "retention_period": (
+            "Job records and this process's audit events are eligible for deletion "
+            "24 hours after creation; cleanup runs at startup and approximately every minute."
+        ),
+        "retention_limitations": (
+            "Cleanup requires a running API and does not delete external caches, backups, logs, "
+            "provider data or blobs. Audit events in other API processes are cleaned on their "
+            "next cleanup pass. In-flight processing is not cancelled by deletion."
+        ),
         "third_party_processors": [
             {
                 "name": "Cloud LLM provider",
                 "purpose": "entity extraction and structured analysis",
-                "data_sent": "redacted CV text (PII removed before transmission)",
+                "data_sent": "pattern-redacted CV text and, where used, job description text",
             }
         ],
         "data_subject_rights": [
@@ -715,8 +810,8 @@ async def get_privacy_policy() -> dict[str, object]:
             "No employment decisions are made by this system."
         ),
         "pii_handling": (
-            "Personal data (DOB, nationality, NI number, etc.) is redacted "
-            "before any third-party LLM processing."
+            "CV redaction is pattern-based and may miss personal data; "
+            "job descriptions may be sent without that redaction."
         ),
     }
 

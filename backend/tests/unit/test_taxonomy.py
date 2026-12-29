@@ -16,8 +16,8 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.fixture(scope="module")
-def esco_index() -> ESCOIndex:
-    return ESCOIndex()
+def esco_index(synthetic_esco_index: ESCOIndex) -> ESCOIndex:
+    return synthetic_esco_index
 
 
 @pytest.fixture(scope="module")
@@ -66,6 +66,15 @@ class TestESCOExactSearch:
 
 
 class TestESCOFuzzySearch:
+    def test_fuzzy_result_uses_skill_owning_the_matching_label(self) -> None:
+        index = ESCOIndex(
+            [
+                ESCOSkill(uri="a", preferred_label="Python"),
+                ESCOSkill(uri="b", preferred_label="unrelated", alt_labels=["Python"]),
+            ]
+        )
+        assert index.search("Pythn", limit=1)[0].uri == "a"
+
     def test_misspelling_returns_result(self, esco_index: ESCOIndex) -> None:
         results = esco_index.search("Kuberntes")
         assert len(results) >= 1
@@ -133,7 +142,7 @@ class TestUKSOCLookup:
     def test_valid_code(self, soc_index: UKSOCIndex) -> None:
         occ = soc_index.lookup("2136")
         assert occ is not None
-        assert occ.title == "Programmers and software development professionals"
+        assert occ.title == "IT quality and testing professionals"
         assert occ.group == "2"
 
     def test_unknown_code(self, soc_index: UKSOCIndex) -> None:
@@ -146,10 +155,10 @@ class TestUKSOCLookup:
 
 class TestUKSOCSearch:
     def test_exact_title_match(self, soc_index: UKSOCIndex) -> None:
-        results = soc_index.search("Nurses")
+        results = soc_index.search("Registered community nurses")
         assert len(results) >= 1
         titles = [r.title for r in results]
-        assert "Nurses" in titles
+        assert "Registered community nurses" in titles
 
     def test_fuzzy_title_match(self, soc_index: UKSOCIndex) -> None:
         results = soc_index.search("software developer")

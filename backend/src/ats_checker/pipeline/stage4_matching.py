@@ -68,6 +68,18 @@ class JDMatchingStage:
         if total_skills == 0:
             logger.warning("JD parser (%s) extracted 0 skills from JD text", parser_used)
 
+        candidate = candidate.model_copy(
+            update={
+                "skills": [
+                    skill
+                    if skill.canonical_name
+                    else self.skill_normalizer.normalize(skill.name).model_copy(
+                        update={"proficiency": skill.proficiency}
+                    )
+                    for skill in candidate.skills
+                ]
+            }
+        )
         parsed_jd = self._normalize_parsed_jd(parsed_jd)
         parsed_jd = self._enrich_from_crosswalk(candidate, parsed_jd)
         return self.matcher.match(candidate, parsed_jd)

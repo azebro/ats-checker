@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 from logging.config import fileConfig
+from typing import Any
 
+import sqlalchemy as sa
 from alembic import context
+from alembic.ddl.mssql import MSSQLImpl
 from sqlalchemy import pool
 
 from ats_checker.core.config import get_settings
@@ -18,6 +21,29 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = metadata
+
+
+class MSSQLLongRevisionImpl(MSSQLImpl):
+    """Keep SQL Server's version column wide enough for existing revision IDs."""
+
+    __dialect__ = "mssql"
+
+    def version_table_impl(
+        self,
+        *,
+        version_table: str,
+        version_table_schema: str | None,
+        version_table_pk: bool,
+        **kw: Any,
+    ) -> sa.Table:
+        table = super().version_table_impl(
+            version_table=version_table,
+            version_table_schema=version_table_schema,
+            version_table_pk=version_table_pk,
+            **kw,
+        )
+        table.c.version_num.type = sa.String(64)
+        return table
 
 
 def _resolve_database_url() -> str:

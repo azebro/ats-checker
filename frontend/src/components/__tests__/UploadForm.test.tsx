@@ -148,6 +148,17 @@ describe("UploadForm", () => {
     expect(screen.getByRole("combobox")).toBeDisabled();
   });
 
+  it("shows a storage failure without navigating after upload", async () => {
+    uploadMock.mockRejectedValue(new Error("The access token could not be saved."));
+    const user = userEvent.setup();
+    const { container } = renderUploadForm();
+    await user.upload(container.querySelector('input[type="file"]') as HTMLInputElement,
+      new File(["cv"], "resume.pdf", { type: "application/pdf" }));
+    await user.click(screen.getByRole("button", { name: "Validate CV" }));
+    expect(await screen.findByText("The access token could not be saved.")).toBeInTheDocument();
+    expect(pushMock).not.toHaveBeenCalled();
+  });
+
   it("shows hook-level upload errors", async () => {
     renderUploadForm("idle", "The upload failed.");
 

@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 
 from ats_checker.taxonomy.crosswalk import CrosswalkMapping, CrosswalkRepository
-from ats_checker.taxonomy.esco_index import ESCOIndex, ESCOSkill
+from ats_checker.taxonomy.esco_index import ESCOIndex, load_esco_skills
 from ats_checker.taxonomy.uk_soc import SOCOccupation, UKSOCIndex
 
 logger = logging.getLogger(__name__)
@@ -21,41 +21,13 @@ class TaxonomyLoader:
             logger.warning("ESCO taxonomy CSV missing at %s; using bootstrap data.", csv_path)
             return ESCOIndex()
 
-        skills: list[ESCOSkill] = []
-        seen_uris: set[str] = set()
-        for row_num, row in cls._read_rows(
-            csv_path,
-            required={"uri", "preferred_label", "alt_labels", "category", "description"},
-        ):
-            uri = cls._required_value(row, "uri", row_num, csv_path)
-            preferred_label = cls._required_value(row, "preferred_label", row_num, csv_path)
-            if uri in seen_uris:
-                raise ValueError(f"Duplicate ESCO URI '{uri}' in {csv_path}:{row_num}")
-            seen_uris.add(uri)
-            alt_labels = [
-                label.strip() for label in row.get("alt_labels", "").split("|") if label.strip()
-            ]
-            skills.append(
-                ESCOSkill(
-                    uri=uri,
-                    preferred_label=preferred_label,
-                    alt_labels=alt_labels,
-                    category=cls._required_value(row, "category", row_num, csv_path),
-                    description=cls._required_value(
-                        row,
-                        "description",
-                        row_num,
-                        csv_path,
-                    ),
-                )
-            )
-        return ESCOIndex(skills)
+        return ESCOIndex(load_esco_skills(csv_path))
 
     @classmethod
     def load_soc_index(cls, data_dir: Path) -> UKSOCIndex:
         csv_path = Path(data_dir) / "uk_soc_2020.csv"
         if not csv_path.exists():
-            logger.warning("UK SOC CSV missing at %s; using bootstrap data.", csv_path)
+            logger.warning("UK SOC CSV missing at %s; using bundled ONS SOC 2020 data.", csv_path)
             return UKSOCIndex()
 
         occupations: list[SOCOccupation] = []
